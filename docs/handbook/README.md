@@ -18,4 +18,6 @@ The hardware photographs come from the repository’s `Images/midilooper.jpg` an
 
 All nine `engine-*.png` images are example frames drawn on a computer with the actual engine renderer, SSD1322 graphics and device fonts using sample notes and library entries. Each example was checked against the manual’s firmware revision. Labels in the manual identify the live capture and the software-rendered examples.
 
+The front-page panel drawing, `ostinatix-panel.webp`, is the plan view from the hardware repository’s panel study (`MidiLooper/mockup/ostinatix-panel-editor.html`) with its default settings: I/O on the left, the MIDI hub on the right and PCB check lines off. It was captured with headless Chrome at 10 px per mm and cropped to the panel edges. It shows a design that has not been built yet.
+
 The static hosting manifest is in `.openai/hosting.json`. Only the handbook belongs in its dedicated Site repository. The firmware repository and session captures are separate.
