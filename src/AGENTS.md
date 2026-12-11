@@ -30,6 +30,8 @@ these lines: DEC-298 (comment history, moved) § Teensy and main in the decision
 - `!ENGINE end` ends an overdub at once and a Record take at the bar; a bar-quantised overdub end makes the next
   overdub `Busy`. DEC-297 (deep-overdub timing).
 - `!ENGINE undo` takes a slot, not a track.
+- DIN is written only with UART room (`Serial8.availableForWrite`), and feedback to DIN goes through `feedbackDin`,
+  which charges the hub's wire: a direct `sendDin` for feedback lets playback fill the UART and block the loop.
 - A reset request takes effect some time after the write: nothing may run on after `quietReboot`.
 - A wedged USB device keeps the loop running while the host's serial open blocks: the USB health check resets the
   board (stopped only); a PROGRAM press recovers it otherwise.

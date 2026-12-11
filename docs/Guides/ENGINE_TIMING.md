@@ -72,6 +72,7 @@ take 4–8 ms each (E9.8g), which is why nothing on the playing path uses them.
 | Figure | Value | Source |
 |---|---|---|
 | DIN throughput | one 3-byte message per 960 µs (31,250 baud) | CE-C1 |
+| Port pacing | a message starts no earlier than `now`; one call releases what the wire starts within the port's lead (DIN 1 message, USB 32); feedback written to DIN outside the hub is charged to its wire; DIN is written only with UART room, so a backlog expires in the hub instead of blocking the main loop | `MidiOutputHub` (`kDinAheadMessages`), `MidiPorts::transmit` |
 | Sounding notes | 16 per track per port; NoteOffs owed by the sounding table, sent first once due | CE-C1, `EngineConfig.h` |
 | Lateness | NoteOn and NoteOff lateness measured separately (`maxNoteOnLateMicros` / `maxNoteOffLateMicros`) in the native suites; no device lateness row yet | design § regression metrics |
 
@@ -241,6 +242,9 @@ mutation). A step LED of a bar past the 64th still scans that state's rows (loop
 First run, not passed: the tick stage reached 30–34 ms with eight dense tracks (8 notes a 16th each), the display grain
 1.5 ms after 31 dense layers on one slot, the LED stage 3.9 ms on the owner's set; no hard deadline missed, grains at most
 29 % of the time. Figures and findings: [D7 evidence](../../openspec/changes/fixed-memory-engine/evidence/2026-12-11-d7-device-qualification.md).
+
+Re-run after the DIN pacing fix (2026-12-12): the tick stage 0.2–2.6 ms, the LED stage ≤ 0.4 ms, no underrun; still over
+budget: the display grain (1.7 ms after 31 dense layers) and the screen stage (≤ 1.7 ms). Same evidence file.
 
 ## When a figure changes
 

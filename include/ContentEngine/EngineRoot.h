@@ -216,9 +216,9 @@ class EngineRoot {
     p_->tiles.init();
     p_->overlay.init();
     r_->hub.init();
-    r_->hub.configure(kPortDin, kDinMessageMicros);
-    r_->hub.configure(kPortUsbDevice, kUsbMessageMicros);
-    r_->hub.configure(kPortUsbHost, kUsbMessageMicros);
+    r_->hub.configure(kPortDin, kDinMessageMicros, kDinAheadMessages);
+    r_->hub.configure(kPortUsbDevice, kUsbMessageMicros, kUsbAheadMessages);
+    r_->hub.configure(kPortUsbHost, kUsbMessageMicros, kUsbAheadMessages);
     r_->output.init(r_->hub);
     ProductionTrack* tracks[kTrackCount];
     for (uint8_t t = 0; t < kTrackCount; ++t) {
@@ -322,6 +322,8 @@ class EngineRoot {
   uint8_t transmit(uint8_t port, uint32_t nowUs, ProductionHub::Sent* out, uint8_t max) {
     return r_->hub.transmit(nowUs, port, out, max);
   }
+  /// A message written to `port` outside the hub (the surface's feedback): playback there waits for its wire time.
+  void occupyWire(uint8_t port, uint32_t nowUs) { r_->hub.occupy(nowUs, port); }
 
   /// Gestures whose NoteOffs reach the ports (the transport's own results otherwise).
   ProductionTransport::Result stop(uint32_t clock, uint32_t nowUs, uint32_t usPerTick) {

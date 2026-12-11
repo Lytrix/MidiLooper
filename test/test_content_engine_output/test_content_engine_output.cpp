@@ -60,8 +60,8 @@ static void drainUntil(Port& p, uint32_t until) {
 
 void setUp() {
   gHub.init();
-  gHub.configure(0, kDinMessageMicros);
-  gHub.configure(1, kUsbMessageMicros);
+  gHub.configure(0, kDinMessageMicros, kDinAheadMessages);  // as the engine configures them
+  gHub.configure(1, kUsbMessageMicros, kUsbAheadMessages);
   gPort = gHub.port(0);
   gUsb = gHub.port(1);
   gSched.init();
@@ -335,6 +335,7 @@ void test_noteon_not_started_by_its_end_is_cancelled_exactly_at_deadline() {
 
 // A NoteOff that arrives while its NoteOn is already being transmitted keeps the NoteOff obligation.
 void test_noteoff_during_noteon_transmission_is_kept() {
+  gHub.configure(0, kDinMessageMicros, 0);  // the wire itself: with a lead the NoteOff is handed over early, still at 960
   gPort.noteOn(0, 0x90, 60, 100, 5, 5000);
   Port::Sent buf[8];
   TEST_ASSERT_EQUAL(1, gPort.transmit(0, buf, 8));           // NoteOn on the wire 0..960
@@ -372,6 +373,45 @@ void test_expiry_is_per_destination() {
   TEST_ASSERT_EQUAL_UINT32(1, usbOff);
 }
 
+// Nothing is sent into the past: a backlog found late starts at `now`, not where the idle wire would have been, and
+// one call releases only what the wire can start by `now` plus the port's lead. Otherwise a late caller gets the whole
+// backlog at once and the driver below (a 31,250-baud UART) blocks the main loop until it drains (D7, 2026-12-11).
+void test_a_backlog_found_late_is_not_sent_into_the_past() {
+  gHub.configure(0, kDinMessageMicros, 0);  // no lead: only what starts by `now`
+  for (uint32_t i = 0; i < 10; ++i) TEST_ASSERT_EQUAL(PortResult::Queued, gPort.noteOn(0, 0x90, static_cast<uint8_t>(40 + i), 100, 1 + i));
+  Port::Sent buf[64];
+  TEST_ASSERT_EQUAL(1, gPort.transmit(100000, buf, 64));
+  TEST_ASSERT_EQUAL_UINT32(100000, buf[0].micros);
+  TEST_ASSERT_EQUAL_UINT32(100000, gPort.counters().maxNoteOnLateMicros);  // late by the real start, not the model's
+  TEST_ASSERT_EQUAL(0, gPort.transmit(100500, buf, 64));                  // the wire is still busy
+  TEST_ASSERT_EQUAL(1, gPort.transmit(100960, buf, 64));
+  TEST_ASSERT_EQUAL_UINT32(100960, buf[0].micros);
+}
+
+// A lead lets a port hand its driver the messages the wire will start before the next call (a UART's few bytes of
+// buffer keep the wire busy between calls), never more.
+void test_a_port_lead_releases_what_the_wire_starts_within_it() {
+  gHub.configure(0, kDinMessageMicros, 1);  // one message ahead
+  for (uint32_t i = 0; i < 10; ++i) gPort.noteOn(0, 0x90, static_cast<uint8_t>(40 + i), 100, 1 + i);
+  Port::Sent buf[64];
+  TEST_ASSERT_EQUAL(2, gPort.transmit(100000, buf, 64));
+  TEST_ASSERT_EQUAL_UINT32(100000, buf[0].micros);
+  TEST_ASSERT_EQUAL_UINT32(100960, buf[1].micros);
+  TEST_ASSERT_EQUAL(1, gPort.transmit(101000, buf, 64));
+  TEST_ASSERT_EQUAL_UINT32(101920, buf[0].micros);
+}
+
+// Bytes written to the port outside the hub (the surface's feedback) take the same wire: playback waits for them.
+void test_feedback_on_the_wire_delays_playback() {
+  gHub.occupy(5000, 0);
+  gHub.occupy(5000, 0);
+  gPort.noteOn(5000, 0x90, 60, 100, 1);
+  Port::Sent buf[8];
+  TEST_ASSERT_EQUAL(0, gPort.transmit(5000, buf, 8));
+  TEST_ASSERT_EQUAL(1, gPort.transmit(6920, buf, 8));
+  TEST_ASSERT_EQUAL_UINT32(6920, buf[0].micros);
+}
+
 int main(int, char**) {
   UNITY_BEGIN();
   RUN_TEST(test_noteoff_before_its_noteon_is_sent_cancels_both);
@@ -388,5 +428,8 @@ int main(int, char**) {
   RUN_TEST(test_noteon_not_started_by_its_end_is_cancelled_exactly_at_deadline);
   RUN_TEST(test_noteoff_during_noteon_transmission_is_kept);
   RUN_TEST(test_expiry_is_per_destination);
+  RUN_TEST(test_a_backlog_found_late_is_not_sent_into_the_past);
+  RUN_TEST(test_a_port_lead_releases_what_the_wire_starts_within_it);
+  RUN_TEST(test_feedback_on_the_wire_delays_playback);
   return UNITY_END();
 }

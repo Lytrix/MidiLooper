@@ -165,3 +165,63 @@ the first rule: queue a backlog, call `transmit` long after `txFreeAt`, expect a
 Housekeeping found on the way: an undo is written to the card some seconds after it is made. The script's cleanup
 stopped the transport and the board was rebooted at once, so all eight scratch takes came back at boot. They were
 undone again and saved (`saves=8`); the script now waits 15 s after its cleanup.
+
+## DIN pacing fixed (2026-12-12, owner: "Yes, fix DIN pacing")
+
+Change:
+- **`MidiOutputHub`.** A message starts no earlier than `now`, as well as no earlier than the wire's free time and its
+  own due or queued time; expiry and lateness use that start. A call releases only what the wire starts within the
+  port's lead (`configure(port, messageMicros, aheadMessages)`): DIN 1 message, USB 32. `occupy` charges a message
+  written outside the hub to the same wire. The lead is a `uint8_t` in `PortData`'s existing padding, because the RAM2
+  budget assertion has no slack.
+- **`MidiPorts`.** DIN takes at most what `Serial8.availableForWrite()` holds. Feedback written to DIN (LEDs, motor
+  faders, the fader bank) is counted and charged to the hub on the next `transmit` (`EngineRoot::occupyWire`).
+
+Host tests (`test_content_engine_output`, 14 → 17):
+- `test_a_backlog_found_late_is_not_sent_into_the_past`: RED before the fix, `Expected 1 Was 10`.
+- `test_a_port_lead_releases_what_the_wire_starts_within_it`: RED, `Expected 2 Was 10`.
+- `test_feedback_on_the_wire_delays_playback`: RED, `Expected 0 Was 1`.
+- Two existing tests were adjusted to the production configuration:
+  - `setUp` now configures the leads, as the engine does;
+  - `test_noteoff_during_noteon_transmission_is_kept` pins lead 0, because its subject is the wire's own timing.
+  - The two lateness-bound tests that failed without a lead pass with it.
+
+Builds and tests:
+- Full native suite: 547 / 547 passed.
+- Image `2370ac10…`: RAM1 free locals 41,024 B (unchanged), ITCM code +384 B.
+- Boot: `boot_reset,crash=0` and `BOOT,load,ok,loads=35` (31 before the runs; loads probably counts the scratch
+  slots' new history, not checked).
+
+Same D7 driver, all phases (`captures/engine_d7_20261212_000528.*`), before → after:
+
+| Phase | `ticks` stage | Non-engine (≤ 2,000) | Worst pass | USB NoteOn late (worst) | USB expired | Underruns |
+|---|---|---|---|---|---|---|
+| B0 dense takes | 32,218 → **2,610 µs** | 5,434 → 2,401 (screen 1,675) | 35.8 → 3.7 ms | 12.0 → 3.0 ms | 392 → 0 | 0 → 0 |
+| B 8 dense tracks | 34,160 → **230 µs** | 6,442 → **870** | 36.2 → 2.0 ms | 13.9 → 4.0 ms | 1,961 → 0 | 0 → 0 |
+| A owner's set | 2,597 → **191 µs** | 7,308 → **454** (LEDs 3,904 → 9) | 4.1 → 1.0 ms | — → 4.0 ms | 0 → 0 | 0 → 0 |
+| C clustered switches | 31,295 → **232 µs** | 6,015 → **1,035** | 34.5 → 2.1 ms | — → 5.0 ms | 520 → 0 | **4 → 0** |
+| D 30 dense overdubs | 31,529 → **298 µs** | 6,041 → 2,231 (screen 1,331) | 35.8 → 5.8 ms | 16.4 → 6.7 ms | 2,893 → 4 | 0 → 0 |
+| E cached undo / redo | 30,716 → **277 µs** | 6,405 → **1,978** | 33.0 → 5.5 ms | — → 8.4 ms | 510 → 0 | 0 → 0 |
+| F undo / redo after reboot | 31,024 → **283 µs** | 4,949 → **1,978** | 35.9 → 5.5 ms | — → 8.4 ms | 1,765 → 5 | 0 → 0 |
+
+(USB lateness is the worst since boot, so "—" marks phases whose worst was set earlier in the run.)
+
+What else held, as before: no missed hard deadline, no overrun, 30/30 overdubs, 20/20 and 60/60 undo / redo, no clock
+gap, the board never hung.
+
+Findings, updated:
+1. **The tick stage is fixed.** It now takes 0.2–2.6 ms; the 2.6 ms was while the takes were recorded. `send` is
+   ≤ 141 µs.
+2. **The LED spike was the same cause.** The LED stage is ≤ 380 µs, and 9 µs on the owner's set (was 3.9 ms): its DIN
+   feedback writes had been waiting for a full buffer.
+3. **The clustered-switch underruns are gone** (4 → 0). They were a consequence of the 30 ms passes.
+4. **DIN is beyond its wire, now by design.** It still expires most dense notes (47,203 in D) and its NoteOns run up
+   to 61 ms late: the 64-message queue at 960 µs each. Eight tracks of 8 notes per 16th at 300 BPM is about 2,560
+   messages a second, against DIN's 1,040. The excess now expires in the hub instead of stalling the loop.
+5. **Still over budget:**
+   - **The display grain**: 1.69–1.74 ms after 31 dense layers on one slot (g = 810 µs).
+   - **The non-engine stretch**: 2.2–2.4 ms in B0 and D, both from the screen stage (up to 1,675 µs).
+   - **Worst passes** of 5.5–5.8 ms in D–F, which go with the display grain.
+6. **Uncached undo is still not exercised.**
+
+D7 therefore still does not pass, on the display grain and the screen stage only.

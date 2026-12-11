@@ -67,6 +67,7 @@ struct MidiPorts {
   uint32_t lastUsbTxUs = 0, heartbeats = 0;
   uint32_t lastLedUs = 0;
   uint32_t hostDropped = 0, hostDeferred = 0;  // diagnostics (`!ENGINE take`): host messages dropped, LED passes waited
+  uint8_t dinFeedback = 0;  // feedback messages written to DIN since the last `transmit`: the hub charges their wire time
 
   /// DIN and the USB host started; `dinTx` extends DIN's transmit buffer beyond the core's 40 bytes, so a pass's
   /// messages are stored instead of waiting for the 31,250-baud line (320 us a byte).
@@ -112,6 +113,12 @@ struct MidiPorts {
     __enable_irq();
   }
 
+  /// A feedback message to DIN, outside the hub: counted so playback there waits for its wire time.
+  void feedbackDin(uint8_t status, uint8_t d1, uint8_t d2) {
+    sendDin(status, d1, d2);
+    if (dinFeedback < 0xFF) ++dinFeedback;
+  }
+
   void sendDin(uint8_t status, uint8_t d1, uint8_t d2) {
     Serial8.write(status);
     Serial8.write(d1);
@@ -123,7 +130,12 @@ struct MidiPorts {
   void transmit(ContentEngine::EngineRoot& engine, uint32_t nowUs) {
     using namespace ContentEngine;
     ProductionHub::Sent buf[kSendPerPass];
-    uint8_t n = engine.transmit(kPortDin, nowUs, buf, kSendPerPass);
+    for (; dinFeedback > 0; --dinFeedback) engine.occupyWire(kPortDin, nowUs);
+    // Only what the UART can take without waiting: the rest stays in the hub, where a late NoteOn expires, instead of
+    // blocking the main loop until the 31,250-baud wire drains.
+    const int room = Serial8.availableForWrite() / 3;
+    const uint8_t dinMax = static_cast<uint8_t>(room < kSendPerPass ? (room > 0 ? room : 0) : kSendPerPass);
+    uint8_t n = dinMax == 0 ? 0 : engine.transmit(kPortDin, nowUs, buf, dinMax);
     for (uint8_t i = 0; i < n; ++i) sendDin(buf[i].status, buf[i].data1, buf[i].data2);
     n = engine.transmit(kPortUsbDevice, nowUs, buf, kSendPerPass);
     for (uint8_t i = 0; i < n; ++i)
@@ -151,14 +163,14 @@ struct MidiPorts {
   void sendBank(uint8_t program) {
     using Surface = ContentEngine::ControlSurface<ContentEngine::EngineRoot>;
     const uint8_t status = static_cast<uint8_t>(0xC0 | Surface::kProgramChannel);
-    sendDin(status, program, 0);
+    feedbackDin(status, program, 0);
     usbMIDI.sendProgramChange(program, Surface::kProgramChannel + 1, 0);
     usbSent();
     hostSend(0xC0, program, 0, Surface::kProgramChannel + 1);
   }
   /// A motor-fader message (NOTE_EDIT and GROOVE feedback).
   void sendMotor(const ContentEngine::ControlSurfaceNoteEdit<ContentEngine::EngineRoot>::MotorMsg& m) {
-    sendDin(m.status, m.d1, m.d2);
+    feedbackDin(m.status, m.d1, m.d2);
     const uint8_t type = m.status & 0xF0, channel = static_cast<uint8_t>((m.status & 0x0F) + 1);
     usbMIDI.send(type, m.d1, m.d2, channel, 0);
     usbSent();
@@ -168,7 +180,7 @@ struct MidiPorts {
   void sendLed(uint8_t note, uint8_t velocity) {
     using Surface = ContentEngine::ControlSurface<ContentEngine::EngineRoot>;
     const uint8_t status = static_cast<uint8_t>((velocity != 0 ? 0x90 : 0x80) | Surface::kLedChannel);
-    sendDin(status, note, velocity);
+    feedbackDin(status, note, velocity);
     usbMIDI.send(status & 0xF0, note, velocity, Surface::kLedChannel + 1, 0);
     usbSent();
     hostSend(status & 0xF0, note, velocity, Surface::kLedChannel + 1);

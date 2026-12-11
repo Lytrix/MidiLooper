@@ -1,3 +1,14 @@
+**2026-12-12 — DIN pacing fixed; D7 re-run (owner: "Yes, fix DIN pacing").** `MidiOutputHub`: a message never starts
+before `now`; a call releases only what the wire starts within the port's lead (DIN 1 message, USB 32, a `uint8_t` in
+existing padding: RAM2 budget unchanged); `occupy` charges feedback written outside the hub. `MidiPorts`: DIN takes only
+what the UART has room for; LED / motor / bank feedback to DIN is charged to the hub. Three hub REDs (`Expected 1 Was
+10` …), native 547 passed. Device `2370ac10…` (boot clean, `BOOT,load,ok`), all D7 phases: the tick stage 30–34 ms →
+0.2–2.6 ms, worst pass 35 ms → 1–5.8 ms, USB NoteOns 16 → ≤ 8 ms late with almost none expired, the LED stage 3.9 ms →
+≤ 0.4 ms (the LED spike was the same DIN wait), clustered-switch underruns 4 → 0. DIN itself still expires most dense
+notes (8 dense tracks are 2.5× its wire). D7 still open on the display grain (1.7 ms after 31 dense layers, g = 810 µs)
+and the screen stage (≤ 1.7 ms, non-engine ≤ 2.4 ms in two phases); uncached undo not exercised. Evidence: the D7
+evidence file, § DIN pacing fixed.
+
 **2026-12-11 — D7: the 30 ms tick stage attributed to DIN writes blocking (owner: "Yes, attribute it").** Temporary
 timers (removed; image `3ab783d7…`) on the tick stage's parts: DIN writes blocked 1–3.7 ms in thousands of calls; USB
 rarely, unchanged when the computer read the USB output; `clockTick` ≤ 2.7 ms. Mechanism: `MidiOutputHub::next` starts a

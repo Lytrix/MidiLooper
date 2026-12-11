@@ -40,6 +40,10 @@ namespace ContentEngine {
 
 constexpr uint32_t kDinMessageMicros = 960;  // 3 bytes x 10 bits at 31,250 baud
 constexpr uint32_t kUsbMessageMicros = 125;  // declared estimate for USB full-speed MIDI; measured on the device
+// A port's lead: messages handed to its driver ahead of the wire. DIN one message ahead, so a call at least every 1.9 ms
+// keeps the UART busy while the hub keeps the backlog (where it expires); USB a burst.
+constexpr uint8_t kDinAheadMessages = 1;
+constexpr uint8_t kUsbAheadMessages = 32;
 constexpr uint32_t kNoEndMicros = 0xFFFFFFFFu;  // NoteOn without a known scheduled end (live input, open composed end)
 
 enum class PortResult : uint8_t { Queued, Coalesced, Deduplicated, Suppressed, CancelledUnsent, NotAdmitted };
@@ -102,9 +106,18 @@ class MidiOutputHub {
 
   void init() {
     for (auto& n : notes_) n = Note{};
-    for (uint8_t p = 0; p < Ports; ++p) initPort(ports_[p], kDinMessageMicros);
+    for (uint8_t p = 0; p < Ports; ++p) initPort(ports_[p], kDinMessageMicros, 0);
   }
-  void configure(uint8_t p, uint32_t messageMicros) { initPort(ports_[p], messageMicros); }
+  /// `aheadMessages`: how many messages' wire time past `now` a call may hand the port's driver (its buffer keeps the
+  /// wire busy between calls); 0 releases only a message that starts by `now`.
+  void configure(uint8_t p, uint32_t messageMicros, uint8_t aheadMessages = 0) {
+    initPort(ports_[p], messageMicros, aheadMessages);
+  }
+  /// One message written to port `p` outside the hub (the surface's feedback) at `now`: it takes the wire's time.
+  void occupy(uint32_t now, uint8_t p) {
+    PortData& d = ports_[p];
+    d.txFreeAt = later(d.txFreeAt, now) + d.messageMicros;
+  }
   Port port(uint8_t p) { return Port(this, p); }
   static constexpr uint8_t kPorts = Ports;
   const Counters& counters(uint8_t p) const { return ports_[p].counters; }
@@ -177,9 +190,9 @@ class MidiOutputHub {
     PortData& d = ports_[p];
     refillFromOverflow(d, now);
     uint8_t n = 0;
-    while (n < max && d.txFreeAt <= now) {
+    while (n < max && d.txFreeAt <= now + d.aheadMessages * d.messageMicros) {
       Sent s;
-      if (!next(d, p, s)) break;
+      if (!next(d, p, s, now)) break;
       out[n++] = s;
       refillFromOverflow(d, now);
     }
@@ -248,6 +261,7 @@ class MidiOutputHub {
     uint16_t dirty[Lanes];
     uint16_t dirtyHead, dirtyCount;
     uint8_t sinceContinuous;
+    uint8_t aheadMessages;  // in the padding before `counters`: the hub's size (RAM2 budget) is unchanged
     Counters counters;
   };
 
@@ -256,8 +270,9 @@ class MidiOutputHub {
     n.portStates = static_cast<uint8_t>((n.portStates & ~(3u << (2 * p))) | (static_cast<uint8_t>(s) << (2 * p)));
   }
 
-  static void initPort(PortData& d, uint32_t messageMicros) {
+  static void initPort(PortData& d, uint32_t messageMicros, uint8_t aheadMessages) {
     d.messageMicros = messageMicros;
+    d.aheadMessages = aheadMessages;
     d.txFreeAt = 0;
     for (auto& q : d.ring) q = Item{};
     d.head = d.count = d.noteOnsQueued = 0;
@@ -421,13 +436,14 @@ class MidiOutputHub {
     return d.count > 0;
   }
 
-  bool next(PortData& d, uint8_t p, Sent& s) {
+  /// The next message for the wire: it starts when the wire is free, when it is due, and never before `now`.
+  bool next(PortData& d, uint8_t p, Sent& s, uint32_t now) {
     int off = -1;
     for (uint16_t i = 0; i < Notes; ++i)
       if (stateOf(notes_[i], p) == State::OffPending && (off < 0 || notes_[i].dueMicros < notes_[off].dueMicros)) off = i;
     if (off >= 0) {
       Note& n = notes_[off];
-      const uint32_t start = d.txFreeAt > n.dueMicros ? d.txFreeAt : n.dueMicros;
+      const uint32_t start = later(later(d.txFreeAt, n.dueMicros), now);
       account(start - n.dueMicros, d.counters.maxNoteOffLateMicros, d.counters.sumNoteOffLateMicros);
       s = Sent{start, n.key, static_cast<uint8_t>(0x80 | (n.status & 0x0F)), n.pitch, 0, OutClass::NoteOff};
       setState(n, p, State::None);  // the entry frees itself when no port holds it
@@ -435,11 +451,11 @@ class MidiOutputHub {
     }
     bool ordered = orderedReady(d);
     const bool cont = d.dirtyCount > 0;
-    if (cont && (!ordered || d.sinceContinuous >= 3)) return sendContinuous(d, s);
+    if (cont && (!ordered || d.sinceContinuous >= 3)) return sendContinuous(d, s, now);
     // Expire queued NoteOns at the head whose scheduled end has been reached by the time they could start.
     while (ordered && d.ring[d.head].kind == Kind::NoteOn) {
       const Item& h = d.ring[d.head];
-      const uint32_t start = d.txFreeAt > h.queuedMicros ? d.txFreeAt : h.queuedMicros;
+      const uint32_t start = later(later(d.txFreeAt, h.queuedMicros), now);
       Note& n = notes_[h.note];
       if (n.endMicros == kNoEndMicros || start < n.endMicros) break;
       setState(n, p, State::None);
@@ -449,9 +465,9 @@ class MidiOutputHub {
       --d.count;
       ordered = orderedReady(d);
     }
-    if (!ordered) return cont ? sendContinuous(d, s) : false;
+    if (!ordered) return cont ? sendContinuous(d, s, now) : false;
     Item& it = d.ring[d.head];
-    const uint32_t start = d.txFreeAt > it.queuedMicros ? d.txFreeAt : it.queuedMicros;
+    const uint32_t start = later(later(d.txFreeAt, it.queuedMicros), now);
     if (it.kind == Kind::NoteOn) {
       Note& n = notes_[it.note];
       setState(n, p, State::Playing);
@@ -467,7 +483,8 @@ class MidiOutputHub {
     return sendAt(d, start, s, cont);
   }
 
-  static bool sendContinuous(PortData& d, Sent& s) {
+  static bool sendContinuous(PortData& d, Sent& s, uint32_t now) {
+    const uint32_t start = later(d.txFreeAt, now);
     while (d.dirtyCount > 0) {
       const uint16_t l = d.dirty[d.dirtyHead];
       d.dirtyHead = static_cast<uint16_t>((d.dirtyHead + 1) % Lanes);
@@ -480,18 +497,18 @@ class MidiOutputHub {
       const uint8_t ch = static_cast<uint8_t>(lane.key / 258);
       const uint16_t slot = lane.key % 258;
       if (slot < 128)
-        s = Sent{d.txFreeAt, 0, static_cast<uint8_t>(0xB0 | ch), static_cast<uint8_t>(slot),
+        s = Sent{start, 0, static_cast<uint8_t>(0xB0 | ch), static_cast<uint8_t>(slot),
                  static_cast<uint8_t>(value), OutClass::Continuous};
       else if (slot == 128)
-        s = Sent{d.txFreeAt, 0, static_cast<uint8_t>(0xE0 | ch), static_cast<uint8_t>(value & 0x7F),
+        s = Sent{start, 0, static_cast<uint8_t>(0xE0 | ch), static_cast<uint8_t>(value & 0x7F),
                  static_cast<uint8_t>(value >> 7), OutClass::Continuous};
       else if (slot == 129)
-        s = Sent{d.txFreeAt, 0, static_cast<uint8_t>(0xD0 | ch), static_cast<uint8_t>(value), 0, OutClass::Continuous};
+        s = Sent{start, 0, static_cast<uint8_t>(0xD0 | ch), static_cast<uint8_t>(value), 0, OutClass::Continuous};
       else
-        s = Sent{d.txFreeAt, 0, static_cast<uint8_t>(0xA0 | ch), static_cast<uint8_t>(slot - 130),
+        s = Sent{start, 0, static_cast<uint8_t>(0xA0 | ch), static_cast<uint8_t>(slot - 130),
                  static_cast<uint8_t>(value), OutClass::Continuous};
       d.sinceContinuous = 0;
-      return sendAt(d, d.txFreeAt, s, false);
+      return sendAt(d, start, s, false);
     }
     return false;
   }
@@ -502,6 +519,8 @@ class MidiOutputHub {
     if (continuousWaiting && d.sinceContinuous < 0xFF) ++d.sinceContinuous;
     return true;
   }
+
+  static uint32_t later(uint32_t a, uint32_t b) { return a > b ? a : b; }
 
   static void account(uint32_t late, uint32_t& max, uint64_t& sum) {
     if (late > max) max = late;

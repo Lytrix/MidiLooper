@@ -30,6 +30,8 @@ History behind these lines: DEC-298 (comment history, moved) § Playback in the 
 ## Traps
 - `!ENGINE end` must end an overdub at once, as REC does (`stopNow`); ending it at the bar leaves the writer busy and
   the next overdub is refused (`Busy`). A Record take still ends at the bar. DEC-297 (deep-overdub timing).
+- The output hub never starts a message before `now`, and one call releases only what the wire starts within the port's
+  lead: a backlog found late must expire in the hub, never go to a driver that blocks (DIN: 31,250 baud).
 - Don't publish a state while its run is still closing as a new step: completions replace states in place.
 
 ## Decisions

@@ -2,10 +2,10 @@
 
 **2026-12-11 — D7 device qualification (owner: "Run D7 qualification").** On `feature/engine-sets-browser`: a read-only
 `!ENGINE play` report and `scripts/engine_d7_qualification.py`; first run not passed (tick stage 30–34 ms under dense
-output, display grain 1.5 ms, LED stage 3.9 ms, 4 underruns under clustered switches). Attributed: the tick stage is DIN writes blocking (the hub's wire model runs ahead of the wire;
-feedback writes to DIN outside it). Open, for the owner to order:
-E6.2 tick path (the DIN pacing fix), the display grain at deep dense layers, the LED spike, the clustered-switch
-underruns; an uncached-undo phase. Evidence: `fixed-memory-engine/evidence/2026-12-11-d7-device-qualification.md`.
+output, display grain 1.5 ms, LED stage 3.9 ms, 4 underruns under clustered switches). Fixed 2026-12-12 (owner: "Yes, fix DIN pacing"): the hub never sends into the past, DIN writes
+only with UART room, feedback charged to the wire — the tick stage 0.2–2.6 ms, the LED spike and the underruns gone.
+Open, for the owner to order: the display grain at deep dense layers, the screen stage under dense content; an uncached-undo
+phase. Evidence: `fixed-memory-engine/evidence/2026-12-11-d7-device-qualification.md`.
 
 **2026-11-12 — `main.cpp` as setup / loop over modules (owner, with the reviewed refinements: ownership, explicit
 dependencies, unchanged order).** On `feature/delete-legacy` (`23e95d59`). Open: the occasional LED-stage spike
