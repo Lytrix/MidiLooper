@@ -78,6 +78,7 @@ bool runGrain() {
   const bool ran = fw.engine.runGrain(t);
   if (ran) {
     const uint32_t d = micros() - t;
+    diag.grainBusyUs += d;
     const uint8_t c = static_cast<uint8_t>(fw.engine.scheduler().lastClass());
     if (c < 5 && d > diag.classGrainMaxUs[c]) diag.classGrainMaxUs[c] = d;
   }

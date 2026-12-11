@@ -106,6 +106,8 @@ class MidiOutputHub {
   }
   void configure(uint8_t p, uint32_t messageMicros) { initPort(ports_[p], messageMicros); }
   Port port(uint8_t p) { return Port(this, p); }
+  static constexpr uint8_t kPorts = Ports;
+  const Counters& counters(uint8_t p) const { return ports_[p].counters; }
 
   bool canAdmitNoteOn(uint8_t p) const {
     const PortData& d = ports_[p];

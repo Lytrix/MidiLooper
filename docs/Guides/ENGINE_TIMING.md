@@ -88,6 +88,12 @@ take 4–8 ms each (E9.8g), which is why nothing on the playing path uses them.
 | `#ENGINE,card` / `card_write` | worst card operation times; streamed vs. jumped writes, waits avoided |
 | `#ENGINE,cold` / `fetch` / `runstore` | the undo history on the card (DEC-254) |
 
+`!ENGINE play` prints playback's own counters since boot, never reset (a host takes deltas over its window): `#ENGINE,play` — the
+scheduler's grains per class, `overruns`, `missed_deadlines` and `grain_busy_us` (the time in grains: CPU share);
+`#ENGINE,play_track` — per track the boundaries, latency, `underruns`, checkpoint and warm-up starts, stale and late-source
+windows; `#ENGINE,play_port` — per port the worst NoteOn / NoteOff lateness and the expired and suppressed notes.
+`scripts/engine_d7_qualification.py` drives the D7 phases with it.
+
 Idle baseline (`bb0d3b0a…`, transport stopped, 2026-11-11): pass 221 µs; stages serial 169, screen 151, jobs 18,
 surface 15 µs; every grain class 0. A measurement while playing is the gate for any change to the playing path: compare
 `pass_max_us` and `grain_worst` with and without the change on the same set.
@@ -229,6 +235,12 @@ large slot), and a new state (each take, overdub wrap or commit) was scanned in 
 
 Tests: `test_step_leds_follow_the_bars_without_a_row_scan`, `test_a_large_state_is_scanned_in_steps` (each caught by a
 mutation). A step LED of a bar past the 64th still scans that state's rows (loops longer than 64 bars).
+
+## D7 qualification (2026-12-11)
+
+First run, not passed: the tick stage reached 30–34 ms with eight dense tracks (8 notes a 16th each), the display grain
+1.5 ms after 31 dense layers on one slot, the LED stage 3.9 ms on the owner's set; no hard deadline missed, grains at most
+29 % of the time. Figures and findings: [D7 evidence](../../openspec/changes/fixed-memory-engine/evidence/2026-12-11-d7-device-qualification.md).
 
 ## When a figure changes
 

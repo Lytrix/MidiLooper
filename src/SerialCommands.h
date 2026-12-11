@@ -101,6 +101,42 @@ struct SerialCommands {
   }
   } births;
 
+  /// `!ENGINE play`: playback's own counters since boot, never reset, so a host reads deltas over its window — the
+  /// scheduler's grains and missed hard deadlines, the time in grains (CPU share), each track's boundaries and
+  /// underruns, each port's lateness and refusals.
+  FIRMWARE_COLD void reportPlayback() {
+    const auto& r = fw.engine.scheduler().report();
+    Serial.printf("#ENGINE,play,now_us=%lu,passes=%lu,grain_busy_us=%lu,grains=%lu,hard=%lu,transition=%lu,display=%lu,"
+                  "persistence=%lu,background=%lu,overruns=%lu,missed_deadlines=%lu,slack_forced=%lu\n",
+                  static_cast<unsigned long>(micros()), static_cast<unsigned long>(diag.passes),
+                  static_cast<unsigned long>(diag.grainBusyUs), static_cast<unsigned long>(r.grains),
+                  static_cast<unsigned long>(r.hardGrains), static_cast<unsigned long>(r.transitionGrains),
+                  static_cast<unsigned long>(r.displayGrains), static_cast<unsigned long>(r.persistenceGrains),
+                  static_cast<unsigned long>(r.backgroundGrains), static_cast<unsigned long>(r.overruns),
+                  static_cast<unsigned long>(r.missedDeadlines), static_cast<unsigned long>(r.slackForcedHard));
+    for (uint8_t t = 0; t < ContentEngine::kTrackCount; ++t) {
+      const auto& s = fw.engine.track(t).stats();
+      Serial.printf("#ENGINE,play_track,t=%u,switches=%lu,late_source=%lu,max_boundaries=%lu,max_latency_ticks=%lu,"
+                    "checkpoint_starts=%lu,warmup_starts=%lu,underruns=%lu,stale=%lu,refused=%lu,late_joins=%lu,"
+                    "late_join_missed=%lu,max_late_ticks=%lu,join_overflow=%lu\n",
+                    t, static_cast<unsigned long>(s.switches), static_cast<unsigned long>(s.lateSourceSwitches),
+                    static_cast<unsigned long>(s.maxBoundaries), static_cast<unsigned long>(s.maxLatencyTicks),
+                    static_cast<unsigned long>(s.checkpointStarts), static_cast<unsigned long>(s.warmupStarts),
+                    static_cast<unsigned long>(s.underruns), static_cast<unsigned long>(s.staleWindows),
+                    static_cast<unsigned long>(s.refusedStarts), static_cast<unsigned long>(s.lateJoins),
+                    static_cast<unsigned long>(s.lateJoinsMissed), static_cast<unsigned long>(s.maxLateTicks),
+                    static_cast<unsigned long>(s.joinOverflow));
+    }
+    for (uint8_t p = 0; p < ProductionHub::kPorts; ++p) {
+      const auto& c = fw.engine.hub().counters(p);
+      Serial.printf("#ENGINE,play_port,p=%u,max_on_late_us=%lu,max_off_late_us=%lu,suppressed=%lu,expired=%lu,"
+                    "param_dropped=%lu,lanes_full=%lu\n",
+                    p, static_cast<unsigned long>(c.maxNoteOnLateMicros), static_cast<unsigned long>(c.maxNoteOffLateMicros),
+                    static_cast<unsigned long>(c.suppressedNoteOn), static_cast<unsigned long>(c.expiredBeforeTransmit),
+                    static_cast<unsigned long>(c.parameterDropped), static_cast<unsigned long>(c.automationLanesFull));
+    }
+  }
+
   FIRMWARE_COLD void reportHistoryCost() {  // `!ENGINE history-cost`
     const auto c = ContentEngine::historyCost(fw.engine.history(), fw.engine.manifests(), fw.engine.runs(),
                                                 ContentEngine::Config::kSlotCount);
@@ -492,6 +528,8 @@ struct SerialCommands {
                     h == kNoManifest ? 0u : 1u, fw.engine.overlay().count(),
                     static_cast<unsigned long>(fw.engine.overlay().dropped()), static_cast<unsigned long>(fw.display.frames()),
                     fw.engine.tiles().detailSlot(0));
+    } else if (std::strcmp(verb, "play") == 0) {  // playback counters since boot (diagnostics; changes nothing)
+      reportPlayback();
     } else if (std::strcmp(verb, "history-cost") == 0) {  // undo-depth sizing (diagnostics; changes nothing)
       reportHistoryCost();
     } else if (std::strcmp(verb, "history") == 0) {  // history pressure (diagnostics; changes nothing)

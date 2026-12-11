@@ -46,6 +46,7 @@ struct Diagnostics {
   uint32_t stageAtUs = 0, stage = 0;
   uint32_t classGrainMaxUs[5] = {};  // the worst grain of each job class (hard, transition, display, persistence,
                                      // background), reset by `!ENGINE take`
+  uint32_t grainBusyUs = 0;  // time spent in worker grains since boot, wrapping: `!ENGINE play` reports it for deltas
   uint32_t pulses = 0, timeouts = 0;  // MIDI clock pulses, and external clock timeouts
   bool wasExternal = false;           // the clock followed an external source on the last pass
   // Clock-gap diagnostics: counters since the last pulse, snapshotted when two pulses are > 200 ms apart.

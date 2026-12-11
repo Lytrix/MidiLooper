@@ -1,3 +1,14 @@
+**2026-12-11 — D7 device qualification, first run: not passed (branch `feature/engine-sets-browser`).** Owner: "Run D7
+qualification". New read-only `!ENGINE play` (the scheduler's report, time in grains, per-track `PlaybackTrack::Stats`,
+per-port lateness — counted on the device, never reported before) and `scripts/engine_d7_qualification.py` (300 BPM, the
+owner's set with its 64-bar slot, eight dense takes in scratch slots, clustered switches, 30 dense overdubs, undo / redo
+before and after a reboot; the takes undone after). Device `484f69b7…` (boot clean; native 544 passed). Held: no missed
+hard deadline, no overrun, grains ≤ 29 % of the time, 30/30 overdubs, every undo / redo, card writes ≤ 34 µs, no gap.
+Not held: the tick stage 30–34 ms under dense output (NoteOns 16 ms late on USB, 55 ms on DIN, thousands expired —
+E6.2 tick path), the display grain 1.5 ms after 31 dense layers (g = 810 µs), the LED stage 3.9 ms on the owner's set
+(B_max 2,000 µs; the open spike, reproduced), 4 underruns under clustered switches. Not covered: uncached undo (no
+fetch happened), the DROID. Evidence: `fixed-memory-engine/evidence/2026-12-11-d7-device-qualification.md`.
+
 **2026-11-12 — `main.cpp` restructured; code hygiene stage D; DEC-299 (branch `feature/delete-legacy`).** Owner: "find
 the main.cpp hard to read". `main.cpp` (917 → 301 lines) is now `setup()` and a `loop()` of nine numbered stages over
 named modules in `src/` (namespace `firmware`): `MidiInput`, `MidiPorts`, `GpioEncoder`, `DeviceSettings`,

@@ -103,6 +103,7 @@ revision 3 is the baseline; no whole-plan revisions.
 - [x] E6.2f Live occupancy while recording, compared with the composed next cycle (`test_content_engine_live_occupancy`, mutation-checked).
 - [x] E0.4b Live tolerances D1–D3 accepted by the owner (2026-11-05): no playback delay; the stored runs give the composed result from the next cycle.
 - [ ] D7 Device qualification of the transition targets (E10): 8 dense tracks, cached / uncached Undo-Redo, 64-bar loops and worst checkpoint misses, continuous overdubbing with revision changes, display + USB/DIN + SD, clustered workload; boundary counts, hard misses, max grain, CPU capacity.
+  First run 2026-12-11 (`484f69b7…`, `scripts/engine_d7_qualification.py`): **not passed** — no missed hard deadline or overrun, grains ≤ 29 % of the time, 30/30 overdubs and every undo / redo; but the tick stage 30–34 ms under dense output (NoteOns 16 ms late on USB, 55 ms on DIN, thousands expired: E6.2), the display grain 1.5 ms after 31 dense layers (> g), the LED stage 3.9 ms (> B_max), 4 underruns under clustered switches. Uncached undo not exercised. Evidence: [`evidence/2026-12-11-d7-device-qualification.md`](evidence/2026-12-11-d7-device-qualification.md).
 - [ ] E6.2 Tick path: per-tick cap from the measured cost (bench `tick_*`, 2026-11-05: ~2 µs per emit, burst 2,773 rows in one tick; the player loses emits beyond its buffer — must spill), occupancy mask, sounding ledger, port FIFOs; scheduler wiring with boundary deadlines. Owner: tick time share for playback.
 
 ## E7 — display
