@@ -73,31 +73,61 @@ inline int16_t rowOf(const RollView& v, uint8_t pitch) {
   if (y > v.y1) y = v.y1;
   return static_cast<int16_t>(y);
 }
-/// Draws [start, start + length) (loop positions) of the pitch's row, clipped to the view and to the band.
-inline void span(const RollView& v, uint8_t* fb, uint16_t width, int16_t rowFrom, int16_t rowTo, uint32_t start,
-                 uint32_t length, uint8_t pitch, uint8_t value) {
-  if (pitch < v.lowPitch || pitch > v.highPitch || v.loop == 0 || v.ticks == 0) return;
-  const int16_t y = rowOf(v, pitch);
-  if (y < rowFrom || y > rowTo) return;
+/// A band's rows of the pitches: computed once per band, so a note outside the band is rejected by one load.
+struct BandRows {
+  int16_t row[128];         // the pitch's row, or -1 outside the view's range or the band
+  uint8_t lowest, highest;  // the band's pitches (none when lowest > highest): rows fall as pitch rises
+  BandRows(const RollView& v, int16_t rowFrom, int16_t rowTo) : lowest(1), highest(0) {
+    for (uint16_t p = 0; p < 128; ++p) {
+      row[p] = -1;
+      if (p < v.lowPitch || p > v.highPitch) continue;
+      const int16_t y = rowOf(v, static_cast<uint8_t>(p));
+      if (y < rowFrom || y > rowTo) continue;
+      row[p] = y;
+      if (lowest > highest) lowest = static_cast<uint8_t>(p);
+      highest = static_cast<uint8_t>(p);
+    }
+  }
+};
+
+/// Pixel columns [xa, xb] of [start, start + length) (loop positions) in the view; false when outside it.
+inline bool columns(const RollView& v, uint32_t start, uint32_t length, int16_t& xa, int16_t& xb) {
+  if (v.loop == 0 || v.ticks == 0) return false;
   const uint32_t rel = (start + v.loop - v.first % v.loop) % v.loop;  // ticks from the view's left edge
-  if (rel >= v.ticks) return;
+  if (rel >= v.ticks) return false;
   const uint32_t end = rel + length > v.ticks ? v.ticks : rel + length;
   const int32_t w = v.x1 - v.x0;
-  const int16_t xa = static_cast<int16_t>(v.x0 + map(rel, 0, v.ticks, 0, w));
-  int16_t xb = static_cast<int16_t>(v.x0 + map(end, 0, v.ticks, 0, w));
+  xa = static_cast<int16_t>(v.x0 + map(rel, 0, v.ticks, 0, w));
+  xb = static_cast<int16_t>(v.x0 + map(end, 0, v.ticks, 0, w));
   if (xb < xa) xb = xa;
-  for (int16_t x = xa; x <= xb && x <= v.x1; ++x) pixel(fb, width, x, y, value);
+  if (xb > v.x1) xb = v.x1;
+  return true;
+}
+
+inline void run(uint8_t* fb, uint16_t width, int16_t xa, int16_t xb, int16_t y, uint8_t value) {
+  for (int16_t x = xa; x <= xb; ++x) pixel(fb, width, x, y, value);
+}
+
+/// Draws [start, start + length) (loop positions) of the pitch's row, clipped to the view and to the band.
+inline void span(const RollView& v, const BandRows& b, uint8_t* fb, uint16_t width, uint32_t start, uint32_t length,
+                 uint8_t pitch, uint8_t value) {
+  if (pitch > 127 || b.row[pitch] < 0) return;
+  int16_t xa, xb;
+  if (columns(v, start, length, xa, xb)) run(fb, width, xa, xb, b.row[pitch], value);
 }
 
 }  // namespace roll
 
-/// Rows [rowFrom, rowTo] of the detailed note layer. O(segments of the visible bars + overlay cells in the band).
+/// Rows [rowFrom, rowTo] of the detailed note layer. O(segments of the visible bars + a dense bar's columns x the band's
+/// pitches + overlay notes): a note outside the band costs one table load.
 template <typename Store, typename Overlay>
 void drawRollBand(const Store& store, const Overlay* overlay, const RollView& v, uint8_t* fb, uint16_t width,
                   int16_t rowFrom, int16_t rowTo) {
   if (rowFrom < v.y0) rowFrom = v.y0;
   if (rowTo > v.y1) rowTo = v.y1;
   if (rowFrom > rowTo || v.loop == 0 || v.barTicks == 0) return;
+  const roll::BandRows rows(v, rowFrom, rowTo);
+  if (rows.lowest > rows.highest && overlay == nullptr) return;  // no pitch of the view in this band
   const uint32_t bars = (v.loop + v.barTicks - 1) / v.barTicks;
   const uint32_t viewBars = (v.ticks + v.barTicks - 1) / v.barTicks + 1;
   const uint32_t firstBar = (v.first % v.loop) / v.barTicks;
@@ -110,22 +140,25 @@ void drawRollBand(const Store& store, const Overlay* overlay, const RollView& v,
     if (d.kind == Kind::Span) {
       for (uint16_t i = 0; i < d.header->count; ++i) {
         const auto& s = d.span->segments[i];
-        const bool hi = roll::highlighted(v, base + s.start, s.pitch);
         const bool muted = isMuted(s.velocity);
-        roll::span(v, fb, width, rowFrom, rowTo, base + s.start, s.length, s.pitch,
+        if (rows.row[s.pitch & 0x7F] < 0) continue;
+        const bool hi = roll::highlighted(v, base + s.start, s.pitch);
+        roll::span(v, rows, fb, width, base + s.start, s.length, s.pitch,
                    muted ? (hi ? kRollMutedHighlightBrightness : kRollMutedBrightness)
                          : (hi ? kRollHighlightBrightness : kRollNoteBrightness));
       }
     } else if (d.kind == Kind::Dense) {
       const uint32_t col = v.barTicks / 32 == 0 ? 1 : v.barTicks / 32;
-      for (uint8_t c = 0; c < 32; ++c)
-        for (uint8_t p = v.lowPitch; p <= v.highPitch && p < 128; ++p)
-          if (d.span->raster[c][p / 8] & (1u << (p % 8)))
-            roll::span(v, fb, width, rowFrom, rowTo, base + c * col, col, p, kRollNoteBrightness);
+      for (uint8_t c = 0; c < 32 && rows.lowest <= rows.highest; ++c) {
+        int16_t xa, xb;
+        if (!roll::columns(v, base + c * col, col, xa, xb)) continue;
+        for (uint16_t p = rows.lowest; p <= rows.highest; ++p)
+          if (d.span->raster[c][p / 8] & (1u << (p % 8))) roll::run(fb, width, xa, xb, rows.row[p], kRollNoteBrightness);
+      }
     } else if (d.kind == Kind::Density) {
       for (uint8_t p = v.lowPitch; p <= v.highPitch && p < 128; ++p) {
         const uint8_t n = (d.density->counts[p / 2] >> ((p & 1) * 4)) & 0x0F;
-        if (n != 0) roll::span(v, fb, width, rowFrom, rowTo, base, v.barTicks, p, kRollDensityBrightness);
+        if (n != 0) roll::span(v, rows, fb, width, base, v.barTicks, p, kRollDensityBrightness);
       }
     }
   }
@@ -137,10 +170,10 @@ void drawRollBand(const Store& store, const Overlay* overlay, const RollView& v,
     if (d.kind != Store::Kind::Span) continue;
     for (uint16_t i = 0; i < d.header->count; ++i) {
       const auto& s = d.span->segments[i];
-      if (s.flags & 0x10) continue;
+      if ((s.flags & 0x10) || rows.row[s.pitch & 0x7F] < 0) continue;
       const uint32_t at = bar * v.barTicks + s.start;
       const bool hi = roll::highlighted(v, at, s.pitch);
-      roll::span(v, fb, width, rowFrom, rowTo, at, 0, s.pitch,
+      roll::span(v, rows, fb, width, at, 0, s.pitch,
                  isMuted(s.velocity) ? (hi ? kRollMutedHighlightStartBrightness : kRollMutedStartBrightness)
                                      : (hi ? kRollHighlightStartBrightness : kRollNoteStartBrightness));
     }
@@ -152,10 +185,10 @@ void drawRollBand(const Store& store, const Overlay* overlay, const RollView& v,
   for (uint16_t i = 0; i < overlay->count(); ++i) {
     const auto n = overlay->note(i);
     if (n.end >= n.start) {
-      roll::span(v, fb, width, rowFrom, rowTo, n.start, n.end - n.start + 1, n.pitch, n.value);
+      roll::span(v, rows, fb, width, n.start, n.end - n.start + 1, n.pitch, n.value);
     } else if (oLoop != 0) {
-      roll::span(v, fb, width, rowFrom, rowTo, n.start, oLoop - n.start, n.pitch, n.value);
-      roll::span(v, fb, width, rowFrom, rowTo, 0, n.end + 1, n.pitch, n.value);
+      roll::span(v, rows, fb, width, n.start, oLoop - n.start, n.pitch, n.value);
+      roll::span(v, rows, fb, width, 0, n.end + 1, n.pitch, n.value);
     }
   }
 }

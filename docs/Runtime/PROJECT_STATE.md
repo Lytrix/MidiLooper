@@ -1,3 +1,11 @@
+**2026-12-12 — screen stage: roll bands bounded (owner: "Yes, screen stage").** Attributed with temporary timers: every
+roll band took 1.1–1.76 ms under dense content — `drawRollBand` walked every visible bar per band and computed each
+note's row (a 64-bit `map`) before rejecting it. Now `BandRows` computes the band's pitch rows once; a dense bar walks
+only the band's pitches with its columns computed once. Band-composition guard test (equal frames; the timing is the
+device's), native 549 passed. Device `2e70f018…` (boot clean), D7 all phases: screen stage ≤ 1,125 µs (D 1,583 → 412),
+non-engine ≤ 1,918 µs — every D7 timing gate held on this run. Open before D7 is ticked: clustered-switch underruns
+(0–4 a run, unattributed), an uncached-undo phase. Evidence: the D7 evidence file, § Screen stage.
+
 **2026-12-12 — display grain bounded (owner: "Yes, display grain").** Attributed with temporary timers: at 31 dense
 layers one display grain drew a whole composed window (`TileSweep::consume`, 1,162 entries, 1.07 ms). A window is now
 drawn over grains, ≤ 256 entries each (`kConsumePerGrain`; state in existing padding, RAM2 unchanged; a gather's

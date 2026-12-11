@@ -176,6 +176,43 @@ void test_bands_touch_only_their_rows() {
   TEST_ASSERT_TRUE(lit(31, 31) > 0);
 }
 
+// A frame drawn in uneven bands equals one drawn whole: span, dense and density bars and the overlay, a view range
+// wider than the rows (several pitches a row) and one narrower (rows skipped).
+void test_bands_compose_the_whole_frame() {
+  gStore.setDetail(0, 1);
+  std::vector<NoteSegment> segs;
+  for (uint8_t i = 0; i < 40; ++i) segs.push_back({static_cast<uint16_t>(i * 19), 40, static_cast<uint8_t>(30 + i * 2), 100, 0, 0});
+  span(1, 0, segs, 7);
+  const uint16_t t = gStore.takeSpare();
+  std::memset(gStore.tile(t).raster, 0, sizeof gStore.tile(t).raster);
+  for (uint8_t c = 0; c < 32; ++c)
+    for (uint8_t q = 0; q < 6; ++q) gStore.tile(t).raster[c][(20 + c + q * 13) / 8] |= 1u << ((20 + c + q * 13) % 8);
+  gStore.header(t) = Store::Header{7, 300, 1, true};
+  gStore.publishSpan(0, 1, t);
+  DensityTile d{};
+  d.counts[70 / 2] |= 3u << ((70 & 1) * 4);
+  gStore.publishDensity(1, 2, d, 7);
+  gOverlay.setLoop(kLoop);
+  gOverlay.noteOn(kBar * 3 + 10, 55, 100);
+  gOverlay.noteOff(kBar * 3 + 300, 55);
+  for (const auto& r : {std::pair<uint8_t, uint8_t>{0, 127}, std::pair<uint8_t, uint8_t>{50, 60}}) {
+    RollView v = view(1);
+    v.lowPitch = r.first;
+    v.highPitch = r.second;
+    std::memset(gFb, 0, sizeof gFb);
+    drawRollBand(gStore, &gOverlay, v, gFb, kW, 0, 31);
+    uint8_t whole[sizeof gFb];
+    std::memcpy(whole, gFb, sizeof gFb);
+    std::memset(gFb, 0, sizeof gFb);
+    for (int16_t from : {0, 5, 13, 14, 26}) {
+      const int16_t to = from == 0 ? 4 : from == 5 ? 12 : from == 13 ? 13 : from == 14 ? 25 : 31;
+      drawRollBand(gStore, &gOverlay, v, gFb, kW, from, to);
+    }
+    TEST_ASSERT_EQUAL_MEMORY(whole, gFb, sizeof gFb);
+    TEST_ASSERT_TRUE(lit(0, 31) > 100);
+  }
+}
+
 void test_dense_raster_density_fallback_and_extent() {
   gStore.setDetail(0, 1);
   const uint16_t t = gStore.takeSpare();
@@ -388,6 +425,7 @@ int main(int, char**) {
   RUN_TEST(test_touching_notes_show_each_start);
   RUN_TEST(test_a_muted_note_is_drawn_dim);
   RUN_TEST(test_bands_touch_only_their_rows);
+  RUN_TEST(test_bands_compose_the_whole_frame);
   RUN_TEST(test_dense_raster_density_fallback_and_extent);
   RUN_TEST(test_the_live_overlay_draws_on_top);
   RUN_TEST(test_root_overlay_then_tiles_then_clear);

@@ -271,3 +271,56 @@ resuming where the last grain stopped. The next window is composed only once the
 - **The screen stage**: 1.46–1.72 ms in B0, D, E and F, which takes the non-engine stretch to 2.19–2.48 ms
   (B_max = 2,000 µs).
 - **Uncached undo**: not exercised.
+
+## Screen stage: roll bands bounded (2026-12-12, owner: "Yes, screen stage")
+
+**Attribution** (image `d1bab108…`, temporary timers since removed). The worst time of each pass of a frame, in µs:
+
+| Phase | Tracks + grid | Band 1 | Band 2 | Band 3 | Band 4 | Status + windows | `display()` |
+|---|---|---|---|---|---|---|---|
+| B0 | 103 | **1,761** | **1,500** | **1,570** | **1,548** | 185 | 38 |
+| B | 87 | 460 | 435 | 412 | 423 | 120 | 37 |
+| D | 92 | **1,209** | **1,366** | **1,307** | **1,319** | 133 | 38 |
+| E and F | 88 | **1,094–1,096** | **1,236–1,243** | **1,178–1,188** | **1,200–1,208** | 127–139 | 37–40 |
+
+**Cause.** `drawRollBand` walked every visible bar in full for each band. Every segment, and every column × pitch of a
+dense bar, computed its row with a 64-bit `map` before being rejected as outside the band. All four bands therefore
+cost about the same, and each cost as much as a whole frame's notes.
+
+**Change** (`PianoRollRender.h`):
+- `BandRows` computes the band's pitch rows once per band, as 128 loads, so a note outside the band is rejected by
+  one table load.
+- A dense bar walks only the band's pitches, and computes each column's x positions once (`columns`, `run`).
+- A band with no pitch of the view returns at once, unless an overlay is drawn.
+
+**Test.** New `test_bands_compose_the_whole_frame`: span, dense and density bars plus the overlay, with a pitch range
+both wider and narrower than the rows, drawn in uneven bands, must equal the frame drawn whole. It passes on the old
+renderer too: it guards that the output is unchanged, and the timing is the device's to show.
+
+**Builds and tests.**
+- Full native suite: 549 / 549 passed.
+- Image `2e70f018…`: RAM1 free locals 41,024 B (unchanged).
+- Boot: `boot_reset,crash=0` and `BOOT,load,ok`.
+
+**D7, all phases** (`captures/engine_d7_20261212_004203.*`), before → after:
+
+| | B0 | B | C | D | E | F |
+|---|---|---|---|---|---|---|
+| Screen stage | 1,722 → **1,125** | 490 → 336 | 474 → 326 | 1,583 → **412** | 1,457 → **199** | 1,457 → **312** |
+| Non-engine stretch (≤ 2,000) | 2,478 → **1,918** | 897 → 756 | 1,013 → 888 | 2,437 → **1,273** | 2,185 → **937** | 2,234 → **1,082** |
+| Worst pass | 3.8 → 3.9 ms | 2.1 → 2.0 ms | 1.6 → 1.7 ms | 5.0 → 3.8 ms | 4.6 → 3.6 ms | 4.9 → 3.5 ms |
+
+B0 stays the highest because the take being recorded draws as the overlay over a 16-bar view.
+
+**Other checks.**
+- 30 / 30 overdubs; 20 / 20 and 60 / 60 undo / redo.
+- No missed hard deadline, no overrun.
+- The worst grain is 465 µs.
+- Underruns in C: 2 in this run (0–4 across runs). Not attributed.
+
+**D7 timing gates: all now held** on this run (tick stage, grains, non-engine stretch, no missed deadline).
+
+**Still open before D7 can be ticked:**
+- **The clustered-switch underruns**: 0–4 a run, varying between runs.
+- **Uncached undo**: not exercised, because this driver's undo never fetched from the card.
+- **DIN under eight dense tracks**: beyond its wire by design; it expires notes and does not stall.
