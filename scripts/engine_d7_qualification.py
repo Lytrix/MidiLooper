@@ -116,6 +116,8 @@ def play_snapshot(c: Console) -> dict:
         elif l.startswith("#ENGINE,play_port,"):
             f = fields(l)
             snap["ports"][f["p"]] = f
+        elif l.startswith("#ENGINE,tickparts,"):  # present only on an attribution image
+            snap["tickparts"] = fields(l)
     return snap
 
 
@@ -189,6 +191,10 @@ class Run:
         (ROOT / "captures").mkdir(exist_ok=True)
         self.c = Console(ROOT / "captures" / f"engine_d7_{stamp}.log")
         self.m = Midi()
+        self.drain = None
+        if args.drain_usb:  # the computer reads the board's USB MIDI output, as a DAW would
+            name = next(n for n in mido.get_input_names() if "Teensy" in n)
+            self.drain = mido.open_input(name, callback=lambda msg: None)
         self.out = Path(args.out or ROOT / "captures" / f"engine_d7_{stamp}.jsonl")
         self.args = args
 
@@ -200,6 +206,8 @@ class Run:
         worst = take(self.c)
         b = play_snapshot(self.c)
         row = {"phase": name, "wall_s": round(time.time() - t0, 1), **worst, **delta(a, b), **info, **extra}
+        if "tickparts" in b:
+            row["tickparts"] = b["tickparts"]
         with self.out.open("a") as f:
             f.write(json.dumps(row) + "\n")
         s, p = row["sched"], row.get("pass", {})
@@ -210,6 +218,8 @@ class Run:
               f"cpu={s['cpu_share_grains']}  underruns={sum(t['underruns'] for t in row['tracks'].values())}  "
               f"warmups={sum(t['warmup_starts'] for t in row['tracks'].values())}  "
               f"late_on={[q['max_on_late_us'] for q in row['ports'].values()]}  gaps={len(row['gaps'])}", flush=True)
+        if "tickparts" in row:
+            print(f"    ticks={stages.get('ticks')}  parts={row['tickparts']}", flush=True)
         return row
 
     def hold(self, seconds):
@@ -242,6 +252,7 @@ class Run:
         self.check_scratch_empty()
         c.result(f"!ENGINE bpm {BPM}")
         c.result("!ENGINE start")
+        phases = self.args.phases
 
         def record_all():  # each recorded track then plays its take: track t records while t tracks play
             for t, s in enumerate(SCRATCH_SLOTS):
@@ -252,6 +263,9 @@ class Run:
         self.launch_all(OWNER_SLOTS)
         time.sleep(4 * BAR_S)
         self.measure("A_owner_set_8_tracks", self.hold(self.args.window))
+        if phases == "BA":
+            self.cleanup()
+            return
 
         def clustered():
             for i in range(10):
@@ -314,7 +328,11 @@ class Run:
             return {"undo_redo_ok": n}
         self.measure("F_uncached_undo_redo_after_reboot", cold_undo)
 
-        # Leave the scratch slots empty again (each take undone to before its Record; the steps stay as redo).
+        self.cleanup()
+
+    def cleanup(self):
+        """Leaves the scratch slots empty again (each take undone to before its Record; the steps stay as redo)."""
+        c = self.c
         for t in range(8):
             c.result(f"!ENGINE launch {t} {OWNER_SLOTS[t]}")
         time.sleep(2 * BAR_S)
@@ -322,6 +340,7 @@ class Run:
             for _ in range(40):
                 if c.result(f"!ENGINE undo {s}") != 0:
                     break
+        time.sleep(15)  # the undo reaches the card some seconds later: a reboot before then restores the takes
         print(json.dumps(history(c)), flush=True)
         c.result("!ENGINE stop")
         print(f"results: {self.out}", flush=True)
@@ -331,6 +350,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--window", type=float, default=60.0, help="seconds per steady phase (A, B)")
     ap.add_argument("--chord", type=int, default=8, help="notes per 16th in the dense takes and overdubs")
+    ap.add_argument("--phases", choices=("all", "BA"), default="all", help="BA: the dense takes, B and A only")
+    ap.add_argument("--drain-usb", action="store_true", help="read the board's USB MIDI output during the run")
     ap.add_argument("--out", help="JSON lines file (default: captures/engine_d7_<stamp>.jsonl)")
     Run(ap.parse_args()).go()
 

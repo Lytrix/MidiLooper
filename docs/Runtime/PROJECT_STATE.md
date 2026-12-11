@@ -1,3 +1,12 @@
+**2026-12-11 — D7: the 30 ms tick stage attributed to DIN writes blocking (owner: "Yes, attribute it").** Temporary
+timers (removed; image `3ab783d7…`) on the tick stage's parts: DIN writes blocked 1–3.7 ms in thousands of calls; USB
+rarely, unchanged when the computer read the USB output; `clockTick` ≤ 2.7 ms. Mechanism: `MidiOutputHub::next` starts a
+message at `max(txFreeAt, queued time)`, never `now`, so under a backlog `transmit` releases up to 32 messages a call;
+with the LED / motor feedback also writing to DIN outside that pacing, the 552-byte DIN buffer fills and `Serial8.write`
+waits for the wire, once per tick. Direction for E6.2 (not implemented): start no earlier than `now`, write DIN only
+with room, count feedback against the same wire. The A-phase LED spike is not DIN (still unattributed). Board back on
+`484f69b7…`. Evidence: the D7 evidence file, § Attribution.
+
 **2026-12-11 — D7 device qualification, first run: not passed (branch `feature/engine-sets-browser`).** Owner: "Run D7
 qualification". New read-only `!ENGINE play` (the scheduler's report, time in grains, per-track `PlaybackTrack::Stats`,
 per-port lateness — counted on the device, never reported before) and `scripts/engine_d7_qualification.py` (300 BPM, the

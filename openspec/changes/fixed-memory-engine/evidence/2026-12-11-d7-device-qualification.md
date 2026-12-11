@@ -115,3 +115,53 @@ A queued Record on a playing track starts at that track's loop end (`TrackContro
 Track 0 was playing the 64-bar slot, so every take was ended before it began, and only one 105-bar take landed (slot
 14, undone). The script now records on stopped tracks first. That run's phase labels do not hold, but it saw the same
 signals: `send` 4.4 ms, `ticks` 4.3 ms, LEDs 3.9 ms, and DIN NoteOns 28–40 ms late.
+
+## Attribution: the 30 ms tick stage is DIN writes blocking (2026-12-11, owner: "Yes, attribute it")
+
+Temporary timers, since removed, split the tick stage into its parts:
+- `EngineRoot::clockTick`;
+- each port's writes in `MidiPorts::transmit`: DIN, USB `usbMIDI.send`, `send_now`, and the host drain;
+- the LED feedback's DIN write.
+
+Each part's worst single call was recorded, plus the calls over 1 ms. Image `3ab783d7…`, phases B0, B (30 s) and A
+(30 s), run twice: once as before, and once with the computer reading the board's USB MIDI output (`--drain-usb`).
+Raw: `captures/engine_d7_20261211_235058.*`, `captures/engine_d7_20261211_235449.*`.
+
+| Part (worst single call) | B0 | B | A (owner's set) | B, USB drained |
+|---|---|---|---|---|
+| tick stage (the whole stage) | 31,263 µs | 32,202 µs | 1,568 µs | 46,007 µs |
+| `clockTick` | 2,662 µs | 119 µs | 58 µs | 105 µs |
+| **DIN writes** (`sendDin` of the hub's batch) | **3,710 µs** | **3,193 µs** | 10 µs | **3,655 µs** |
+| DIN calls over 1 ms (cumulative) | 7,028 | 18,731 | 18,876 | 15,644 |
+| USB `usbMIDI.send` | 3,780 µs | 2,143 µs | 2,957 µs | 1,268 µs |
+| USB calls over 1 ms (cumulative) | 12 | 14 | 21 | 20 |
+| LED feedback's DIN write | 1,263 µs | 1,261 µs | 2 µs | 1,258 µs |
+
+- **The stage is DIN.** Thousands of DIN writes block for 1–3.7 ms. The stage's `while (clock.due…)` loop runs a
+  `transmit` after each tick, so each block lets more ticks fall due, and one pass reaches 30–46 ms.
+- **USB is not the cause.** USB writes block rarely (12–30 calls in the whole run, up to 3.8 ms). Reading the USB
+  output on the computer changed nothing. `clockTick` reached 2.7 ms once, while the takes were being recorded.
+- **Mechanism.** `MidiOutputHub::next` starts a message at `max(txFreeAt, its queued or due time)` and `sendAt` sets
+  `txFreeAt = start + messageMicros`. `now` is not in that maximum. Under a backlog the queued times are in the past,
+  so each message moves `txFreeAt` only to another past time, and `transmit` keeps releasing until its cap: 32 messages
+  (96 bytes) per call. The hub's model of the wire therefore runs ahead of the real wire.
+  - The DIN driver's buffer holds 40 + 512 bytes (`gDinTx`), and `sendDin` writes without checking room, so
+    `Serial8.write` waits for the 31,250-baud wire (about 320 µs a byte).
+  - The LED and motor feedback also write to DIN outside the hub's pacing (`MidiPorts::sendLed`), using up wire time
+    the hub counts as free. This is the LED stage's 1.26 ms DIN writes, and likely part of finding 3.
+  - Lateness and expiry are judged against the model's past start times, so too few NoteOns expire.
+- **The A-phase LED stage (3.9 ms) is not DIN.** Its DIN writes stayed at 2 µs, so that spike is something else, still
+  unattributed.
+
+Direction for **E6.2 — tick path** (not implemented; for the owner):
+- a message starts no earlier than `now`;
+- DIN is written only while `Serial8.availableForWrite()` has room for it, otherwise it stays in the hub, where it
+  expires by its own rule;
+- feedback writes to DIN are counted against the same wire time.
+
+Then a backlog would show up as expired or suppressed notes, never as a blocked main loop. A host RED on the hub can pin
+the first rule: queue a backlog, call `transmit` long after `txFreeAt`, expect at most the messages that fit by `now`.
+
+Housekeeping found on the way: an undo is written to the card some seconds after it is made. The script's cleanup
+stopped the transport and the board was rebooted at once, so all eight scratch takes came back at boot. They were
+undone again and saved (`saves=8`); the script now waits 15 s after its cleanup.
