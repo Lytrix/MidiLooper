@@ -116,7 +116,7 @@ def play_snapshot(c: Console) -> dict:
         elif l.startswith("#ENGINE,play_port,"):
             f = fields(l)
             snap["ports"][f["p"]] = f
-        elif l.startswith("#ENGINE,tickparts,"):  # present only on an attribution image
+        elif l.startswith("#ENGINE,tickparts,") or l.startswith("#ENGINE,dispparts,"):  # an attribution image only
             snap["tickparts"] = fields(l)
     return snap
 

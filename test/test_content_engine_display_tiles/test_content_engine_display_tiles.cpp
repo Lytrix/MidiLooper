@@ -205,6 +205,29 @@ void test_dense_bar() {
   TEST_ASSERT_EQUAL_UINT32(0, gSweep.overflow());
 }
 
+// A dense window is drawn over several grains: one grain draws at most `kConsumePerGrain` of its entries (a grain stays
+// under g at any density; D7, 2026-12-12: 1,162 entries took 1.07 ms in one grain), and the tiles come out the same.
+void test_a_dense_window_is_drawn_over_several_grains() {
+  std::vector<N> a;
+  for (uint32_t i = 0; i < 600; ++i) a.push_back({1 + i, static_cast<uint8_t>(20 + i % 100), i * 2, i * 2 + 1});
+  gStore.setDetail(0, 0);
+  const ManifestId m = manifest({run(a, RunKind::kRecord)}, 1);
+  TEST_ASSERT_EQUAL(Sweep::Status::Running, gSweep.start(gComp, gStore, gManifests, gRuns, 0, m, kWin, kBar));
+  uint32_t partial = 0;  // grains that left a window part-drawn
+  uint16_t before = 0;
+  while (gSweep.step(gWin, 128) == Sweep::Status::Running) {
+    const uint16_t now = gSweep.windowEntriesDrawn();
+    if (now > before) TEST_ASSERT_TRUE(now - before <= Sweep::kConsumePerGrain);
+    if (now > 0) ++partial;
+    before = now;
+  }
+  TEST_ASSERT_EQUAL(Sweep::Status::Done, gSweep.status());
+  TEST_ASSERT_TRUE(partial > 0);
+  TEST_ASSERT_TRUE(rasterBit(0, 0, 0, 20));                                  // the first note
+  TEST_ASSERT_TRUE(rasterBit(0, 1, (599 * 2 - kBar) * 32 / kBar, 20 + 599 % 100));  // the last, in bar 1
+  TEST_ASSERT_EQUAL_UINT32(0, gSweep.overflow());
+}
+
 // The draw rule never blanks: Undo with a starved sweep shows the previous tiles; a superseded sweep returns its spare
 // and its pin; a focus switch shows density until the new detail tiles are swept; with no spare left the density
 // tile is still published.
@@ -449,6 +472,7 @@ int main(int, char**) {
   RUN_TEST(test_one_loop_unless_the_wrap_reach_needs_more);
   RUN_TEST(test_density_for_other_slots);
   RUN_TEST(test_dense_bar);
+  RUN_TEST(test_a_dense_window_is_drawn_over_several_grains);
   RUN_TEST(test_draw_rule_never_blanks);
   RUN_TEST(test_live_overlay_keeps_the_recorded_notes);
   RUN_TEST(test_display_jobs_focus_first_and_newest_wins);

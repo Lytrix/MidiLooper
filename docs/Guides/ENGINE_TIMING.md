@@ -245,6 +245,9 @@ First run, not passed: the tick stage reached 30–34 ms with eight dense tracks
 
 Re-run after the DIN pacing fix (2026-12-12): the tick stage 0.2–2.6 ms, the LED stage ≤ 0.4 ms, no underrun; still over
 budget: the display grain (1.7 ms after 31 dense layers) and the screen stage (≤ 1.7 ms). Same evidence file.
+After the display grain was bounded (a composed window drawn over grains, ≤ 256 entries each), the worst display grain
+is 452 µs; the screen stage remains.
+
 
 ## When a figure changes
 

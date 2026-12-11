@@ -14,6 +14,8 @@ History behind these lines: DEC-298 (comment history, moved) § Display in the d
 - An empty or cleared slot shows nothing; a swept slot is never blank (a density line until its detail tile exists).
 - The overlay keeps notes in loop positions, so it draws at any scale: a first take's view grows with the clock.
 - The display cursor is shared with the NOTE_EDIT gather: a gather stops the running sweeps.
+- A sweep grain draws at most `kConsumePerGrain` window entries; a composed window is drawn over grains, and the
+  next one composed only after. A user of the shared window (the gather) must cancel the sweep first (`yield`).
 - A note's first pixel is brighter than its bar, so touching notes on a pitch read as separate; a muted note is dim.
 - The preview roll (get a loop) has its own tile slot past the 64 working-set slots.
 

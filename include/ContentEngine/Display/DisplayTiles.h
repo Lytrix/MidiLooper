@@ -169,6 +169,7 @@ class TileSweep {
   enum class Status : uint8_t { Idle, Running, Done, Superseded, Refused };
   static constexpr uint32_t kIndexGrain = 256;
   static constexpr uint8_t kMaxOpen = 64;  // notes open while a bar is built (composer tracks 48 effective instances)
+  static constexpr uint16_t kConsumePerGrain = 256;  // window entries drawn a grain (~0.9 µs each on the device)
 
   /// Pins `manifest` and sweeps it into `slot`'s tiles (span tiles too when the slot has detail tiles).
   Status start(SpanWindowComposer& composer, Store& store, Manifests& manifests, Runs& runs, uint8_t slot, ManifestId manifest,
@@ -180,6 +181,8 @@ class TileSweep {
     window_ = windowTicks;
     bar_ = barTicks;
     composing_ = false;
+    consuming_ = false;
+    consumeAt_ = 0;
     bindStarted_ = false;
     cycle_ = 0;
     openCount_ = 0;
@@ -202,6 +205,12 @@ class TileSweep {
   Status step(Window& w, uint32_t maxRows) {
     if (status_ != Status::Running) return status_;
     if (store_->wanted(slot_) != identity_) return stop(Status::Superseded);
+    if (consuming_) {  // a composed window, drawn over grains before the next one is composed into `w`
+      if (!consume(w)) return status_;
+      consuming_ = false;
+      if (cycle_ == 1 && currentBar_ >= deferred_) return stop(Status::Done);
+      return status_;
+    }
     if (!composing_) {
       const IndexResult r = source_.prepare(kIndexGrain);
       if (r == IndexResult::CapacityExceeded) return stop(Status::Refused);
@@ -237,8 +246,8 @@ class TileSweep {
     }
     if (!composer_->composeRows(w, maxRows)) return status_;
     ++windows_;
-    consume(w);
-    if (cycle_ == 1 && currentBar_ >= deferred_) return stop(Status::Done);
+    consuming_ = true;  // drawn from the next grain on: this one composed
+    consumeAt_ = 0;
     return status_;
   }
 
@@ -251,6 +260,8 @@ class TileSweep {
   uint32_t windows() const { return windows_; }  // windows composed: one loop, plus the bars the wrap reach touches
   /// Bar-crossing notes beyond the sweep's open table (cannot happen inside W: the composer holds at most 48).
   uint32_t overflow() const { return overflow_; }
+  /// Entries of the composed window drawn so far (0 between windows): a grain advances it by at most `kConsumePerGrain`.
+  uint16_t windowEntriesDrawn() const { return consuming_ ? consumeAt_ : 0; }
 
  private:
   struct Open {
@@ -261,9 +272,11 @@ class TileSweep {
     bool before;  // started before this cycle (held across the loop end)
   };
 
-  /// The window's entries, in tick order: NoteOn starts, TERMINAL ends; every bar boundary they pass is finished.
-  void consume(const Window& w) {
-    for (uint16_t k = 0; k < w.count; ++k) {
+  /// The window's entries, in tick order: NoteOn starts, TERMINAL ends; every bar boundary they pass is finished. At
+  /// most `kConsumePerGrain` entries a call, resumed at `consumeAt_`; true once the window is drawn.
+  bool consume(const Window& w) {
+    const uint16_t until = w.count - consumeAt_ > kConsumePerGrain ? consumeAt_ + kConsumePerGrain : w.count;
+    for (uint16_t k = consumeAt_; k < until; ++k) {
       const SpanEntry& e = w.entries[k];
       while (e.tick >= (currentBar_ + 1) * bar_) finishBar();
       if (e.terminal) {
@@ -287,7 +300,10 @@ class TileSweep {
       }
       open_[openCount_++] = n;
     }
+    consumeAt_ = until;
+    if (consumeAt_ < w.count) return false;
     while ((currentBar_ + 1) * bar_ <= w.end && currentBar_ * bar_ < loop_) finishBar();
+    return true;
   }
 
   void beginBar() {
@@ -368,11 +384,12 @@ class TileSweep {
   Store* store_ = nullptr;
   SourceLease<SpanWindowComposer, Manifests, Runs> source_;
   uint8_t slot_ = 0;
-  bool composing_ = false, dense_ = false;
+  bool composing_ = false, dense_ = false, consuming_ = false;  // with `slot_`: no padding added (RAM2 budget)
   uint32_t identity_ = 0, window_ = 0, bar_ = 0, loop_ = 0, cycle_ = 0, currentBar_ = 0, bars_ = 0, overflow_ = 0,
            deferred_ = 0, windows_ = 0;
   uint16_t segCount_ = 0, spare_ = 0xFFFF;
   uint8_t openCount_ = 0;
+  uint16_t consumeAt_ = 0;  // the next window entry to draw while `consuming_` (in padding: RAM2 budget)
   Open open_[kMaxOpen];
   DensityTile density_;
   Status status_ = Status::Idle;

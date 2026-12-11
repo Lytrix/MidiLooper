@@ -225,3 +225,49 @@ Findings, updated:
 6. **Uncached undo is still not exercised.**
 
 D7 therefore still does not pass, on the display grain and the screen stage only.
+
+## Display grain bounded (2026-12-12, owner: "Yes, display grain")
+
+**Attribution** (image `acda39af…`, temporary timers since removed). The worst parts of one display grain:
+
+| Part | B0 | C | D, E and F (31 dense layers) |
+|---|---|---|---|
+| `composeRows` | 229 µs | 157 µs | 433–439 µs |
+| **`consume`** | 338 µs | 254 µs | **1,065–1,073 µs, at 1,135–1,162 entries** |
+| `bindStep` | 171 µs | 142 µs | 240–289 µs |
+| wrap (`nextCycle`) | 11 µs | 9 µs | 184–194 µs |
+
+`TileSweep::step` drew a whole composed window in the grain that composed it, at about 0.9 µs an entry. A window of
+31 dense layers holds more than 1,100 entries, which takes 1.07 ms against a grain budget g of 810 µs.
+
+**Change.** A composed window is drawn over the following grains, at most `kConsumePerGrain` = 256 entries each,
+resuming where the last grain stopped. The next window is composed only once the current one is drawn.
+- `consuming_` and `consumeAt_` sit in existing padding, so the RAM2 budget holds.
+- A NOTE_EDIT gather that takes the shared window cancels the sweep (`DisplayJobs::yield`), and the slot is swept
+  again from the start, so a part-drawn window is never read after the gather overwrote it.
+
+**RED.** New test `test_a_dense_window_is_drawn_over_several_grains`: 600 notes in two bars; no grain draws more than
+256 entries, and the first and last notes are in the raster. Before the fix: `Expected TRUE Was FALSE`.
+
+**Builds and tests.**
+- Full native suite: 548 / 548 passed.
+- Image `18a30654…`: RAM1 free locals 41,024 B (unchanged).
+- Boot: `boot_reset,crash=0` and `BOOT,load,ok`.
+
+**D7, all phases** (`captures/engine_d7_20261212_002427.*`). The worst display grain, before → after:
+
+| | B0 | C | D | E | F |
+|---|---|---|---|---|---|
+| Display grain | 473 → **344 µs** | 487 → **215 µs** | 1,702 → **452 µs** | 1,690 → **433 µs** | 1,744 → **437 µs** |
+| Worst pass | 3.7 → 3.8 ms | 2.1 → 1.6 ms | 5.8 → 5.0 ms | 5.5 → 4.6 ms | 5.5 → 4.9 ms |
+
+**Other checks.**
+- 30 / 30 overdubs; 20 / 20 and 60 / 60 undo / redo.
+- No missed hard deadline, no overrun.
+- One underrun in C. It also appeared in the probe run, but not in the run after the DIN fix, so it varies from run
+  to run; not attributed.
+
+**D7 still open on:**
+- **The screen stage**: 1.46–1.72 ms in B0, D, E and F, which takes the non-engine stretch to 2.19–2.48 ms
+  (B_max = 2,000 µs).
+- **Uncached undo**: not exercised.

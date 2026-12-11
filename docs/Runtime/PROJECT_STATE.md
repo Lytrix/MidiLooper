@@ -1,3 +1,11 @@
+**2026-12-12 — display grain bounded (owner: "Yes, display grain").** Attributed with temporary timers: at 31 dense
+layers one display grain drew a whole composed window (`TileSweep::consume`, 1,162 entries, 1.07 ms). A window is now
+drawn over grains, ≤ 256 entries each (`kConsumePerGrain`; state in existing padding, RAM2 unchanged; a gather's
+`yield` cancels and re-sweeps, so a part-drawn window is never read after it). RED `Expected TRUE Was FALSE`, native 548
+passed. Device `18a30654…` (boot clean), D7 all phases: display grain 1.70–1.74 ms → ≤ 452 µs. D7 now open on the screen
+stage only (≤ 1.72 ms; non-engine ≤ 2.48 ms in four phases) and uncached undo; one clustered-switch underrun recurs
+in some runs. Evidence: the D7 evidence file, § Display grain bounded.
+
 **2026-12-12 — DIN pacing fixed; D7 re-run (owner: "Yes, fix DIN pacing").** `MidiOutputHub`: a message never starts
 before `now`; a call releases only what the wire starts within the port's lead (DIN 1 message, USB 32, a `uint8_t` in
 existing padding: RAM2 budget unchanged); `occupy` charges feedback written outside the hub. `MidiPorts`: DIN takes only
