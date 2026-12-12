@@ -1,0 +1,90 @@
+// Draws the emulator's front panel with the hardware project's own panel designer, in its default setup, and writes
+// it as `web/panel.generated.js`. The designer (`ostinatix-panel-editor.html` in the KiCad hardware project) is run
+// headlessly: its geometry and drawing functions produce the SVG, so the emulator shows the panel as designed.
+//
+//   node emulator/tools/extract_panel.mjs [path/to/ostinatix-panel-editor.html]
+//
+// Re-run after the panel design changes. Keys are drawn twice (LED off / LED on) so the page can fade between them.
+import { readFileSync, writeFileSync } from "node:fs";
+import { homedir } from "node:os";
+import { join } from "node:path";
+
+const source = process.argv[2] ?? process.env.OSTINATIX_PANEL_EDITOR ??
+  join(homedir(), "Documents/kicad/MidiLooper Hardware/MidiLooper/mockup/ostinatix-panel-editor.html");
+const script = readFileSync(source, "utf8").match(/<script>([\s\S]*?)<\/script>/)[1];
+
+// The designer only needs a document to bind its option controls to; nothing of it is drawn here.
+const inert = () => new Proxy(function () {}, {
+  get: (t, k) => k === Symbol.toPrimitive ? () => "" : k === "length" ? 0 : k === "forEach" ? () => {} :
+    k === "value" ? "" : k === "checked" ? false : k === "dataset" || k === "style" ? {} :
+    k === "classList" ? { add() {}, remove() {}, toggle() {} } : inert(),
+  apply: () => inert(),
+  set: () => true,
+});
+Object.assign(globalThis, {
+  document: { getElementById: inert, querySelectorAll: () => [], querySelector: inert, addEventListener() {},
+              documentElement: inert(), body: inert(), createElement: inert },
+  window: { addEventListener() {}, matchMedia: () => ({ matches: false, addEventListener() {} }) },
+  addEventListener() {}, matchMedia: () => ({ matches: false, addEventListener() {} }),
+  localStorage: { getItem: () => null, setItem() {} },
+  requestAnimationFrame: () => 0, location: { hash: "" },
+});
+const realTimers = [globalThis.setInterval, globalThis.setTimeout];
+globalThis.setInterval = globalThis.setTimeout = () => 0;
+
+const capture = `
+;(() => {
+  const g = geom(), side = rackSides();
+  const lit = keyLit;
+  keyLit = () => false;
+  const main = buildTop(g, false);
+  const keys = [];
+  for (let rr = 0; rr < S.keyRows; rr++) for (let i = 0; i < 5; i++) {
+    const n = rr * 5 + i, cx = g.cx(i), cy = g.keyY + rr * g.rowPitch;
+    keyLit = () => false; const off = key(n, cx, cy);
+    keyLit = () => true;  const on = key(n, cx, cy);
+    keys.push({ n, cx, cy, off, on, legend: S.legends[n] });
+  }
+  keyLit = lit;
+  const by = g.top + (g.win.h - DISP.bh) / 2;
+  globalThis.__panel = { g: { W: g.W, H: g.H, hp: g.hp }, main, keys, L: side.L, R: side.R,
+    screen: { x: g.W / 2 - 76.78 / 2, y: by + 4.4, w: 76.78, h: 19.18 },
+    led: { on: LED_ON, dim: LED_DIM, off: "#141416", count: NLED }, setup: S };
+})();`;
+try {
+  (0, eval)(script + capture);
+} catch (e) {
+  if (!globalThis.__panel) throw e;  // the designer's own start-up needs a real page; the drawing is already captured
+}
+[globalThis.setInterval, globalThis.setTimeout] = realTimers;
+const p = globalThis.__panel;
+
+// The main panel's markup, without the designer's dimension lines; the sample screen image becomes the live screen.
+let body = p.main.slice(p.main.indexOf(">") + 1);
+const dims = body.indexOf('<g stroke="var(--muted)" stroke-width=".25">');
+body = body.slice(0, dims);
+body = body.replace(/<image href="[^"]*"[^>]*\/>/, `<rect class="oled-glass" x="${p.screen.x}" y="${p.screen.y}" width="${p.screen.w}" height="${p.screen.h}" fill="#000"/>`);
+const inner = (s) => s.slice(s.indexOf(">") + 1, s.lastIndexOf("</g>"));
+for (const k of p.keys) {
+  if (!body.includes(k.off)) throw new Error(`key ${k.n} not found in the designer's drawing`);
+  body = body.replace(k.off, `<g class="key" data-i="${k.n}"><g class="k-off">${inner(k.off)}</g><g class="k-on" opacity="0">${inner(k.on)}</g></g>`);
+}
+// Side panels in the same row, as the designer's plan view places them.
+const GAP = 0.3;
+let sides = "", xL = 0, xR = p.g.W;
+for (const s of p.L) { xL -= s.W + GAP; sides += `<g class="side" transform="translate(${xL} 0)">${s.svg}</g>`; }
+for (const s of p.R) { xR += GAP; sides += `<g class="side" transform="translate(${xR} 0)">${s.svg}</g>`; xR += s.W; }
+const pad = 2.5, view = [xL - pad, -pad, xR - xL + 2 * pad, p.g.H + 2 * pad + 1.4];
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${view.join(" ")}" role="img" aria-label="Ostinatix front panel">${sides}${body}</svg>`;
+
+const out = {
+  source: "ostinatix-panel-editor.html, default setup",
+  setup: { layout: p.setup.layout, finish: p.setup.finish, knobs: p.setup.kstyle, leds: p.setup.ledLayout, legend: p.setup.legend, hp: p.g.hp,
+           rack: p.setup.rack },
+  viewBox: view, panel: p.g, screen: p.screen, led: p.led,
+  keys: p.keys.map((k) => ({ n: k.n, legend: k.legend })),
+  svg,
+};
+const target = new URL("../web/panel.generated.js", import.meta.url);
+writeFileSync(target, `// Generated by emulator/tools/extract_panel.mjs from the hardware project's panel designer. Do not edit.\nexport const PANEL = ${JSON.stringify(out)};\n`);
+console.log(`panel: ${p.g.W} × ${p.g.H} mm, ${p.g.hp} HP, ${p.keys.length} keys, sides ${p.L.length}+${p.R.length}, svg ${svg.length} B`);

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ostinatix emulator</title>
+<script>
+// Inside the manual's page (…/index.html?embed): the manual supplies the title and is light.
+if (new URLSearchParams(location.search).has("embed")) {
+  document.documentElement.classList.add("embed");
+  document.documentElement.dataset.theme = "light";
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Michroma&display=swap">
+<style>
+/* The panel designer's workbench: a sheet with the module on it, an option rail beside it. Same tokens. */
+:root{
+  --bg:#eceae6; --sheet:#f7f6f3; --fg:#1d1d1b; --muted:#6c6a64; --line:#d3d0c9; --accent:#c9811c; --warn:#a4520f;
+  --well:#e9e7e2; --ok:#4c7a3d; --key:#fff; --keyfg:#1d1d1b; --black:#26262a;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#141413;--sheet:#1c1c1a;--fg:#ecebe7;--muted:#9a978f;--line:#34332f;--accent:#e6a040;--warn:#f0a35c;--well:#151514;--ok:#8fc27c;--key:#dcdad4;--keyfg:#1d1d1b;--black:#0c0c0d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141413;--sheet:#1c1c1a;--fg:#ecebe7;--muted:#9a978f;--line:#34332f;--accent:#e6a040;--warn:#f0a35c;--well:#151514;--ok:#8fc27c;--key:#dcdad4;--keyfg:#1d1d1b;--black:#0c0c0d;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:14px;line-height:1.45;padding:20px 16px 40px}
+.wrap{max-width:1320px;margin:0 auto;display:grid;gap:16px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px}
+h1{font-size:22px;font-weight:600;margin:0;letter-spacing:-.01em}
+h2,summary{font-size:12px;font-family:var(--mono);font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0}
+.sub{color:var(--muted);margin:2px 0 0;max-width:70ch}
+code,kbd{font-family:var(--mono);font-size:.92em}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;background:var(--sheet)}
+
+.status{display:flex;flex-wrap:wrap;gap:6px;font-family:var(--mono);font-size:12px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--sheet);white-space:nowrap;font-variant-numeric:tabular-nums}
+.chip b{font-weight:600}
+.chip.on{border-color:var(--accent);color:var(--accent)}
+.chip.bad{border-color:var(--warn);color:var(--warn)}
+
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,430px);gap:16px;align-items:start}
+@media (max-width:1000px){.grid{grid-template-columns:minmax(0,1fr)}}
+.sheet{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:14px}
+.bench{position:sticky;top:12px;display:grid;gap:10px}
+@media (max-width:1000px){.bench{position:static}}
+
+/* The rack: the designer's drawing, with the live screen laid over its display area. */
+.rack{position:relative;width:100%;max-width:calc((100vh - 190px) * var(--aspect));margin:0 auto;user-select:none;-webkit-user-select:none;touch-action:none}
+.rack svg{display:block;width:100%;height:auto}
+.rack canvas{position:absolute;image-rendering:pixelated;background:#000;pointer-events:none}
+.rack .key{cursor:pointer}
+.rack .knob{cursor:ns-resize}
+.rack .key:focus-visible,.rack .knob:focus-visible{outline:.6px solid var(--accent);outline-offset:.6px}
+.rack .k-on{transition:opacity 60ms linear}
+.rack .key.down .k-off,.rack .key.down .k-on{transform:translateY(.35px)}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px 18px;font-size:12.5px;color:var(--muted)}
+.readout b{font-family:var(--mono);font-weight:500;color:var(--fg)}
+.readout .lab{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;display:block}
+.note{font-size:12.5px;color:var(--muted);margin:0}
+
+.rail{display:grid;gap:12px}
+.rail section,.rail details{display:grid;gap:10px}
+details>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details>summary::-webkit-details-marker{display:none}
+details>summary::after{content:"+";font-size:15px;line-height:1}
+details[open]>summary::after{content:"–"}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.row.spread{justify-content:space-between}
+button,select,input[type=text]{font:inherit;color:inherit}
+button{border:1px solid var(--line);background:var(--sheet);border-radius:6px;padding:5px 10px;cursor:pointer;font-size:13px}
+button:hover{border-color:var(--muted)}
+button:active{transform:translateY(1px)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#1d1304;font-weight:600}
+button.small{font-family:var(--mono);font-size:11.5px;padding:3px 7px}
+button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+select{border:1px solid var(--line);background:var(--sheet);border-radius:6px;padding:4px 6px;font-size:12.5px;max-width:100%;min-width:0}
+label.field{display:grid;grid-template-columns:118px minmax(0,1fr);gap:8px;align-items:center;font-size:12.5px;color:var(--muted)}
+input[type=range]{accent-color:var(--accent);min-width:0}
+
+/* Console */
+#log{height:230px;overflow:auto;background:var(--well);border:1px solid var(--line);border-radius:6px;padding:8px;margin:0;font-family:var(--mono);font-size:11.5px;line-height:1.4;white-space:pre-wrap;word-break:break-all}
+#log .in{color:var(--accent)}
+#log .emu{color:var(--muted);font-style:italic}
+#cmd{flex:1;min-width:0;border:1px solid var(--line);background:var(--well);border-radius:6px;padding:6px 8px;font-family:var(--mono);font-size:12.5px}
+#cmd:focus,#piano:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+
+/* Piano */
+#piano{position:relative;height:74px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--black);touch-action:none;user-select:none;-webkit-user-select:none}
+#piano .w{position:absolute;top:0;bottom:0;background:var(--key);border-right:1px solid #8a8880;border-radius:0 0 3px 3px}
+#piano .b{position:absolute;top:0;height:58%;background:#1b1b1d;border-radius:0 0 3px 3px;z-index:1}
+#piano .on{background:var(--accent)}
+#piano .w span{position:absolute;bottom:3px;left:0;right:0;text-align:center;font-family:var(--mono);font-size:9.5px;color:#77746c}
+
+/* The controller's own layout: every control-plane button the firmware reads today. */
+.pads{display:grid;gap:4px}
+.pads.c16{grid-template-columns:repeat(16,minmax(0,1fr))}
+.pads.c8{grid-template-columns:repeat(8,minmax(0,1fr))}
+.pad{position:relative;padding:0;height:26px;border-radius:4px;font-family:var(--mono);font-size:10.5px;color:var(--muted);background:var(--well);overflow:hidden;touch-action:none}
+.pad i{position:absolute;inset:0;background:#ffb23e;opacity:0;pointer-events:none;transition:opacity 60ms linear}
+.pad span{position:relative}
+.pad.wide{height:30px;font-size:11px}
+.padlab{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:4px 0 -4px}
+.faders{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.faders label{display:grid;gap:2px;font-family:var(--mono);font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.faders output{color:var(--fg)}
+
+.embed body{padding:14px 14px 24px}
+.embed header h1,.embed header .sub{display:none}
+.embed .rack{max-width:calc((100vh - 150px) * var(--aspect))}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Ostinatix emulator</h1>
+      <p class="sub">The engine firmware (<code>src/main.cpp</code>, unchanged) compiled to WebAssembly and running here, behind the hardware project's panel.</p>
+    </div>
+    <div class="status" id="status" aria-live="polite">
+      <span class="chip" id="chipBoot">starting…</span>
+      <span class="chip" id="chipTransport">STOPPED</span>
+      <span class="chip" id="chipTempo">— BPM</span>
+      <span class="chip" id="chipPos">bar —</span>
+      <span class="chip" id="chipLoop" title="Main-loop passes a second">— passes/s</span>
+      <span class="chip" id="chipCard">card —</span>
+      <span class="chip" id="chipFirmware" title="The firmware commit this image was built from (+: with uncommitted changes)">firmware —</span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="bench">
+      <section class="sheet">
+        <div class="rack" id="rack"></div>
+      </section>
+      <section class="sheet readout" aria-live="polite">
+        <div><span class="lab">Number keys</span><b id="roMode">TRACK</b> <span id="roModeHint"></span></div>
+        <div><span class="lab">Knobs 1–4</span><b id="roBank">LOOP</b> <span id="roFaders"></span></div>
+        <div><span class="lab">Rings 1–4</span><span id="roRings"></span></div>
+        <div><span class="lab">Keyboard</span><kbd>R</kbd> <kbd>E</kbd> <kbd>A</kbd> <kbd>T</kbd> <kbd>P</kbd> <kbd>C</kbd> keys · <kbd>1</kbd>–<kbd>8</kbd> numbers · <kbd>Space</kbd> transport</div>
+      </section>
+    </div>
+
+    <aside class="rail">
+      <section class="sheet">
+        <div class="row spread">
+          <h2>Bench</h2>
+          <div class="row">
+            <button id="btnTransport" class="primary">Start</button>
+            <button id="btnSound" aria-pressed="false" title="A simple built-in synth on the computer port's output">Sound off</button>
+          </div>
+        </div>
+        <div id="piano" tabindex="0" role="group" aria-label="Keyboard: notes into the computer port. Click it, then play on A W S E D F T G Y H U J K; Z and X shift the octave."></div>
+        <p class="note">Notes go into the computer port (USB device), as a keyboard through a DAW would. Click the keys, or focus them and play <kbd>A</kbd> <kbd>W</kbd> <kbd>S</kbd> <kbd>E</kbd> <kbd>D</kbd> … (<kbd>Z</kbd> / <kbd>X</kbd> octave).</p>
+      </section>
+
+      <section class="sheet">
+        <div class="row spread">
+          <h2>Serial console</h2>
+          <div class="row">
+            <button class="small" data-cmd="!ENGINE status">status</button>
+            <button class="small" data-cmd="!ENGINE play">play</button>
+            <button class="small" data-cmd="!ENGINE take">take</button>
+            <button class="small" id="btnClear">clear</button>
+          </div>
+        </div>
+        <pre id="log" aria-label="USB serial output"></pre>
+        <form class="row" id="cmdForm">
+          <input id="cmd" type="text" autocomplete="off" spellcheck="false" placeholder="!ENGINE status" aria-label="Serial command">
+          <button>Send</button>
+        </form>
+      </section>
+
+      <details class="sheet" id="controller">
+        <summary>Controller (the DROID's control plane)</summary>
+        <p class="note">Every button the firmware reads today, for what the ten panel keys do not reach yet. Lights are the firmware's LED notes.</p>
+        <div class="padlab">16ths</div><div class="pads c16" id="padSteps"></div>
+        <div class="padlab">Bars</div><div class="pads c8" id="padBars"></div>
+        <div class="padlab">Loop slots</div><div class="pads c8" id="padSlots"></div>
+        <div class="padlab">Tracks</div><div class="pads c8" id="padTracks"></div>
+        <div class="padlab">Buttons</div><div class="pads c8" id="padButtons" style="grid-template-columns:repeat(4,minmax(0,1fr))"></div>
+        <div class="padlab">Motor faders · bank <span id="faderBank">LOOP</span></div>
+        <div class="faders" id="faders"></div>
+        <div class="padlab">Teensy encoder (pins 29 / 30 / 31)</div>
+        <div class="row">
+          <button class="small" id="encLeft">◀ turn</button><button class="small" id="encPush">push</button><button class="small" id="encRight">turn ▶</button>
+          <label class="row" style="font-size:12.5px;color:var(--muted)"><input type="checkbox" id="knob1Encoder"> knob 1 turns it</label>
+        </div>
+      </details>
+
+      <details class="sheet" id="midi">
+        <summary>MIDI ports</summary>
+        <p class="note" id="midiNote">Connect real ports to the firmware's three MIDI ports. Without any, the panel, the keys above and the built-in synth are enough.</p>
+        <div class="row"><button id="btnMidi">Connect MIDI…</button></div>
+        <p class="note" id="midiCounts" style="font-family:var(--mono);font-size:11.5px"></p>
+        <label class="field">Computer in<select id="selUsbIn" disabled></select></label>
+        <label class="field">Computer out<select id="selUsbOut" disabled></select></label>
+        <label class="field">DIN in<select id="selDinIn" disabled></select></label>
+        <label class="field">DIN out<select id="selDinOut" disabled></select></label>
+        <label class="field">Controller in<select id="selHostIn" disabled></select></label>
+        <label class="field">Controller out<select id="selHostOut" disabled></select></label>
+      </details>
+
+      <details class="sheet" id="device">
+        <summary>Card and device</summary>
+        <p class="note">The emulator has its own SD card, kept in this browser. Your device's card is never read or written. As on the device, nothing is saved before <code>!ENGINE approve-saving</code>.</p>
+        <div class="row">
+          <button id="btnApprove">Approve saving</button>
+          <button id="btnReboot">Reboot</button>
+          <button id="btnExport">Export card…</button>
+          <button id="btnImport">Import card…</button>
+          <button id="btnErase">Erase card</button>
+        </div>
+        <label class="field">Volume<input type="range" id="volume" min="0" max="100" value="55"></label>
+        <input type="file" id="fileImport" accept=".mlcard,application/octet-stream" hidden>
+      </details>
+    </aside>
+  </div>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

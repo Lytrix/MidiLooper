@@ -28,3 +28,8 @@ __pycache__/
 .ai/reviews/
 .ai/latest-test-summary.txt
 .ai/latest-device-evidence.txt
+
+# Browser emulator: the project-local compiler and the built image
+emulator/.toolchain/
+emulator/web/firmware.wasm
+emulator/web/build-info.js
