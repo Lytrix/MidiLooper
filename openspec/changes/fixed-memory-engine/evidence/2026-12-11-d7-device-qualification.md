@@ -425,3 +425,53 @@ joins keep `editJoins`.
   sporadic spike as the first run's 3.9 ms, never attributed. It is under B_max.
 - **Uncached undo** is not exercised.
 - **DIN** expires dense notes by design.
+
+## Uncached undo exercised: phase G (2026-12-12, owner: "Yes, uncached undo")
+
+**Why F fetched nothing.** After a reboot the history is reloaded hot, so F's undo never reached the card. A fetch needs
+a slot with *cold* states: steps demoted to the card when the 99-state table filled (DEC-254, per-slot undo).
+
+**Phase G** (`scripts/engine_d7_qualification.py`, also alone with `--phases G`):
+- It picks the slot with the most cold states and launches it on track 0, the other seven tracks playing.
+- It undoes the slot until nothing is left on the card and no hot undo step remains below (never into the empty
+  slot). Each undo at the hot floor starts a fetch; the switch follows when the state is in.
+- It then redoes the slot to the top and checks that its current state (identity, loop, runs) is unchanged, and that
+  no history step was forgotten (`evicted_undo`).
+- Owner loops are changed only through engine gestures and end where they began.
+
+**Driver fix.** B0 now launches the empty scratch slots first. A Record on a track still playing an owner loop
+(left there by a `--phases G` run) waits for that loop's end, so the take never started.
+
+**G alone** (image `ef560791…`, owner set on eight tracks; `captures/engine_d7_20261212_144942.*`):
+- Slot 10: 3 hot undos, then 7 fetches of 7 states (3 sectors); 0 refused; the slot restored; `evicted_undo` 0.
+- 0 missed hard deadlines, 0 overruns, 0 underruns; non-engine ≤ 660 µs.
+- **The worst persistence grain was 1,338 µs, over g = 810 µs.** It is one card sector read: the card's worst
+  `sector_read` in the window was 1,334 µs. The time is taken after the driver's own wait for the card, so it is
+  inside the SD library's `readSector`. The card's own latency or the card still busy from a save are not told apart.
+  The E4.6d — the fetch check measured 337 µs.
+
+**Full D7 with G** (same image; `captures/engine_d7_20261212_145149.*`):
+
+| Phase | Missed / overruns / underruns | Late joins | Worst grain | Non-engine | USB NoteOn late |
+|---|---|---|---|---|---|
+| B0 | 0 / **1** / 0 | 0 | 331 µs | 1,996 µs | 4.9 ms |
+| B | 0 / 0 / 0 | 0 | 269 µs | 1,884 µs | 6.0 ms |
+| A | 0 / 0 / 0 | 0 | 272 µs | 493 µs | 6.0 ms |
+| C | 0 / 0 / 0 | 0 | 286 µs | 947 µs | 6.0 ms |
+| D | 0 / 0 / 0 | 0 | 480 µs | 1,999 µs | 8.7 ms |
+| E | 0 / 0 / 0 | 0 | 469 µs | 1,019 µs | 9.2 ms |
+| F | 0 / 0 / 0 | 0 | 478 µs | 1,406 µs | 10.7 ms |
+| G | 0 / 0 / 0 | 0 | 453 µs | **2,214 µs** | 10.7 ms |
+
+- **G:** slot 32, 20 fetches of 20 states (168 sectors), 0 refused, 0 cancelled; 20 redos; the slot restored;
+  `evicted_undo` 0. The worst persistence grain was 339 µs (a 336 µs sector read).
+- **Edits:** 30 / 30 overdubs; 20 / 20 and 60 / 60 undo / redo.
+
+**New or recurring:**
+- **G's non-engine stretch was 2,214 µs, over B_max**, from the `send` stage at 1,643 µs (≤ 98 µs in every other phase).
+  Not attributed. The run did not read the board's USB MIDI output (`--drain-usb` off), so a USB write waiting on the
+  host is one candidate. The non-engine figure is the sum of each stage's worst, not one measured stretch.
+- **One B0 scheduler overrun** (a job past its declared grain count), as in two earlier runs today. Not attributed.
+- **A 1.33 ms sector read** in G alone; 336 µs in the full run.
+- The LED stage stayed ≤ 365 µs; the 1,416 µs spike did not recur.
+

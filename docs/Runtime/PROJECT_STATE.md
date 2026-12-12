@@ -1,3 +1,10 @@
+**2026-12-12 — uncached undo exercised (owner: "Yes, uncached undo").** D7 phase G: the slot with the most steps on the
+card is undone below its hot history while eight tracks play, then redone and checked unchanged. B0 now starts every
+track on its empty scratch slot. Device `ef560791…`, full D7: slot 32 undone through 20 fetched states (168 sectors), 0
+refused, restored, no step forgotten; every phase 0 missed, 0 underruns, 0 late joins. New or recurring, not
+attributed: G's `send` stage 1,643 µs (non-engine 2,214 µs > B_max), one B0 overrun (third run), a 1.33 ms sector read
+once (G alone; persistence grain > g). Native 550 passed. Evidence: the D7 evidence file, § Uncached undo exercised.
+
 **2026-12-12 — B0 late joins attributed (owner: "Yes, late joins").** `!ENGINE play` now reports `prepared_handoffs`,
 `trimmed_handoffs`, `edit_joins`: every B0 late join paired with a trimmed handoff — the driver ends a Record past a bar
 line, the take is trimmed there and joins at the Stop tick by design. `adoptLate` counted it as a late join; now

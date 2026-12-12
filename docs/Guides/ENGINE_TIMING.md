@@ -251,6 +251,9 @@ budget: the display grain (1.7 ms after 31 dense layers) and the screen stage (�
 After the display grain was bounded (a composed window drawn over grains, ≤ 256 entries each), the worst display grain
 is 452 µs. After the roll bands were bounded (a band's pitch rows computed once; a dense bar walks only the band's
 pitches), the screen stage is ≤ 1,125 µs and the non-engine stretch ≤ 1,918 µs in every phase.
+Phase G (2026-12-12) undoes a slot through states fetched from the card while eight tracks play: a fetch's sector read
+was 336 µs in the full run but 1,334 µs once (a persistence grain over g), and G's `send` stage reached 1,643 µs
+(non-engine 2,214 µs, over B_max); neither is attributed yet.
 
 
 ## When a figure changes

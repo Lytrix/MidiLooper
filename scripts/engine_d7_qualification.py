@@ -10,7 +10,10 @@ with all eight tracks playing, through six measured phases:
      warm-ups, boundaries, latency)
   D  continuous overdubbing with revision changes: 30 dense overdubs on one slot, the other tracks playing
   E  cached undo / redo on that slot
-  F  uncached undo: after a reboot every history step is on the card; undoing fetches them while eight tracks play
+  F  undo / redo after a reboot (the history is reloaded hot: no fetch)
+  G  uncached undo: the slot with the most steps on the card is launched and undone below its hot history, so each
+     further undo fetches a state from the card while eight tracks play; then redone to where it was (its current
+     state's identity is checked)
 
 Each phase is one measurement window: `!ENGINE take` before (reset) and after (worst stages, grains, pass, card), and
 `!ENGINE play` before and after (cumulative counters: grains per class, missed hard deadlines, time in grains, per-track
@@ -18,7 +21,9 @@ boundaries / underruns / warm-ups, per-port lateness). The serial log goes to `c
 `--out`.
 
 Scratch slots must be empty (the script refuses otherwise); the takes it records there are undone at the end, so the
-slots are empty again with the steps as redo. Nothing is written to the card but the engine's own autosave and history.
+slots are empty again with the steps as redo. G undoes and then redoes a saved slot (the owner allows changing saved
+loops through engine gestures for checks): it ends where it began. Nothing is written to the card but the engine's own
+autosave and history.
 """
 
 from __future__ import annotations
@@ -136,9 +141,10 @@ def take(c: Console) -> dict:
 
 
 def history(c: Console) -> dict:
-    lines = c.cmd("!ENGINE history", until=r"^#ENGINE,history_slots")
+    lines = c.cmd("!ENGINE history", until=r"^#ENGINE,history_spread")
     return {"history": next((fields(l) for l in lines if l.startswith("#ENGINE,history,")), {}),
-            "slots": next((l for l in lines if l.startswith("#ENGINE,history_slots")), "")}
+            "slots": next((l for l in lines if l.startswith("#ENGINE,history_slots")), ""),
+            "cold": next((l for l in lines if l.startswith("#ENGINE,history_cold")), "")}
 
 
 # Counters that grow; a phase reports their increase. The `max_*` ones are already worst values since boot.
@@ -253,6 +259,16 @@ class Run:
         c.result(f"!ENGINE bpm {BPM}")
         c.result("!ENGINE start")
         phases = self.args.phases
+        if phases == "G":
+            self.launch_all(OWNER_SLOTS)
+            time.sleep(4 * BAR_S)
+            self.fetched_undo()
+            c.result("!ENGINE stop")
+            return
+
+        # Every track on its empty scratch slot: a Record on a track playing content would wait for that loop's end.
+        self.launch_all(SCRATCH_SLOTS)
+        time.sleep(2 * BAR_S)
 
         def record_all():  # each recorded track then plays its take: track t records while t tracks play
             for t, s in enumerate(SCRATCH_SLOTS):
@@ -326,9 +342,64 @@ class Run:
                 n += c.result(f"!ENGINE redo {slot}") == 0
                 time.sleep(0.6)
             return {"undo_redo_ok": n}
-        self.measure("F_uncached_undo_redo_after_reboot", cold_undo)
+        self.measure("F_undo_redo_after_reboot", cold_undo)
+        self.fetched_undo()
 
         self.cleanup()
+
+    def fetched_undo(self):
+        """G: undo a slot below its hot states, so each press fetches a state from the card; then redo it back."""
+        c = self.c
+        h = history(c)
+        cold = {int(a): int(b) for a, b in re.findall(r",(\d+):(\d+)", h["cold"])}
+        if not cold:
+            print("[G] no slot has steps on the card: uncached undo not exercised", flush=True)
+            return
+        slot = max(cold, key=cold.get)
+        before = self.slot_head(slot)
+        c.result(f"!ENGINE launch 0 {slot}")
+        time.sleep(2 * BAR_S)
+        pre_fetch, pre_hist = take(c).get("fetch", {}), h["history"]
+        presses = {"undo": 0, "undo_refused": 0, "redo": 0}
+
+        def undo_through_card():
+            for _ in range(160):  # never into the empty slot: stop at the oldest state once nothing is left on the card
+                u, k = self.depths(slot)
+                if u == 0 and k == 0:
+                    break
+                ok = c.result(f"!ENGINE undo {slot}") == 0
+                presses["undo" if ok else "undo_refused"] += 1
+                time.sleep(0.6)
+            for _ in range(160):
+                if c.result(f"!ENGINE redo {slot}") != 0:
+                    break
+                presses["redo"] += 1
+                time.sleep(0.6)
+            return presses
+        row = self.measure("G_uncached_undo_fetched_from_card", undo_through_card, slot=slot, cold_before=cold[slot])
+        after = self.slot_head(slot)
+        post_hist = history(c)["history"]
+        fetch = {k: row.get("fetch", {}).get(k, 0) - pre_fetch.get(k, 0) for k in pre_fetch}
+        check = {"phase": "G_check", "slot": slot, "fetch": fetch, "head_before": before, "head_after": after,
+                 "restored": before == after,
+                 "evicted_undo": post_hist.get("evicted_undo", 0) - pre_hist.get("evicted_undo", 0)}
+        with self.out.open("a") as f:
+            f.write(json.dumps(check) + "\n")
+        print(f"[G] slot {slot}: {presses}  fetch={fetch}  restored={before == after}  "
+              f"evicted_undo={check['evicted_undo']}", flush=True)
+        if before != after:
+            sys.exit(f"slot {slot} did not return to its state: {before} -> {after} (redo it by hand)")
+
+    def slot_head(self, slot: int) -> str:
+        lines = self.c.cmd(f"!ENGINE dump-slot {slot}", until=r"#ENGINE,dump,(none|end)", timeout=20)
+        return next((l for l in lines if l.startswith("#ENGINE,dump,slot=")), "none")
+
+    def depths(self, slot: int) -> tuple[int, int]:
+        """The slot's hot undo steps and its steps on the card."""
+        h = history(self.c)
+        u = re.search(rf",{slot}:(\d+)/", h["slots"])
+        k = re.search(rf",{slot}:(\d+)", h["cold"])
+        return (int(u.group(1)) if u else 0), (int(k.group(1)) if k else 0)
 
     def cleanup(self):
         """Leaves the scratch slots empty again (each take undone to before its Record; the steps stay as redo)."""
@@ -350,7 +421,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--window", type=float, default=60.0, help="seconds per steady phase (A, B)")
     ap.add_argument("--chord", type=int, default=8, help="notes per 16th in the dense takes and overdubs")
-    ap.add_argument("--phases", choices=("all", "BA"), default="all", help="BA: the dense takes, B and A only")
+    ap.add_argument("--phases", choices=("all", "BA", "G"), default="all",
+                    help="BA: the dense takes, B and A only; G: the uncached undo alone, on the owner's set")
     ap.add_argument("--drain-usb", action="store_true", help="read the board's USB MIDI output during the run")
     ap.add_argument("--out", help="JSON lines file (default: captures/engine_d7_<stamp>.jsonl)")
     Run(ap.parse_args()).go()
