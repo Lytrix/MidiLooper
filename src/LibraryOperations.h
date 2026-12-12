@@ -473,7 +473,7 @@ struct LibraryOperations {
       pickReading = false;
       const uint32_t gen = pickGenReading;
       pickGenReading = 0;
-      const ManifestId m = st == ProductionSetLoad::Status::Done ? fw.engine.setLoad().takeGot() : kNoManifest;
+      const ManifestId m = st == ProductionSetLoad::Status::Done ? fw.engine.takeGot() : kNoManifest;
       if (!browser.picking() || gen != browser.pickGeneration()) {
         fw.engine.releaseState(m);
         return;

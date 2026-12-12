@@ -488,6 +488,8 @@ class EngineRoot {
     r_->output.route(buf, n, nowUs, usPerTick);
     return r;
   }
+  /// The state a get read, detached: the caller's to place or release (`kNoManifest`: none read).
+  ManifestId takeGot() { return p_->setLoad.takeGot(); }
   ProductionLibrary& library() { return p_->libraryWriter; }
   /// Why a load or return cannot start now, or nullptr.
   /// `keep`: the get that KEEPs an audition, the one library job an open audition allows.
