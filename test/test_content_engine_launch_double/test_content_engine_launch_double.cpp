@@ -236,9 +236,10 @@ static void checkPositions(uint32_t from, uint32_t join) {
 void test_a_seek_inside_a_window_joins_there() {
   recordLine(7, 56);
   run(gClock + 2 * kBar + 100);  // playing, mid-loop
-  const uint32_t lateJoins = gE.track(7).stats().lateJoins;
+  const auto before = gE.track(7).stats();
   const uint32_t c = seek(240);  // n79 sounds from 239: it starts at the join
-  TEST_ASSERT_EQUAL_UINT32(lateJoins + 1, gE.track(7).stats().lateJoins);
+  TEST_ASSERT_EQUAL_UINT32(before.switches + 1, gE.track(7).stats().switches);
+  TEST_ASSERT_EQUAL_UINT32(before.lateJoins, gE.track(7).stats().lateJoins);  // a join asked for, not a late one
   bool joined = false, next = false;
   for (const Out& o : gOut) {
     if ((o.status & 0xF0) != 0x90 || o.d2 == 0 || o.clock < c) continue;

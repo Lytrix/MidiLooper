@@ -53,7 +53,8 @@ class PlaybackTrack {
     uint32_t refusedStarts;  // cold starts refused (e.g. index capacity): the old source keeps playing
     uint32_t preparedHandoffs;  // Record Stops that played a window composed ahead
     uint32_t launches;          // slot launches committed
-    uint32_t lateJoins;         // transitions adopted inside their window after missing its boundary (bounded)
+    uint32_t lateJoins;         // transitions adopted inside their window after missing its boundary (bounded); not
+                                // the joins asked for (a trimmed take, a launch at a position, an audition on the beat)
     uint32_t lateJoinsMissed;   // transitions whose window came after the late-join limit: the boundary rule
     uint32_t lastLateTicks, maxLateTicks;  // ticks after the boundary a late join became audible
     uint32_t joinOverflow;      // join-state entries beyond the prepared lists (not started / not sent)
@@ -655,6 +656,7 @@ class PlaybackTrack {
     for (uint8_t k = 0; k < w.carryCount && k < 32; ++k)
       if (carryAlive_ & (1u << k)) keep[nKeep++] = {w.carry[k].noteId, runIdOf(w.carry[k].runKey), kOpenEnd};
     const bool edit = editJoin_;
+    const bool deliberate = joinUnbounded_ && !edit;  // joined where it was asked (trimmed take, position, beat)
     for (uint8_t i = 0; i < soundCount_; ++i) {
       const SpanEntry& e = w.entries[sound_[i]];
       if (edit) {  // the instance sounding (an edited note's earlier copy included) goes on; nothing starts late
@@ -683,9 +685,13 @@ class PlaybackTrack {
     joinBeat_ = 0;
     steadyTarget_ = nextBoundary(t);
     ++stats_.switches;
-    ++(edit ? stats_.editJoins : stats_.lateJoins);
-    stats_.lastLateTicks = t - lateBoundary_;
-    if (stats_.lastLateTicks > stats_.maxLateTicks) stats_.maxLateTicks = stats_.lastLateTicks;
+    if (edit) {
+      ++stats_.editJoins;
+    } else if (!deliberate) {  // late after a missed boundary: the lateness the late-join bound limits
+      ++stats_.lateJoins;
+      stats_.lastLateTicks = t - lateBoundary_;
+      if (stats_.lastLateTicks > stats_.maxLateTicks) stats_.maxLateTicks = stats_.lastLateTicks;
+    }
     stats_.lastLatencyTicks = t - selectTick_;
     stats_.lastTransitionGrains = transGrains_;
     stats_.lastBoundaries = transBoundaries_ + 1;

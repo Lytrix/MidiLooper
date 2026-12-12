@@ -1,3 +1,11 @@
+**2026-12-12 — B0 late joins attributed (owner: "Yes, late joins").** `!ENGINE play` now reports `prepared_handoffs`,
+`trimmed_handoffs`, `edit_joins`: every B0 late join paired with a trimmed handoff — the driver ends a Record past a bar
+line, the take is trimmed there and joins at the Stop tick by design. `adoptLate` counted it as a late join; now
+`lateJoins` / late ticks count only joins after a missed boundary (not a trimmed take, a positioned launch, an
+audition on the beat). RED `Expected 0 Was 1`, native 550 passed. Device `ef560791…` (boot clean), D7 all phases: 0
+missed, 0 overruns, 0 underruns; real late joins 2 (≤ 18 ticks); non-engine ≤ 1,900 µs. Open: a sporadic LED-stage
+spike (1,416 µs once in A), uncached undo. Evidence: the D7 evidence file, § B0 late joins attributed.
+
 **2026-12-12 — launch lead (owner: "Minimum lead"; DEC-301).** A gesture's launch commits on the first grid step at
 least 25 ms after it (capped at a step); the countdown shows it; the engine's own switches (groove audition, resume)
 take none; a PLAY from stop still commits at once. RED `Expected 50 Was 2`, native 550 passed. Device `70418a6f…`

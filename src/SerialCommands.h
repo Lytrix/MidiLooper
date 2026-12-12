@@ -118,14 +118,16 @@ struct SerialCommands {
       const auto& s = fw.engine.track(t).stats();
       Serial.printf("#ENGINE,play_track,t=%u,switches=%lu,late_source=%lu,max_boundaries=%lu,max_latency_ticks=%lu,"
                     "checkpoint_starts=%lu,warmup_starts=%lu,underruns=%lu,stale=%lu,refused=%lu,late_joins=%lu,"
-                    "late_join_missed=%lu,max_late_ticks=%lu,join_overflow=%lu\n",
+                    "late_join_missed=%lu,max_late_ticks=%lu,join_overflow=%lu,prepared_handoffs=%lu,trimmed_handoffs=%lu,"
+                    "edit_joins=%lu\n",
                     t, static_cast<unsigned long>(s.switches), static_cast<unsigned long>(s.lateSourceSwitches),
                     static_cast<unsigned long>(s.maxBoundaries), static_cast<unsigned long>(s.maxLatencyTicks),
                     static_cast<unsigned long>(s.checkpointStarts), static_cast<unsigned long>(s.warmupStarts),
                     static_cast<unsigned long>(s.underruns), static_cast<unsigned long>(s.staleWindows),
                     static_cast<unsigned long>(s.refusedStarts), static_cast<unsigned long>(s.lateJoins),
                     static_cast<unsigned long>(s.lateJoinsMissed), static_cast<unsigned long>(s.maxLateTicks),
-                    static_cast<unsigned long>(s.joinOverflow));
+                    static_cast<unsigned long>(s.joinOverflow), static_cast<unsigned long>(s.preparedHandoffs),
+                    static_cast<unsigned long>(s.trimmedHandoffs), static_cast<unsigned long>(s.editJoins));
     }
     for (uint8_t p = 0; p < ProductionHub::kPorts; ++p) {
       const auto& c = fw.engine.hub().counters(p);

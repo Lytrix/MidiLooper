@@ -4,8 +4,9 @@
 `!ENGINE play` report and `scripts/engine_d7_qualification.py`; first run not passed (tick stage 30–34 ms under dense
 output, display grain 1.5 ms, LED stage 3.9 ms, 4 underruns under clustered switches). Fixed 2026-12-12 (owner: "Yes, fix DIN pacing"): the hub never sends into the past, DIN writes
 only with UART room, feedback charged to the wire — the tick stage 0.2–2.6 ms, the LED spike and the underruns gone.
-Open, for the owner to order: B0's late joins (up to ~380 ticks on tracks playing while another records) and its one
-scheduler overrun; an uncached-undo phase. (Underruns fixed 2026-12-12 by the launch lead, DEC-301.) (The display
+Open, for the owner to order: a sporadic LED-stage spike (1,416 µs once in A; 3.9 ms in the first run); an uncached-undo
+phase. (Underruns fixed by the launch lead, DEC-301; B0's "late joins" were trimmed takes miscounted, fixed
+2026-12-12.) (The display
 grain and the screen stage were bounded 2026-12-12: every D7 timing gate held.) Evidence: `fixed-memory-engine/evidence/2026-12-11-d7-device-qualification.md`.
 
 **2026-11-12 — `main.cpp` as setup / loop over modules (owner, with the reviewed refinements: ownership, explicit

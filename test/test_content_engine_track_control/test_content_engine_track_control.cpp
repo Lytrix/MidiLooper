@@ -355,6 +355,9 @@ void test_a_record_stop_just_past_a_bar_line_ends_the_loop_there() {
   TEST_ASSERT_EQUAL_UINT32(1, X().stats().trimmedTakes);
   run(start + 5 * kBar, take);
   TEST_ASSERT_EQUAL_UINT32(1, gE.track(0).stats().trimmedHandoffs);
+  // Joined where Stop came by design, not after a missed boundary: no late join, no late ticks (D7 2026-12-12).
+  TEST_ASSERT_EQUAL_UINT32(0, gE.track(0).stats().lateJoins);
+  TEST_ASSERT_EQUAL_UINT32(0, gE.track(0).stats().maxLateTicks);
   // Cycle 1 (from the line): 62 at its position, from the take (live at start + 400 + 1 before).
   TEST_ASSERT_EQUAL_UINT32(start + kBar + 400, ons(kPortUsbDevice, 62, start + kBar + 1, start + 2 * kBar)[0]);
   // Every cycle from 2 on: the downbeat, then the wrapped 64 at position 100; 64 never sounds in cycle 1 after the stop.

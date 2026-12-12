@@ -377,3 +377,51 @@ countdown shows that step; the engine's own switches take no lead.
 - the B0 late joins;
 - the overrun;
 - uncached undo (not exercised).
+
+## B0 late joins attributed: trimmed takes, counted as late (2026-12-12, owner: "Yes, late joins")
+
+**Attribution.** `!ENGINE play` now reports `prepared_handoffs`, `trimmed_handoffs` and `edit_joins` per track, a
+permanent addition on the cold path. A B0 / B / A run on image `cf6d1e8f…`
+(`captures/engine_d7_20261212_012456.*`) found that every B0 late join pairs with a trimmed handoff on the same track:
+
+| Track | Late join | Trimmed handoff |
+|---|---|---|
+| 0 | 280 ticks | 1 |
+| 5 | 80 ticks | 1 |
+| 6 | 188 ticks | 1 |
+| 7 | 317 ticks | 1 |
+
+**Cause.** The driver ends each Record a little past a bar line. `TrackControl::endTake` then trims the take to that
+line, and `PlaybackTrack::handoff` joins its window at the Stop tick, in phase and by design. The ticks are how far
+Stop came after the line, not lateness. `adoptLate` had counted every non-edit join as a late join, although the
+counter means a join after a missed boundary, within the bound.
+
+**Change.** `lateJoins`, `lastLateTicks` and `maxLateTicks` count only joins after a missed boundary. They no longer
+count the joins asked for: a trimmed take, a launch at a position, an audition on the beat (`joinUnbounded_`). Edit
+joins keep `editJoins`.
+
+**Tests.**
+- RED in `test_a_record_stop_just_past_a_bar_line_ends_the_loop_there`: no late join after a trimmed take,
+  `Expected 0 Was 1` before the change.
+- `test_a_seek_inside_a_window_joins_there` now asserts one switch and no late join. It still checks the note
+  sounding at the join.
+- Native 550 passed.
+
+**D7, all phases** (image `ef560791…`, boot `crash=0`; `captures/engine_d7_20261212_013007.*`):
+- **Hard deadlines and scheduling.** 0 missed hard deadlines, 0 overruns and 0 underruns in every phase.
+- **Late joins.**
+  - Real late joins: 2, in D, at most 18 ticks, within the 24-tick bound.
+  - Every other phase: 0.
+  - Trimmed handoffs: tracks 0, 4, 5 and 6, one each.
+- **Timing.**
+  - Tick stage at most 2,615 µs (B0, while takes record); elsewhere 170–242 µs.
+  - Grains at most 525 µs.
+  - Non-engine stretch at most 1,900 µs.
+  - USB NoteOns at most 9.2 ms late.
+- **Edits.** 30 / 30 overdubs; 20 / 20 and 60 / 60 undo / redo.
+
+**Open:**
+- **The LED stage reached 1,416 µs once, in A.** Earlier runs show at most 11 µs in A. This is probably the same
+  sporadic spike as the first run's 3.9 ms, never attributed. It is under B_max.
+- **Uncached undo** is not exercised.
+- **DIN** expires dense notes by design.

@@ -94,6 +94,9 @@ scheduler's grains per class, `overruns`, `missed_deadlines` and `grain_busy_us`
 `#ENGINE,play_track` — per track the boundaries, latency, `underruns`, checkpoint and warm-up starts, stale and late-source
 windows; `#ENGINE,play_port` — per port the worst NoteOn / NoteOff lateness and the expired and suppressed notes.
 `scripts/engine_d7_qualification.py` drives the D7 phases with it.
+`late_joins` / `max_late_ticks` count only joins after a missed boundary; the joins asked for (a trimmed take, a
+launch at a position, an audition on the beat) are not lateness. `prepared_handoffs`, `trimmed_handoffs` and
+`edit_joins` say which Record handoffs and edit joins happened.
 
 Idle baseline (`bb0d3b0a…`, transport stopped, 2026-11-11): pass 221 µs; stages serial 169, screen 151, jobs 18,
 surface 15 µs; every grain class 0. A measurement while playing is the gate for any change to the playing path: compare
