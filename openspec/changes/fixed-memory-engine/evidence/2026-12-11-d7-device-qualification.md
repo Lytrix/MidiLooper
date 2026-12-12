@@ -475,3 +475,30 @@ a slot with *cold* states: steps demoted to the card when the 99-state table fil
 - **A 1.33 ms sector read** in G alone; 336 µs in the full run.
 - The LED stage stayed ≤ 365 µs; the 1,416 µs spike did not recur.
 
+## Send-stage spike attributed: not the send code (2026-12-12, owner: "Yes, send stage")
+
+**Probe** (temporary, removed; `#ENGINE,sendparts,` in `!ENGINE play`). It timed each part of the send stage: DIN
+writes, the USB device writes with `send_now` and the count of writes over 300 µs, the USB-host drain, the heartbeat
+and the boot report. It also kept the worst whole send-stage body, measured from just after the stage's crumb to just
+before the next, with its transmit part. The suspect was `usbMIDI.send`, which waits up to 40 ms for a free USB
+transfer when the computer has not collected the previous ones.
+
+**Two full D7 runs** (images `2d9350ab…` and `ddcc49ea…`; `captures/engine_d7_20261212_150536.*`,
+`captures/engine_d7_20261212_151330.*`):
+
+| | Run 1 | Run 2 |
+|---|---|---|
+| `send` stage, worst of any phase | 141 µs | 139 µs |
+| USB writes, worst call | 6 µs | 6 µs |
+| USB writes over 300 µs | 0 | 0 |
+| Send-stage body, worst | — | 9 µs |
+
+- In both runs every phase had 0 missed deadlines, 0 underruns and a non-engine stretch ≤ 1,957 µs.
+- G restored slot 32 each time (14 fetches, 0 refused).
+- The single B0 overrun recurred in run 1, not in run 2.
+
+**Attribution.** The send code itself takes at most 9 µs. A USB write never waited. The stage's 60–140 µs, and so the
+earlier 1,643 µs, is time spent outside it inside the stage's window, which can only be interrupt service. The
+1,643 µs did not recur in either run. The sporadic LED-stage spikes (1,416 µs; 3.9 ms in the first run) fit the same
+pattern: a stage's worst time is mostly interrupt time, not that stage's own work. Which interrupt is not established.
+

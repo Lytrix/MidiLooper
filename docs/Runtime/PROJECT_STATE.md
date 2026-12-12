@@ -1,3 +1,9 @@
+**2026-12-12 — send-stage spike attributed (owner: "Yes, send stage").** A temporary probe timed each part of the send
+stage in two full D7 runs: the send code took ≤ 9 µs, no USB write waited (none over 300 µs), the stage ≤ 141 µs; the
+1,643 µs did not recur. The stage's time beyond its own code is interrupt service inside its window, likely also the
+sporadic LED-stage spikes; which interrupt is open. Probe removed; the rebuilt image is again `ef560791…`. Evidence:
+the D7 evidence file, § Send-stage spike attributed.
+
 **2026-12-12 — uncached undo exercised (owner: "Yes, uncached undo").** D7 phase G: the slot with the most steps on the
 card is undone below its hot history while eight tracks play, then redone and checked unchanged. B0 now starts every
 track on its empty scratch slot. Device `ef560791…`, full D7: slot 32 undone through 20 fetched states (168 sectors), 0

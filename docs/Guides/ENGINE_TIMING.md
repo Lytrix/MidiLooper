@@ -253,7 +253,8 @@ is 452 µs. After the roll bands were bounded (a band's pitch rows computed once
 pitches), the screen stage is ≤ 1,125 µs and the non-engine stretch ≤ 1,918 µs in every phase.
 Phase G (2026-12-12) undoes a slot through states fetched from the card while eight tracks play: a fetch's sector read
 was 336 µs in the full run but 1,334 µs once (a persistence grain over g), and G's `send` stage reached 1,643 µs
-(non-engine 2,214 µs, over B_max); neither is attributed yet.
+(non-engine 2,214 µs, over B_max). A probe then showed the send code takes ≤ 9 µs and no USB write waits: a stage's
+worst time beyond its own code is interrupt service inside its window. The sector read is not attributed yet.
 
 
 ## When a figure changes

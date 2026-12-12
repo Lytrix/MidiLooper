@@ -4,8 +4,8 @@
 `!ENGINE play` report and `scripts/engine_d7_qualification.py`; first run not passed (tick stage 30–34 ms under dense
 output, display grain 1.5 ms, LED stage 3.9 ms, 4 underruns under clustered switches). Fixed 2026-12-12 (owner: "Yes, fix DIN pacing"): the hub never sends into the past, DIN writes
 only with UART room, feedback charged to the wire — the tick stage 0.2–2.6 ms, the LED spike and the underruns gone.
-Open, for the owner to order: G's `send` stage (1,643 µs, non-engine 2,214 µs > B_max), one B0 scheduler overrun (three
-runs), a 1.33 ms card sector read (once), a sporadic LED-stage spike (1,416 µs once in A; 3.9 ms in the first run).
+Open, for the owner to order: which interrupt makes the sporadic stage spikes (G's `send` 1,643 µs once; the send code
+itself ≤ 9 µs), one B0 scheduler overrun (four of five runs), a 1.33 ms card sector read (once), a sporadic LED-stage spike (1,416 µs once in A; 3.9 ms in the first run).
 Uncached undo is exercised by phase G since 2026-12-12. (Underruns fixed by the launch lead, DEC-301; B0's "late joins" were trimmed takes miscounted, fixed
 2026-12-12.) (The display
 grain and the screen stage were bounded 2026-12-12: every D7 timing gate held.) Evidence: `fixed-memory-engine/evidence/2026-12-11-d7-device-qualification.md`.
