@@ -1,3 +1,22 @@
+**2026-12-12 — the emulator in the manual (owner: "integrate this site into the github io manual").** A *Browser
+emulator* chapter (`docs/handbook/pages/emulator.html`, after *Your first loop*, linked from the front page) starts
+`dist/emulator/index.html` in a frame on request; `emulator/build.py --manual` writes that file self-contained
+(scripts, worker and image inline, 873 KB), so the chapter also runs from `dist/emulator.html` opened as a file. The
+image is stripped (571 KB, was 4.5 MB) and the page shows its firmware commit (`3ad2062f`). Checked on a local server
+and as a file in Chrome: the chapter, record and playback inside the frame, the card kept across a reload, a
+phone-width layout, search entries. Web MIDI was refused by the test browser, so real ports are untested. Committed
+and published to `gh-pages` (owner: "commit and publish"). [Manual notes](../handbook/README.md#browser-emulator).
+
+**2026-12-12 — browser emulator (owner: "build an emulator of my teensy firmware which can run in the browser"; host tooling).**
+`emulator/`: `src/main.cpp` unchanged, compiled to WebAssembly against a hardware shim (time, three MIDI ports, serial,
+EEPROM, the display transport, an in-browser card) and run in a worker behind the hardware project's panel, drawn by
+its panel designer's default setup. The firmware has no panel driver, so `emulator/web/panel-map.js` translates the
+panel into the DROID's messages — the emulator's assumption, not a panel design. Checked in the page: boot rows as the
+device (`crash=0`, `BOOT,load,ok`), approve-saving, record and playback, the loop reloaded after a reboot, the edit
+modes and faders. Not a timing gate. One firmware edit, for clang: `EngineRoot::takeGot` (the call went through a
+const reference, accepted only under `-fpermissive`); the device image is unchanged (`ef560791…`), nothing flashed.
+Native 550 passed. [README](../../emulator/README.md).
+
 **2026-12-12 — send-stage spike attributed (owner: "Yes, send stage").** A temporary probe timed each part of the send
 stage in two full D7 runs: the send code took ≤ 9 µs, no USB write waited (none over 300 µs), the stage ≤ 141 µs; the
 1,643 µs did not recur. The stage's time beyond its own code is interrupt service inside its window, likely also the

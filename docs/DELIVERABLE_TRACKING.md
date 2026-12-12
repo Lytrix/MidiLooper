@@ -1,3 +1,8 @@
+**2026-12-12 — Browser emulator (host tooling).** The engine firmware compiled unchanged to WebAssembly,
+run in a browser tab behind the hardware project's panel: screen, record and playback, edit modes, serial console, an
+in-browser card. The panel's mapping onto the DROID's messages is the emulator's assumption. Not a timing gate.
+In the manual as the *Browser emulator* chapter. [README](../emulator/README.md).
+
 **2026-11-11 — MidiLooper Manual (documentation).** [Offline website and maintenance instructions](handbook/README.md). Includes step-by-step performance and library controls, controller programming, hardware requirements and MIDI wiring, panel-colored OLED captures and a source-backed review of implementation gaps.
 
 **2026-11-10 — Fixed-memory engine: performance and step surface (DEC-273–278; owner-confirmed on the device).**

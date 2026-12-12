@@ -88,6 +88,22 @@
     }
   });
 
+  // The emulator starts on request: it is a download and keeps a processor busy while it runs.
+  const stage = document.querySelector('[data-emulator]');
+  if (stage) {
+    const hint = stage.querySelector('.emulator-hint');
+    stage.querySelector('.emulator-start').addEventListener('click', () => {
+      const frame = document.createElement('iframe');
+      frame.className = 'emulator-frame';
+      frame.title = 'Ostinatix emulator: the looper’s firmware running in your browser';
+      frame.allow = 'midi';
+      frame.src = stage.dataset.emulator + '?embed';
+      stage.querySelector('.emulator-poster').replaceWith(frame);
+      hint.textContent = 'Click the panel before using keyboard shortcuts. Saves only in this browser.';
+      frame.focus();
+    });
+  }
+
   if (location.hash && document.body.querySelector('.sources-index')) {
     const section = document.getElementById(location.hash.slice(1));
     section?.querySelector('details')?.setAttribute('open', '');

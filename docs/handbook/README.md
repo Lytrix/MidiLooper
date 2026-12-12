@@ -12,6 +12,16 @@ python3 docs/handbook/build.py
 
 The reference revision in the builder pins the excerpts and controller download to the firmware version the prose describes. Before updating it, check the gestures, card format and patch against the new revision. A link in an article of the form `REPO/path/to/file#L123` is converted into an offline source excerpt linked to that line.
 
+## Browser emulator
+
+The *Browser emulator* chapter starts `dist/emulator/index.html` inside a frame. That file is the firmware emulator from the repository’s `emulator/` as one self-contained page (scripts and firmware image inline), so it opens from a file like the rest of the manual; the manual’s builder does not touch it. The chapter’s source, `pages/emulator.html`, is a fragment: view the built `dist/emulator.html`. Refresh it from the repository root and commit the result with the manual:
+
+```sh
+emulator/build.py --manual
+```
+
+It builds the firmware in the working tree, not the manual’s reference revision; the page shows the commit it was built from (`+` marks uncommitted firmware changes, so build from a clean tree before publishing). The chapter’s table of panel keys restates `emulator/web/panel-map.js`; keep the two in step. See [the emulator’s notes](../../emulator/README.md).
+
 ## Image provenance
 
 The hardware photographs come from the repository’s `Images/midilooper.jpg` and `Images/midilooper_droid.jpg`. They show prototype hardware. The live screen, `oled-performance.png`, is the attached Teensy’s complete 256 × 64 framebuffer from 11 November 2026, exported via `!ENGINE fbdump` and rendered at 4× with `scripts/render_display_dump.py --panel`. For all ten screens, this option uses the yellow-green palette from `docs/Plans/images/groove_cycle_bars_mockup.png` and adds six native pixels of black margin around the 256 × 64 active area. The PNGs include that margin when opened at full size.

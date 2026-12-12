@@ -15,6 +15,7 @@ DIST = HERE / "dist"
 TEMPLATE = Template((HERE / "layout.html").read_text())
 REPO_PATTERN = re.compile(r'<a href="REPO/([^"#]+)#L(\d+)">([^<]+)</a>')
 HEADING = re.compile(r'<h2 id="([^"]+)">(.*?)</h2>', re.S)
+STAGE = re.compile(r'\s*<section class="stage".*?</section>', re.S)  # a fragment's opening block, as wide as the page
 CHECKED_REVISION = "c8851d2a4613b0e2aff83050e1feb80fa3ca0623"
 
 # slug, navigation title, icon, heading, introductory paragraph
@@ -23,6 +24,7 @@ GROUPS = [
         ("index", "Overview", "book", "Overview", "An illustrated player's guide to the Teensy 4.1 MIDI looper."),
         ("setup", "Hardware & setup", "plug", "Hardware & setup", "Connect a keyboard, controller and sound source. Check the MIDI route and prepare the card before your first take."),
         ("first-recording", "Your first loop", "record", "Record your first loop", "Record a loop into an empty slot, finish the take on a downbeat and listen to it repeat."),
+        ("emulator", "Browser emulator", "window", "Try the looper in your browser", "The looper’s firmware runs in this page, behind the planned Ostinatix panel. Record a loop, edit it and save it without the hardware."),
     ]),
     ("Playing & editing", [
         ("overdub-undo", "Overdub & undo", "layers", "Overdub & undo", "Try a second part over a playing loop. Step back through that take or return to an earlier version of the selected slot."),
@@ -47,6 +49,7 @@ PAGES = [(group, *page) for group, pages in GROUPS for page in pages]
 REFERENCES = {
     "index": [("Project intent", "docs/Authority/PROJECT_INTENT.md", 13), ("Engine configuration", "include/ContentEngine/EngineConfig.h", 73)],
     "setup": [("Hardware setup", "src/main.cpp", 168), ("MIDI playback outputs", "src/MidiPorts.h", 123), ("OLED pins", "lib/SSD1322_OLED/include/SSD1322_Config.h", 9), ("Engine build", "platformio.ini", 53)],
+    "emulator": [],
     "first-recording": [("Record action", "include/ContentEngine/ControlSurface/ControlSurface.h", 923), ("Ending a take on a bar line", "include/ContentEngine/Playback/TrackControl.h", 98)],
     "overdub-undo": [("Undo gesture", "include/ContentEngine/ControlSurface/ControlSurface.h", 673), ("Undo depth", "include/ContentEngine/History/SlotUndoHistory.h", 326), ("Card-backed history", "docs/Guides/ENGINE_STORAGE.md", 98)],
     "switching": [("Slot launch", "include/ContentEngine/ControlSurface/ControlSurface.h", 947), ("Launch setting", "src/SerialCommands.h", 316)],
@@ -76,6 +79,7 @@ ICONS = {
     "menu": '<path d="M3 6h18M3 12h18M3 18h18"/>',
     "search": '<circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/>',
     "external": '<path d="M6 17 18 5M7 5h11v11"/>',
+    "window": '<rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M2.5 8.5h19"/><path d="m10 11.5 5 2.75-5 2.75z" fill="currentColor"/>',
     "cpu": '<rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3m6-3v3m-6 14v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/><rect x="9" y="9" width="6" height="6"/>',
     "mark": '<path stroke-width="2.8" d="M2 10v4m5-8v12m5-16v20m5-17v14m5-10v6"/>',
     "github": '<path fill="currentColor" stroke="none" d="M12 .9A11.1 11.1 0 008.5 22.5c.55.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.51-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.7 1.15 1.7 1.15.99 1.7 2.6 1.21 3.24.93.1-.72.4-1.2.71-1.48-2.47-.28-5.07-1.24-5.07-5.5 0-1.21.43-2.2 1.14-2.97-.12-.28-.5-1.4.11-2.93 0 0 .93-.3 3.05 1.13a10.6 10.6 0 015.55 0c2.12-1.43 3.04-1.13 3.04-1.13.62 1.53.24 2.65.12 2.93.72.77 1.14 1.76 1.14 2.97 0 4.27-2.6 5.22-5.08 5.5.4.35.76 1.02.76 2.06v3.06c0 .3.2.65.76.54A11.1 11.1 0 0012 .9z"/>',
@@ -175,8 +179,15 @@ def main():
             if 0 <= adj < len(PAGES):
                 entry = PAGES[adj]
                 paging.append(f'<a href="{entry[1]}.html"><small>{label}</small>{escape(entry[2])}</a>')
-        body = (f'<div class="article-grid"><article class="article-main">{section_header(group,title,desc)}'
-                f'<div class="article-body">{article}</div>{refs}<nav class="next-links" aria-label="Adjacent chapters">{"".join(paging)}</nav>'
+        stage = STAGE.match(article)
+        if stage:
+            article = article[stage.end():]
+            body = (f'{section_header(group,title,desc)}{stage[0]}<div class="article-grid"><article class="article-main">'
+                    f'<div class="article-body">{article}</div>')
+        else:
+            body = (f'<div class="article-grid"><article class="article-main">{section_header(group,title,desc)}'
+                    f'<div class="article-body">{article}</div>')
+        body += (f'{refs}<nav class="next-links" aria-label="Adjacent chapters">{"".join(paging)}</nav>'
                 f'</article><nav class="outline" aria-label="On this page"><p class="outline-title">On this page</p>{outline}</nav></div>')
         page(slug, title, desc, body, "chapter")
     (DIST / "assets/search-index.js").write_text("window.manualIndex = " + json.dumps(index, ensure_ascii=False) + ";\n")

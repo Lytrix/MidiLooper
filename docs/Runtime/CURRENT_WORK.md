@@ -1,5 +1,10 @@
 ## Now implementing — Engine sets browser, slice 1 (2026-11-08)
 
+**2026-12-12 — browser emulator (owner request, host tooling; outside the slice).** `emulator/` runs the unchanged
+engine firmware as WebAssembly behind the hardware panel ([README](../../emulator/README.md)). Open, for the owner:
+the panel-to-controller mapping in `emulator/web/panel-map.js` is assumed; Web MIDI with real ports is untested. Also
+in the manual as the *Browser emulator* chapter (`emulator/build.py --manual`), published to `gh-pages`.
+
 **2026-12-11 — D7 device qualification (owner: "Run D7 qualification").** On `feature/engine-sets-browser`: a read-only
 `!ENGINE play` report and `scripts/engine_d7_qualification.py`; first run not passed (tick stage 30–34 ms under dense
 output, display grain 1.5 ms, LED stage 3.9 ms, 4 underruns under clustered switches). Fixed 2026-12-12 (owner: "Yes, fix DIN pacing"): the hub never sends into the past, DIN writes

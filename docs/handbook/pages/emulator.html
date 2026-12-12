@@ -1,0 +1,54 @@
+<section class="stage" data-emulator="emulator/index.html" aria-label="The emulator">
+  <div class="emulator-poster">
+    <img src="assets/ostinatix-panel.webp" width="1571" height="1285" alt="">
+    <button type="button" class="start-button emulator-start">Start the emulator <span aria-hidden="true">→</span></button>
+  </div>
+  <p class="stage-note"><span class="emulator-hint">Runs in this page and saves only in this browser.</span> <a class="text-action" href="emulator/index.html">Open it in its own tab <span aria-hidden="true">→</span></a></p>
+</section>
+
+<h2 id="what-runs">What you are playing</h2>
+<p>The emulator runs the looper’s own firmware, compiled for the browser instead of the Teensy. The OLED, recording, playback, the edit modes, groove, the set library and saving follow the same code as the instrument. The chips above the panel show the transport, tempo and song position, and which firmware build is running. That build can be newer than the one this manual’s text was checked against.</p>
+<p>The panel is the planned <a href="index.html#panel-plan">Ostinatix front panel</a>. It has not been built, and the firmware does not read it yet: the emulator translates its keys and knobs into the messages of the DROID controller that the rest of this manual describes. Treat the panel’s key assignments as a sketch.</p>
+<aside class="tip"><strong>It is not a timing reference.</strong> Notes are timed by the browser, not by the Teensy’s clock and MIDI ports. Keep the tab visible while you play: a background tab is slowed down.</aside>
+
+<h2 id="record-a-loop">Record a loop</h2>
+<ol>
+  <li><strong>Switch the sound on.</strong> Press <kbd>Sound off</kbd> so it reads <strong>Sound on</strong>. A simple built-in synth plays what the looper sends to its computer port.</li>
+  <li><strong>Arm the slot.</strong> Press <kbd>REC</kbd> on the panel, or <kbd>R</kbd> on your keyboard. Track 1, slot 1 is record-armed.</li>
+  <li><strong>Start the transport.</strong> Press <kbd>PLAY</kbd> on the panel, or <kbd>Space</kbd>. Recording begins on the downbeat.</li>
+  <li><strong>Play.</strong> Click the on-screen keyboard and play on <kbd>A</kbd> <kbd>W</kbd> <kbd>S</kbd> <kbd>E</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>T</kbd> <kbd>G</kbd> <kbd>Y</kbd> <kbd>H</kbd> <kbd>U</kbd> <kbd>J</kbd> <kbd>K</kbd>. <kbd>Z</kbd> and <kbd>X</kbd> change the octave. Hold each key for a moment, as you would on a keyboard.</li>
+  <li><strong>Finish the take.</strong> Click the panel and press <kbd>REC</kbd> as the next downbeat arrives. The loop plays back. Another <kbd>REC</kbd> starts an overdub.</li>
+</ol>
+<p><a href="first-recording.html">Record your first loop</a> explains which bar ends the take. <a href="overdub-undo.html">Overdub &amp; undo</a> continues from here.</p>
+
+<h2 id="panel-controls">Panel keys and knobs</h2>
+<p>Each key sends the controller button named in the table, with the same short, double and long presses. Keyboard shortcuts work after you click the panel.</p>
+<table>
+  <thead><tr><th>Panel</th><th>Shortcut</th><th>Controller button it sends</th></tr></thead>
+  <tbody>
+    <tr><td><kbd>REC</kbd></td><td><kbd>R</kbd></td><td>Record</td></tr>
+    <tr><td><kbd>EDIT</kbd></td><td><kbd>E</kbd></td><td>Edit. Hold it for about a second to enter the <a href="editing.html">edit modes</a></td></tr>
+    <tr><td><kbd>ADD</kbd></td><td><kbd>A</kbd></td><td>Note length</td></tr>
+    <tr><td><kbd>TRACK</kbd></td><td><kbd>T</kbd></td><td>Track switch. Hold it to open the <a href="library.html">set library</a></td></tr>
+    <tr><td><kbd>PLAY</kbd></td><td><kbd>P</kbd> or <kbd>Space</kbd></td><td>Global play / stop. Hold it for the <a href="groove.html">groove</a> window</td></tr>
+    <tr><td><kbd>CYCLE</kbd></td><td><kbd>C</kbd></td><td>None. A tap changes what the number keys do: tracks, slots, mutes, steps 1–8, steps 9–16. While it is held, <kbd>EDIT</kbd> <kbd>ADD</kbd> <kbd>TRACK</kbd> <kbd>PLAY</kbd> are numbers 5–8</td></tr>
+    <tr><td><kbd>1</kbd>–<kbd>4</kbd></td><td><kbd>1</kbd>–<kbd>8</kbd></td><td>The track, slot or step button of that number</td></tr>
+    <tr><td>Knobs 1–4</td><td>Drag, scroll or arrow keys</td><td>Faders 1–4. The looper reads them in the edit modes and the groove window. A click is the encoder’s push</td></tr>
+  </tbody>
+</table>
+<p>The LED rings show the sixteenth-note steps, bars, slots and tracks that the controller’s LEDs would show. A turned knob shows its own position for a moment. The line under the panel names the number keys’ current mode and the faders’ current functions.</p>
+
+<h2 id="controller">Every controller button</h2>
+<p>Open <strong>Controller</strong> beside the panel for the full DROID layout: sixteen step buttons, eight bar, slot and track buttons, the seven function buttons, four faders and the encoder. They send the notes and controllers listed in the <a href="midi-controls.html">MIDI control map</a>, so every gesture in this manual can be tried there. Their lights follow the looper’s LED feedback.</p>
+
+<h2 id="saving">Saving</h2>
+<p>The emulator has its own card, kept in this browser on this computer. As on the instrument, <a href="setup.html#first-save">nothing is saved until you approve it</a>: open <strong>Card and device</strong> and press <kbd>Approve saving</kbd>. After that, loops and milestones survive a reload and the <kbd>Reboot</kbd> button. Export the card to a file to keep it or move it to another browser. Clearing this site’s browser data erases it.</p>
+
+<h2 id="serial-console">Serial console</h2>
+<p>The console shows what the looper prints over USB serial and accepts the same commands, for example <code>!ENGINE status</code>. Timing figures in those reports describe the browser.</p>
+
+<h2 id="midi-ports">Your own MIDI gear</h2>
+<p>In Chrome, Edge or Firefox, open <strong>MIDI ports</strong> and press <kbd>Connect MIDI</kbd>. Choose an input and an output for the looper’s computer port, its DIN port and its controller port. A keyboard on the computer port records like the on-screen keyboard. A DROID on the controller port works as on the instrument. Safari has no Web MIDI.</p>
+
+<h2 id="run-locally">Use it offline</h2>
+<p>The emulator is one self-contained page. In a checkout of the firmware repository, open <code>docs/handbook/dist/emulator.html</code> in a browser, with or without a web server. Its card is kept per browser and per address, so a loop saved in the online manual is not in the offline copy.</p>
