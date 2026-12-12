@@ -25,7 +25,7 @@
 <p>With the global transport stopped, tap a slot containing a loop to select it for the next start. With the clock running and that track stopped, the same tap starts its loop on the launch grid. Tapping the currently playing slot mutes or unmutes its track if no other slot is waiting to play. Tapping an empty slot arms it for recording.</p>
 
 <h2 id="launch-grid">Set the launch grid</h2>
-<p>The launch grid sets when a queued loop can start. By default, a double-tapped slot starts on the next sixteenth note. To choose a grid for all tracks, send one of these commands over USB serial.</p>
+<p>The launch grid sets when a queued loop can start. By default, a double-tapped slot starts on the next sixteenth note. A tap within 25 milliseconds of a grid line starts on the line after it, so the loop is ready to play from its first note. To choose a grid for all tracks, send one of these commands over USB serial.</p>
 <ul>
   <li><code>!ENGINE launch-q 16</code> selects sixteenth notes.</li>
   <li><code>!ENGINE launch-q 8</code> selects eighth notes.</li>
