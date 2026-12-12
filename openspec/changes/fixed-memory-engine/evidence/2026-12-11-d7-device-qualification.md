@@ -324,3 +324,32 @@ B0 stays the highest because the take being recorded draws as the overlay over a
 - **The clustered-switch underruns**: 0–4 a run, varying between runs.
 - **Uncached undo**: not exercised, because this driver's undo never fetched from the card.
 - **DIN under eight dense tracks**: beyond its wire by design; it expires notes and does not stall.
+
+## Clustered-switch underruns attributed (2026-12-12, owner: "Yes, underruns")
+
+**Probe.** Image `cd605845…`, with temporary counters in `PlaybackTrack::succession` (since removed; the board is back
+on `2e70f018…`, boot clean). Each underrun was classified by the steady source, the steady source's next window, and
+the transition at that boundary. Full D7 run: `captures/engine_d7_20261212_*.log`, the run after `004203`.
+
+**Result.** One underrun, in C on track 1:
+- At that boundary: no steady source, a transition active with its window still filling, and the late join open.
+- Track 1's counters: `late_joins=1`, `max_late_ticks=1`, `late_join_missed=0`.
+
+**Cause.**
+1. A `launch` commits at the first launch-grid step after the command (`TrackControl::switchDue`, `NextGrid`,
+   DEC-274 — launch quantisation), however close that step is.
+2. `commitLaunch` cuts the old source and restarts the track's timeline at 0.
+3. If the launched window is not composed by then, boundary 0 has nothing to play: one underrun is counted.
+4. The bounded late join (≤ a 32nd or 25 ms, `kLateJoinTicks` / `kLateJoinUs`) then starts the slot, here 1 tick
+   late.
+
+Phase C sends eight `launch` commands one after another over serial, so one of them can land a tick or two before a
+grid line, with no time to compose its window. No playing source ran dry: `next none / filling / elsewhere` were all 0.
+
+**Interpretation.**
+- design.md § E6.1 counts "underrun at start" as an underrun.
+- The E6 host target is "every track starts on time, 0 underruns" (`test_content_engine_playback_jobs`). Those
+  launches are queued well ahead of their start.
+- On the device, an underrun here means a launch whose gesture came too close to its grid step. It is an owner
+  decision whether that is a defect (give the launch a minimum lead before the step it commits on) or the designed
+  fallback (count it as a late join, not as an underrun).

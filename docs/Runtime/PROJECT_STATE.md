@@ -1,3 +1,10 @@
+**2026-12-12 — clustered-switch underruns attributed (owner: "Yes, underruns").** Temporary counters in
+`PlaybackTrack::succession` (removed; board back on `2e70f018…`): the one underrun of the run was a `launch` whose
+16th came before its window was composed — `commitLaunch` cut the old source at the grid step, boundary 0 had nothing,
+and the bounded late join started the slot 1 tick late (`late_joins=1`, `max_late_ticks=1`). No playing source ran
+dry. Owner decision pending: a minimum lead before the launch step, or count such a start as a late join. Evidence:
+the D7 evidence file, § Clustered-switch underruns attributed.
+
 **2026-12-12 — screen stage: roll bands bounded (owner: "Yes, screen stage").** Attributed with temporary timers: every
 roll band took 1.1–1.76 ms under dense content — `drawRollBand` walked every visible bar per band and computed each
 note's row (a 64-bit `map`) before rejecting it. Now `BandRows` computes the band's pitch rows once; a dense bar walks
