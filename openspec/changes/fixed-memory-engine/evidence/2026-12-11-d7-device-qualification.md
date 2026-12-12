@@ -353,3 +353,27 @@ grid line, with no time to compose its window. No playing source ran dry: `next 
 - On the device, an underrun here means a launch whose gesture came too close to its grid step. It is an owner
   decision whether that is a defect (give the launch a minimum lead before the step it commits on) or the designed
   fallback (count it as a late join, not as an underrun).
+
+## Launch lead (2026-12-12, owner: "Minimum lead") — DEC-301
+
+**Change.** A gesture's launch commits on the first grid step at least 25 ms after it, capped at one grid step; the
+countdown shows that step; the engine's own switches take no lead.
+
+**Tests.** Host RED `Expected 50 Was 2`; native 550 passed. Image `70418a6f…`, boot `crash=0`.
+
+**D7, all phases** (`captures/engine_d7_20261212_011544.*`):
+- **0 underruns in every phase.** Clustered switches had shown 0–4 a run.
+- No missed hard deadline; 30 / 30 overdubs; 20 / 20 and 60 / 60 undo / redo.
+- The non-engine stretch is at most 1,978 µs, in B0; elsewhere 444–1,191 µs.
+- The worst grain is 617 µs (background, in E).
+
+**Two findings that are not from this change:** both appear in earlier runs today.
+- **B0 late joins of 77–365 ticks.** They are on the tracks that play while another records: 3–5 a run in every run
+  today, up to 384 ticks. At 300 BPM, 365 ticks is about 0.38 s. These are unbounded joins (a take's handoff or an
+  edit join inside its window), and a join that late is audible.
+- **One scheduler overrun in B0.** It also occurred in the `005601` run.
+
+**D7 remains open on:**
+- the B0 late joins;
+- the overrun;
+- uncached undo (not exercised).

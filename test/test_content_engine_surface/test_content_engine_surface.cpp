@@ -288,11 +288,11 @@ void test_slot_double_press_launches_at_the_next_launch_step() {
   TEST_ASSERT_EQUAL_UINT8(1, X().playingSlot(0));
   TEST_ASSERT_EQUAL_UINT8(0, C().queuedSwitchSlot(0));
   TEST_ASSERT_TRUE(gS.shownQueued(0));
-  TEST_ASSERT_TRUE(C().ticksToQueued(0, gLast) <= 48);
+  TEST_ASSERT_TRUE(C().ticksToQueued(0, gLast) <= 48 + C().launchLeadTicks());
   TEST_ASSERT_TRUE(X().loopLength(X().contentOf(1)) - (gLast - X().origin(0)) % X().loopLength(X().contentOf(1)) > 96);
   const uint32_t pressed = gLast;
   const uint32_t switched = until(kBarUs, [] { return X().playingSlot(0) == 0; });
-  TEST_ASSERT_TRUE(switched - pressed <= 48);
+  TEST_ASSERT_TRUE(switched - pressed <= 48 + C().launchLeadTicks());
   TEST_ASSERT_EQUAL_UINT32(0, switched % 48);  // on the step
   // The bar setting: the next bar line.
   C().setLaunchGrid(768);
@@ -326,7 +326,7 @@ static void restartsAt(uint8_t note, uint32_t position, uint32_t loop) {
   TEST_ASSERT_EQUAL_UINT32(position, gS.shownQueuedPosition(0));
   const uint32_t pressed = gLast;
   const uint32_t at = until(kBarUs, [] { return !C().switchQueued(0); });
-  TEST_ASSERT_TRUE(at - pressed <= 48);
+  TEST_ASSERT_TRUE(at - pressed <= 48 + C().launchLeadTicks());  // the next step at least the launch lead ahead
   TEST_ASSERT_EQUAL_UINT32(position, (at - X().origin(0)) % loop);
 }
 // DEC-283 amendment 2 (owner 2026-11-10: "it is missing a dimmed led button of bars which contain notes"): a 4-bar take

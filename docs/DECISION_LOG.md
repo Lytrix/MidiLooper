@@ -17150,3 +17150,45 @@ identical to `59513e00…` (image `078f0918…` after the comment fixes rebuilt)
 | Tried | Measured | Rejected because | Revisit if |
 |---|---|---|---|
 | Renaming the library's `record` by pattern across all files | the browser, writer and coordinator mix the library sense with Record takes (`recordsWithOthers`, `queuedRecordSlot`) | a pattern would rename take counters | — (renamed by exact name outside the five library files) |
+
+## DEC-301 — A launch commits on a grid step at least the launch lead after its gesture (amends DEC-274)
+
+**Date:** 2026-12-12. **Owner:** "Minimum lead" (chosen over counting a late start as a late join), after the D7 attribution
+"Yes, underruns". Scope: the fixed-memory-engine D7 device qualification.
+
+**Decision:**
+- **The step taken.** A gesture's switch (`TrackControl::queueSwitch` with `gesture`, `queueSeek`) commits on the first
+  launch-grid step at least `kLaunchLeadUs` = 25 ms after the gesture. That is the late join's bound, in ticks at the
+  current tempo (`leadTicks_`, set in `beforeTick`), capped at one grid step.
+  - A press within the lead of a step takes the next step.
+  - The worst case from press to launch is one grid step plus the lead.
+- **The countdown.** `ticksToQueued`, the flashing playhead's countdown, counts to the step taken (`launchStep`).
+- **The engine's own switches** pick their tick and take no lead: the groove audition's `firstTick - 1`, and the
+  transport's resume on the bar (`NextBar`).
+- **A restarted clock.** A play from stop queues at the old tick, then the clock restarts. Elapsed ticks are taken
+  modulo 2^32, so the lead counts as passed and the first step commits.
+
+**Why:** D7 phase C sends eight launches back to back. One landing a tick or two before a 16th committed there with its
+window not yet composed. `commitLaunch` had already cut the old source, so boundary 0 had nothing to play (an
+underrun), and the bounded late join started the slot a tick later. A start on its step, with its window composed,
+beats a start a tick late after a cut.
+
+**Evidence:**
+- **Host.** `test_a_launch_too_close_to_its_step_takes_the_next_one`: queued 2 ticks before a 16th, it commits on the
+  next 16th, its downbeat on the commit tick, no new underrun.
+  - RED before the change: the countdown said 2 ticks, not 50 (`Expected 50 Was 2`).
+  - Bounds updated from "within a 16th" to "a 16th plus the lead": the surface tests
+    `test_slot_double_press_launches_at_the_next_launch_step` and `test_step_and_bar_buttons_restart_the_playing_slot_there`.
+  - `test_an_empty_loop_takes_a_note_and_plays` now waits 600 ms after PLAY. Its old worst case was already 525 ms
+    against a 500 ms wait.
+  - Native 550 passed.
+- **Device.** Image `70418a6f…`, boot `crash=0`. D7 all phases: 0 underruns in every phase; C had shown 0–4 a run
+  before.
+
+**Tried and rejected:**
+
+| Tried | Measured | Rejected because | Revisit if |
+|---|---|---|---|
+| Counting a start that joins within the late-join bound as a late join only | the D7 underrun was a 1-tick late start | the owner chose the lead: a start on its step | a lead of one step proves too slow to play live |
+| The lead for every switch | the groove audition commits on a tick it chose and prepared | it would delay the audition a whole step | — |
+| `clock >= launchStep` as the commit test | a PLAY from stop queues at the old tick, the clock restarts lower | the launch never committed (`test_an_empty_loop_takes_a_note_and_plays`) | — |

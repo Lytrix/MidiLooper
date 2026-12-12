@@ -1,3 +1,10 @@
+**2026-12-12 — launch lead (owner: "Minimum lead"; DEC-301).** A gesture's launch commits on the first grid step at
+least 25 ms after it (capped at a step); the countdown shows it; the engine's own switches (groove audition, resume)
+take none; a PLAY from stop still commits at once. RED `Expected 50 Was 2`, native 550 passed. Device `70418a6f…`
+(boot clean), D7 all phases: 0 underruns in every phase. Newly noted, present in every run today: B0 late joins up
+to 365–384 ticks on tracks playing while another records, and one B0 scheduler overrun in two runs. D7 open on those
+and uncached undo. Evidence: the D7 evidence file, § Launch lead.
+
 **2026-12-12 — clustered-switch underruns attributed (owner: "Yes, underruns").** Temporary counters in
 `PlaybackTrack::succession` (removed; board back on `2e70f018…`): the one underrun of the run was a `launch` whose
 16th came before its window was composed — `commitLaunch` cut the old source at the grid step, boundary 0 had nothing,

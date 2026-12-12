@@ -32,6 +32,8 @@ History behind these lines: DEC-298 (comment history, moved) § Playback in the 
   the next overdub is refused (`Busy`). A Record take still ends at the bar. DEC-297 (deep-overdub timing).
 - The output hub never starts a message before `now`, and one call releases only what the wire starts within the port's
   lead: a backlog found late must expire in the hub, never go to a driver that blocks (DIN: 31,250 baud).
+- A gesture's launch commits on a grid step at least `kLaunchLeadUs` after it; the engine's own switches pass
+  `gesture` false and take none. A launch at a nearer step is cut before its window exists (an underrun).
 - Don't publish a state while its run is still closing as a new step: completions replace states in place.
 
 ## Decisions
@@ -39,4 +41,4 @@ History behind these lines: DEC-298 (comment history, moved) § Playback in the 
   DEC-254 (per-slot undo) · DEC-257 (loop length is a play window) · DEC-260 (live load) ·
   DEC-261 (gapless live switch) · DEC-262 (late-Stop hide) · DEC-270 / 271 / 272 (get a loop, audition, preset) ·
   DEC-274 (launch quantisation) · DEC-275 (step restart) · DEC-276 (external-clock local stop / start) ·
-  DEC-287 / 288 (groove pass, background build) · DEC-297 (deep-overdub timing)
+  DEC-287 / 288 (groove pass, background build) · DEC-297 (deep-overdub timing) · DEC-301 (launch lead)

@@ -39,7 +39,9 @@ template <typename Transport, typename Output, typename Emit, uint8_t Tracks, ui
 class TrackControl {
  public:
   using Result = typename Transport::Result;
-  enum class Quantize : uint8_t { NextGrid, LoopEnd, NextBar };  // NextBar: a set's tracks resume together
+  enum class Quantize : uint8_t { NextGrid, LoopEnd, NextBar };
+  /// A launch commits on a grid step at least this long after its gesture: its window is composed by then.
+  static constexpr uint32_t kLaunchLeadUs = 25000;  // NextBar: a set's tracks resume together
   enum class SwitchAt : uint8_t { NextBar, LoopEnd };             // the global set switch point
   static constexpr uint8_t kNone = 0xFF;
 
@@ -80,6 +82,8 @@ class TrackControl {
   /// 8th, a quarter or a bar.
   void setLaunchGrid(uint32_t gridTicks) { grid_ = gridTicks; }
   uint32_t launchGrid() const { return grid_; }
+  /// The launch lead in ticks at the current tempo: a switch commits on the first grid step at least this far ahead.
+  uint32_t launchLeadTicks() const { return leadTicks_; }
 
   /// How long before a Record take's tick 0 a note may begin and still be recorded (a 16th at 192 PPQN).
   static constexpr uint32_t kPreRollTicks = 48;
@@ -144,6 +148,7 @@ class TrackControl {
     if (p.switchSlot != kNone) x_->stopLaunch(t);
     p.switchSlot = slot;
     p.switchQ = q;
+    p.switchLead = gesture;
     p.switchAt = clock;
     p.switchPos = 0;
     if (x_->contentOf(slot) != kNoManifest && x_->writingTrack() != t) x_->launch(t, slot);  // composes from now on
@@ -164,6 +169,7 @@ class TrackControl {
     if (p.switchSlot != kNone) x_->stopLaunch(t);
     p.switchSlot = slot;
     p.switchQ = Quantize::NextGrid;
+    p.switchLead = true;
     p.switchAt = clock;
     p.switchPos = position % loop;
     return x_->launch(t, slot, p.switchPos);
@@ -365,6 +371,8 @@ class TrackControl {
   // ---- Clock ---------------------------------------------------------------------------------------------------------
   /// The queued gestures due at `clock`, before that tick is played.
   void beforeTick(uint32_t clock, uint32_t nowUs, uint32_t usPerTick) {
+    const uint32_t lead = usPerTick == 0 ? 1 : (kLaunchLeadUs + usPerTick - 1) / usPerTick;
+    leadTicks_ = static_cast<uint16_t>(lead > grid_ ? (grid_ == 0 ? 1 : grid_) : (lead == 0 ? 1 : lead));
     for (uint8_t t = 0; t < Tracks; ++t) {
       Pending& p = pending_[t];
       if (p.stop && clock != p.stopAt && (p.trimEnd != 0 || onBar(clock))) {
@@ -400,6 +408,10 @@ class TrackControl {
     const bool content = x_->playing(t) && x_->contentOf(x_->playingSlot(t)) != kNoManifest;
     const bool loopStart = p.switchSlot != kNone ? p.switchQ == Quantize::LoopEnd && content : content;
     uint32_t period = p.switchSlot != kNone ? grid_ : bar_, phase = clock;
+    if (p.switchSlot != kNone && !loopStart && p.switchQ != Quantize::NextBar && clock >= p.switchAt) {
+      const uint32_t step = launchStep(p);
+      if (step > clock) return step - clock;
+    }
     if (loopStart) {
       period = x_->loopLength(x_->contentOf(x_->playingSlot(t)));
       phase = clock - x_->origin(t);
@@ -432,6 +444,7 @@ class TrackControl {
     uint32_t trimEnd = 0;  // a queued Record Stop that ends the loop at this earlier bar line (0: none)
     uint8_t switchSlot = kNone;
     Quantize switchQ = Quantize::NextGrid;
+    bool switchLead = false;  // a gesture: the launch lead applies (the engine's own switches pick their tick)
     uint32_t switchAt = 0;
     uint32_t switchPos = 0;  // a seek's loop position
   };
@@ -469,7 +482,14 @@ class TrackControl {
     if (q == Quantize::NextBar) return onBar(clock);
     if (q == Quantize::LoopEnd && x_->playing(t) && x_->contentOf(x_->playingSlot(t)) != kNoManifest)
       return atLoopStart(t, clock);
-    return grid_ != 0 && clock % grid_ == 0;
+    // Elapsed ticks wrap when the clock restarted after the gesture (a start from stop): the lead has passed.
+    return grid_ != 0 && clock % grid_ == 0 && (!pending_[t].switchLead || clock - pending_[t].switchAt >= leadTicks_);
+  }
+  /// The grid step a gesture's switch commits on: the first at least the launch lead after it, so its window composes
+  /// in time (a launch at a nearer step started late, D7 2026-12-12).
+  uint32_t launchStep(const Pending& p) const {
+    const uint32_t earliest = p.switchAt + (p.switchLead ? leadTicks_ : 1);
+    return grid_ == 0 ? earliest : (earliest + grid_ - 1) / grid_ * grid_;
   }
 
   void startRecord(uint8_t t, uint32_t clock, uint32_t nowUs, uint32_t usPerTick) {
@@ -573,6 +593,7 @@ class TrackControl {
   Output* out_ = nullptr;
   uint32_t bar_ = 768, grid_ = 48;
   uint8_t selected_ = 0;
+  uint16_t leadTicks_ = 1;  // the launch lead at the current tempo (`beforeTick`); in padding before `pending_`
   Pending pending_[Tracks];
   bool muted_[Tracks] = {};
   bool soloed_[Tracks] = {};

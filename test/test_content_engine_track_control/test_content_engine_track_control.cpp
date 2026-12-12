@@ -237,6 +237,34 @@ void test_an_empty_target_stops_the_track_and_clear_is_undoable() {
   TEST_ASSERT_EQUAL(R::Ok, C().queueRecord(0, 0, gClock));
 }
 
+// A launch commits only on a grid step at least the launch lead (25 ms) after its gesture: one queued 2 ticks before a
+// 16th takes the next 16th, its window ready on the downbeat (D7: a launch at the near step started late, an underrun).
+void test_a_launch_too_close_to_its_step_takes_the_next_one() {
+  gClock = 0;
+  recordBars(0, 0, 4, {{0, 60}, {1600, 61}});  // slot 0: A
+  recordBars(0, 1, 2, {{0, 70}, {200, 71}});   // slot 1: B (track 0 now plays B)
+  const uint32_t step = (gClock / kLaunchGridTicks + 3) * kLaunchGridTicks;
+  run(step - 2);
+  const uint32_t underrunsBefore = gE.track(0).stats().underruns;
+  TEST_ASSERT_EQUAL(R::Ok, C().queueSwitch(0, 0, Q::NextGrid, gClock));
+  TEST_ASSERT_EQUAL_UINT32(2 + kLaunchGridTicks, C().ticksToQueued(0, gClock));  // the countdown shows the step taken
+  run(step + 1);
+  TEST_ASSERT_EQUAL_UINT8(1, X().playingSlot(0));  // not the near step
+  const uint32_t commit = step + kLaunchGridTicks;
+  run(commit + 200);
+  TEST_ASSERT_EQUAL_UINT8(0, X().playingSlot(0));
+  TEST_ASSERT_EQUAL_UINT32(commit, X().origin(0));
+  TEST_ASSERT_EQUAL_UINT32(1, ons(kPortUsbDevice, 60, commit, commit + 1).size());  // A's downbeat on the commit tick
+  TEST_ASSERT_EQUAL_UINT32(underrunsBefore, gE.track(0).stats().underruns);
+  // Queued with the lead to spare, the near step.
+  run((gClock / kLaunchGridTicks + 1) * kLaunchGridTicks + 4);
+  TEST_ASSERT_EQUAL(R::Ok, C().queueSwitch(0, 1, Q::NextGrid, gClock));
+  const uint32_t near = (gClock / kLaunchGridTicks + 1) * kLaunchGridTicks;
+  run(near + 1);
+  TEST_ASSERT_EQUAL_UINT8(1, X().playingSlot(0));
+  TEST_ASSERT_EQUAL_UINT32(near, X().origin(0));
+}
+
 void test_mute_and_solo_end_what_sounds_and_silence_a_track() {
   gClock = 0;
   recordBars(0, 0, 2, {{0, 60}});  // a 40-tick note at the downbeat
@@ -558,6 +586,7 @@ int main(int, char**) {
   RUN_TEST(test_record_follows_the_playing_slots_loop_start_and_one_writer_waits);
   RUN_TEST(test_slot_switches_play_the_new_slot_from_position_0_without_a_gap);
   RUN_TEST(test_an_empty_target_stops_the_track_and_clear_is_undoable);
+  RUN_TEST(test_a_launch_too_close_to_its_step_takes_the_next_one);
   RUN_TEST(test_mute_and_solo_end_what_sounds_and_silence_a_track);
   RUN_TEST(test_transport_stop_silences_and_start_plays_from_position_0);
   RUN_TEST(test_a_record_stop_just_past_a_bar_line_ends_the_loop_there);

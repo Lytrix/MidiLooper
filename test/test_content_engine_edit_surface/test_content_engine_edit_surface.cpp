@@ -1209,7 +1209,7 @@ void test_an_empty_loop_takes_a_note_and_plays() {
   tap(S::kEditModeNote, 700);  // leave
   ms(400);
   tap(S::kPlayStopNote);  // the selected slot plays
-  ms(500);
+  ms(600);  // the press decided (400 ms), then a launch step at least the launch lead ahead (<= 58 ticks here)
   TEST_ASSERT_TRUE(gE.transport().playing(0));
   TEST_ASSERT_EQUAL_UINT32(at % 768, heardAt(60));  // heard where it was entered (`heardAt`: the bar position)
 }
