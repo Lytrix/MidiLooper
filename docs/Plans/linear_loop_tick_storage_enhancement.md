@@ -1,7 +1,7 @@
 # Handoff — Linear loop tick storage
 
 **Date:** 2026-07-03 (updated: dual normalize boundaries, edit closure set, set-window fader rules)  
-**OpenSpec:** [`openspec/changes/linear-loop-tick-storage/`](../../openspec/changes/linear-loop-tick-storage/)  
+**OpenSpec:** [`openspec/changes/archive/2026-12-20-linear-loop-tick-storage/`](../../openspec/changes/archive/2026-12-20-linear-loop-tick-storage/)  
 **Plan:** Cursor plan `linear_loop_tick_storage_4c7cb38f.plan.md`  
 **Apply:** `/opsx:apply` on `tasks.md`  
 **Phase 1 status (2026-07-03):** `LoopTickNormalize`, `LoopEventValidation`, native tests, spec expansions, `validateAndCleanupMidiEvents` orphan-only refactor — **shipped**. Phases 2–6 remain in `tasks.md`.

@@ -163,7 +163,7 @@ oracle run.
 **Assumed (evidence-backed, not proven)**
 
 - `persist_save`'s 213 ms is one indivisible finalize/SD step, matching the already-recorded defect in
-  `openspec/changes/loop-content-resolution/tasks.md` ("Persist slice budget while PLAYING is 300 µs;
+  `openspec/changes/archive/2026-12-20-loop-content-resolution/tasks.md` ("Persist slice budget while PLAYING is 300 µs;
   one finalize/SD step overruns"). The named-step diagnostic is what will confirm it.
 
 **Unknown**

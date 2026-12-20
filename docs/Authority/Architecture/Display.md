@@ -51,7 +51,7 @@ Window move should adjust step 2 only when representation revision unchanged.
 `Loop::rebuildVisualCacheIdleSlice` publishes an existing cache revision on each successful partial content slice,
 not only when all dirty bars are clean. Stationary draw-source reuse must observe newly rebuilt visible bars;
 no-op/denied slices do not publish a revision. This does not bypass the Record publication-gap held-frame policy.
-[Partial-cache regression and end-to-end limits](../../../openspec/changes/shipping-rolling-activation/evidence/2026-10-24-2.2-fixed-bridge/SUCCESSOR-DISPLAY.md).
+[Partial-cache regression and end-to-end limits](../../../openspec/changes/archive/2026-12-20-shipping-rolling-activation/evidence/2026-10-24-2.2-fixed-bridge/SUCCESSOR-DISPLAY.md).
 
 ### Record publication gap with live Capture
 
@@ -70,7 +70,7 @@ Snapshot request exists, not only the queued Snapshot interval. Display queries
 existing Track stop metadata; it does not read playback-view storage. Live Record
 without such a stopped obligation and already-published sources keep their
 ordinary selection rules.
-[Production regression and verification](../../../openspec/changes/runtime-working-set-ownership/evidence/2026-10-11-live-display-regression/EXECUTION.md).
+[Production regression and verification](../../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-11-live-display-regression/EXECUTION.md).
 
 During an audible committed publication gap, `Track::processDeferredIdleMaintenance` also services
 the existing bounded display-source continuation on VisualCache turns, after stop/Snapshot priority
@@ -83,7 +83,7 @@ No new lease/state, paint gather, playback change or whole-root completion is in
 Sparse/dense24bar and two-audible-track native tests require original recorded identities in bars16–24
 plus the closed overdub identity before root publication. The separate early pre-RecordPublished
 NoteOff hardware report remains unconfirmed by the passing dense early-frame control.
-[Production source wakeup and limits](../../../openspec/changes/immediate-record-overdub-handoff/evidence/2026-10-27-002014-DISPLAY.md).
+[Production source wakeup and limits](../../../openspec/changes/archive/2026-12-20-immediate-record-overdub-handoff/evidence/2026-10-27-002014-DISPLAY.md).
 
 **084714 correction/limit:** the initial wakeup sat after the pending-Stop early return and therefore
 did not serve the continuous Stop workload. A local, unshipped correction reuses the paired VisualCache
@@ -94,7 +94,7 @@ omits it. Current-request identity qualification rejects the prior result, and r
 the retained frame covers only its old interval. Explicit current/candidate result lifetime, coverage,
 destructive invalidation and peak-memory contract is required before changing that model. Earlier
 eventual-drain tests must not be cited as first-wrap or device acceptance.
-[Failing continuity oracle and proposed contract](../../../openspec/changes/immediate-record-overdub-handoff/evidence/2026-10-27-084714-DISPLAY.md).
+[Failing continuity oracle and proposed contract](../../../openspec/changes/archive/2026-12-20-immediate-record-overdub-handoff/evidence/2026-10-27-084714-DISPLAY.md).
 
 An admitted stop's borrowed preview is not the live successor preview. `capturePreviewView()`
 selects a populated producer preview before a predecessor borrow. Detail/overview paint also query
@@ -104,7 +104,7 @@ non-owning reads retain no pointers or extra resource state. The overview keeps 
 open-tail folding and resets its existing mask/cursor when preview identities/replacements change.
 No MIDI-storage scan or preview copy runs on Start/Stop. Native tests retain A/B/C identities through
 C's Stop before A publication, and preserve finalizing/live overview density bands.
-[Preview regression evidence](../../../openspec/changes/immediate-record-overdub-handoff/evidence/2026-10-26-REGRESSION-EXECUTION.md).
+[Preview regression evidence](../../../openspec/changes/archive/2026-12-20-immediate-record-overdub-handoff/evidence/2026-10-26-REGRESSION-EXECUTION.md).
 
 When a completed overdub job no longer owns the live session, deferred cleanup still retires its
 closed preview through the existing `retiredSealedDisplayNotes_` handoff. It does not close or reset
@@ -115,7 +115,7 @@ cleanup; no MIDI pass, published-root currency or live-capture ownership changes
 existing deferred row merge/upsert, not a command-edge gather or a new timing guarantee.
 Native frame tests preserve both earlier overdub NoteIds through third/fourth Starts while snapshot
 publication is withheld and their stop descriptors have retired.
-[Completed-predecessor display regression](../../../openspec/changes/immediate-record-overdub-handoff/evidence/2026-10-26-185957-DISPLAY.md).
+[Completed-predecessor display regression](../../../openspec/changes/archive/2026-12-20-immediate-record-overdub-handoff/evidence/2026-10-26-185957-DISPLAY.md).
 
 
 ### Truncated Record stop and closed-note retention
@@ -131,7 +131,7 @@ notes remain in compose after NoteOff; they cannot depend solely on temporary op
 Record preview borrow/reuse cleanup is predecessor-local on publication, empty, retirement and
 supersession. No raw MIDI scan or full-loop reconstruction is added to Stop; capacity is reused by
 the existing active/finalizing roles, with physical memory/timing qualification still separate.
-[Native regression and review evidence](../../../openspec/changes/immediate-record-overdub-handoff/evidence/2026-10-26-DISPLAY-NOTEOFF.md).
+[Native regression and review evidence](../../../openspec/changes/archive/2026-12-20-immediate-record-overdub-handoff/evidence/2026-10-26-DISPLAY-NOTEOFF.md).
 
 Rounded-up Record Stop leaves the prior tail viewport valid but does not make it the only coherent
 interval. While the complete qualified stopped Record preview remains available, ordinary follow can
@@ -141,7 +141,7 @@ Live-tail growth reads only the producer `capturePreview`, never a borrowed pred
 `capturePreviewView()`. Stopped-job open rows are locally projected to their job's frozen closure
 endpoint before window intersection/composition, so an empty successor cannot extend predecessor
 geometry or manufacture transient wrap tails. No source preview/body is changed by paint.
-[Rounded-stop and frozen-tail evidence](../../../openspec/changes/immediate-record-overdub-handoff/evidence/2026-10-26-160416-DISPLAY.md).
+[Rounded-stop and frozen-tail evidence](../../../openspec/changes/archive/2026-12-20-immediate-record-overdub-handoff/evidence/2026-10-26-160416-DISPLAY.md).
 
 
 
@@ -174,7 +174,7 @@ shows, sampled only while the track plays (plus one closing row), keyed on the w
 the `DIAG,disp_` family; direct when USB has room, ring otherwise. They supplement `DISP`, which stays paint-driven and
 note-counter-gated: a frozen window raises no `DISP` row by design.
 
-Future long-loop overview strip: binary presence bins per segment (cheap), not full note list per frame — see `openspec/changes/long-loop-piano-roll-window/`.
+Future long-loop overview strip: binary presence bins per segment (cheap), not full note list per frame — see `openspec/changes/archive/2026-12-20-long-loop-piano-roll-window/`.
 
 ---
 

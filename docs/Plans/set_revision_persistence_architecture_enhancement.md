@@ -2,7 +2,7 @@
 
 **Date:** 2026-06-27 (updated 2026-08-10)  
 **Status:** Approved — core shipped on `dev`; overlay 4.1–4.7 shipped; remaining §4.8–4.10 + parked §3.9  
-**OpenSpec:** `openspec/changes/set-revision-persistence/`  
+**OpenSpec:** `openspec/changes/archive/2026-12-20-set-revision-persistence/`  
 **Handoff:** [`set_revision_persistence_handoff.md`](set_revision_persistence_handoff.md)
 
 ---
@@ -69,4 +69,4 @@ Compaction, deduplication, catalog search, partial restore.
 
 ---
 
-See `openspec/changes/set-revision-persistence/design.md`.
+See `openspec/changes/archive/2026-12-20-set-revision-persistence/design.md`.

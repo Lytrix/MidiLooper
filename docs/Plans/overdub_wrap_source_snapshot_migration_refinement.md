@@ -2,7 +2,7 @@
 
 **Status:** 3.5 firmware in progress on `feature/overdub-wrap-snapshot-publication`; 3.6 native wrap-journal parity in tree; `T_RT_reserve` policy recorded as [DEC-053](../DECISION_LOG.md#dec-053--t_rt_reserve-is-ceiling-plus-per-turn-midi-boundary); device recapture open.
 
-**OpenSpec:** [`immutable-loop-snapshot-passes`](../../openspec/changes/immutable-loop-snapshot-passes/)
+**OpenSpec:** [`immutable-loop-snapshot-passes`](../../openspec/changes/archive/2026-12-20-immutable-loop-snapshot-passes/)
 
 **Related residual:** OpenSpec `4b.3` remains a separate post-stop timing-attribution item. This plan does not close it.
 

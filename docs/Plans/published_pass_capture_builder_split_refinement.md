@@ -5,7 +5,7 @@
 **Branch:** `feature/memory-pressure-reclaim` (or follow-on)  
 **Parent:** [`memory_pressure_reclaim_refinement.md`](memory_pressure_reclaim_refinement.md)  
 **Supersedes approach:** Phase 2A typedef swaps ([`memory_pressure_phase2_pass_metadata_extmem_refinement.md`](memory_pressure_phase2_pass_metadata_extmem_refinement.md) — **reverted**)  
-**OpenSpec:** [`runtime-derived-representation-heap`](../../openspec/changes/runtime-derived-representation-heap/)  
+**OpenSpec:** [`runtime-derived-representation-heap`](../../openspec/changes/archive/2026-12-20-runtime-derived-representation-heap/)  
 **Guides:** [`INTERNAL_HEAP_AND_EXTERNAL_MEMORY.md`](../Guides/INTERNAL_HEAP_AND_EXTERNAL_MEMORY.md), [`LOOP_MIDI_STORAGE_AND_VALIDATION.md`](../Guides/LOOP_MIDI_STORAGE_AND_VALIDATION.md)
 
 ---
@@ -149,8 +149,8 @@ Per [`INTERNAL_HEAP_AND_EXTERNAL_MEMORY.md`](../Guides/INTERNAL_HEAP_AND_EXTERNA
 
 - [x] Type naming direction (`CaptureChunkIdList`, `PublishedChunkIdList`, `PublishedOverdubPassVec`)
 - [x] Pending role: published representation at seal
-- [x] OpenSpec delta [`specs/published-capture-pass-split/spec.md`](../../openspec/changes/runtime-derived-representation-heap/specs/published-capture-pass-split/spec.md)
-- [x] [`ARCHITECTURE-REVIEW.md`](../../openspec/changes/runtime-derived-representation-heap/ARCHITECTURE-REVIEW.md) M7 phase gates
+- [x] OpenSpec delta [`specs/published-capture-pass-split/spec.md`](../../openspec/changes/archive/2026-12-20-runtime-derived-representation-heap/specs/published-capture-pass-split/spec.md)
+- [x] [`ARCHITECTURE-REVIEW.md`](../../openspec/changes/archive/2026-12-20-runtime-derived-representation-heap/ARCHITECTURE-REVIEW.md) M7 phase gates
 - [x] Design § M7 + tasks § M7 in `runtime-derived-representation-heap`
 
 **Architecture checkpoint**

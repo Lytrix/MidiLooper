@@ -236,7 +236,7 @@ Sub-phases must land **in order 2a → 2b → 2c** on one branch; do not merge 2
 
 ### Verify
 
-- Sidebar save-status dots ([save-status-display OpenSpec](../../openspec/changes/save-status-display/))
+- Sidebar save-status dots ([save-status-display OpenSpec](../../openspec/changes/archive/2026-12-20-save-status-display/))
 - NOTE_EDIT `U:` / bracket display
 
 **PR title:** `refactor(displaymanager): extract sidebar and info strip drawing`

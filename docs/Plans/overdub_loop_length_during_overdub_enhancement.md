@@ -6,7 +6,7 @@
 **Evidence:** [`140355`](../../captures/session_20260817_140355.log) @ 25.541 s  
 **Parent:** [`overdub_lifecycle_representation_authority.md`](overdub_lifecycle_representation_authority.md)  
 **Frozen prior:** [`overdub_overlap_hold_display_cache_bugfix.md`](overdub_overlap_hold_display_cache_bugfix.md) (RC11/RC12)  
-**OpenSpec:** [`slot-performance-interaction`](../../openspec/changes/slot-performance-interaction/specs/slot-performance-interaction/spec.md) — LOOP_EDIT PlaybackWindow metadata change resyncs playback (tasks 5.x still open)
+**OpenSpec:** [`slot-performance-interaction`](../../openspec/changes/archive/2026-12-20-slot-performance-interaction/specs/slot-performance-interaction/spec.md) — LOOP_EDIT PlaybackWindow metadata change resyncs playback (tasks 5.x still open)
 
 ---
 
@@ -56,7 +56,7 @@ Not an RC12 display defect. LOOP_EDIT stays active during play/overdub (startup 
 | Transport/wrap period jumped to 81 bars | `LoopEditManager::applyLoopLengthPreview` sets `loop.loopLengthTicks` immediately |
 | Consume geometry still used 1-bar math until next wrap | `overdubSourceViewLoopLengthTicks_` updates only in `Loop::rebuildOverdubSourceView` |
 | External length fader / length info stale until ~38 s | `sendCurrentLoopLengthCC` runs on session enter / `onGlobalGeometryRestored`, **not** on preview |
-| No playback re-anchor | OpenSpec resync requirement not implemented (`openspec/changes/slot-performance-interaction/tasks.md` 5.x) |
+| No playback re-anchor | OpenSpec resync requirement not implemented (`openspec/changes/archive/2026-12-20-slot-performance-interaction/tasks.md` 5.x) |
 
 OLED `LEN` in `DisplayManager::drawInfoArea` reads `getLoopLengthForSlot()` and should show 81 once `loop.loopLengthTicks` updates. Stale “length info” in this capture is **MIDI feedback** (and source-view / 16-bar paint window still keyed off the old period until wrap rebuild).
 
@@ -86,7 +86,7 @@ After `loop.loopLengthTicks = newLoopLength` and `track.invalidateCaches()`:
 
 `LOOP_GEOMETRY_SETTLE_MS` is **600 ms** ([`include/LoopEditManager.h`](../../include/LoopEditManager.h)). That is the commit point for playback resync so a fader sweep does not restart playback on every CC.
 
-Implement the OpenSpec requirement ([`slot-performance-interaction` spec](../../openspec/changes/slot-performance-interaction/specs/slot-performance-interaction/spec.md) — LOOP_EDIT PlaybackWindow metadata change resyncs playback):
+Implement the OpenSpec requirement ([`slot-performance-interaction` spec](../../openspec/changes/archive/2026-12-20-slot-performance-interaction/specs/slot-performance-interaction/spec.md) — LOOP_EDIT PlaybackWindow metadata change resyncs playback):
 
 1. Silence track output
 2. `Track::queuePlaybackStartAtGrid` at the new `loopStartTick`

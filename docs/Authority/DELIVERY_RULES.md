@@ -79,19 +79,12 @@ M1–M7 are **shipped**. Post-M7 order is fixed — do not reorder without expli
 
 ### Active changes (check PROJECT_STATE + CURRENT_WORK first)
 
-As of 2026-08-14, Layer A persistence change:
+As of 2026-12-20 the one active change is [`fixed-memory-engine`](../../openspec/changes/fixed-memory-engine/tasks.md).
 
-- `loop-content-history-persistence` (DEC-035)
-
-Older non-archived folders with `tasks.md` (check PROJECT_STATE + CURRENT_WORK first):
-
-- `set-revision-persistence`
-- `workspace-session-persistence`
-- `load-save-overlay-display-regression`
-- `save-status-display`
-- `long-loop-piano-roll-window`
-
-Parked: `currentset-savedset-storage-layout`
+The 35 changes written for the legacy runtime were archived on 2026-12-20 as
+`openspec/changes/archive/2026-12-20-<name>/`, each with a `SUPERSEDED.md`. They were not merged into
+`openspec/specs/` and their open tasks are not a queue. The milestone table above and the specs under
+`openspec/specs/` still describe the legacy runtime.
 
 ---
 

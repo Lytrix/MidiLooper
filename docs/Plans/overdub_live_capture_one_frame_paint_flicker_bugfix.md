@@ -4,7 +4,7 @@
 landed and none is planned under this identity.
 **Closed by:** user decision 2026-09-18 ("close this bug, we have a bigger plan to solve the memory
 heap issue"). Successor owner is
-[`runtime-working-set-ownership`](../../openspec/changes/runtime-working-set-ownership/tasks.md)
+[`runtime-working-set-ownership`](../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/tasks.md)
 (`CURRENT_WORK.md` § Now implementing), the working-set/heap-pressure change that owns PSRAM lease
 sizing, snapshot-publication admission and the resident-store scaling law.
 **Branch:** base is `feature/resumable-midi-boundary-playback-maintenance` (`4aacd18e`); this was a

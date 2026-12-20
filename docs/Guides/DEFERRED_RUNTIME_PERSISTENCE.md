@@ -176,9 +176,9 @@ fixture3102→199turns with identical bytes. Approved optimizedimage is now inst
 matching41tail/152bar workload Save44.656534→14.862218s (3.0047×faster); owner confirmed
 responsive visible completion and acceptable wait. This is one stopped checkpoint
 workload, not a general deadline or full hardware byte-parity guarantee.
-[I4 — measured hardware comparison](../../openspec/changes/runtime-working-set-ownership/evidence/2026-10-12-i4-ui-storage/OPTIMIZED-HARDWARE.md).
+[I4 — measured hardware comparison](../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-12-i4-ui-storage/OPTIMIZED-HARDWARE.md).
 [DEC-118 — bounded forward save serialization](../DECISION_LOG.md#dec-118--bounded-forward-save-serialization) /
-[I4 — local execution and device gate](../../openspec/changes/runtime-working-set-ownership/evidence/2026-10-12-i4-ui-storage/SERIALIZER-OPTIMIZATION.md).
+[I4 — local execution and device gate](../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-12-i4-ui-storage/SERIALIZER-OPTIMIZATION.md).
 
 Main-loop admission uses `MidiServiceDrain::serviceDeferredPersistenceTurn`: workspace
 work **or pending/in-progress revision commit/load** receives the existing guarded
@@ -192,7 +192,7 @@ After revision validation, the header-only patch reopens the validated temp with
 payload/footer before atomic publication. `openForRewrite` remains destructive
 by design and is never used for that header-only update. The existing streamed
 CRC convention is unchanged; the one-shot buffer helper is not its equivalent.
-[I4 — local checkpoint repair and device gate](../../openspec/changes/runtime-working-set-ownership/evidence/2026-10-12-i4-ui-storage/ADMISSION-FIX.md).
+[I4 — local checkpoint repair and device gate](../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-12-i4-ui-storage/ADMISSION-FIX.md).
 
 1. **Cooperative budget during capture** — when any track is `RECORDING` or `OVERDUBBING`, persistence runs with `Config::maxPersistenceMicrosActive` (~300 µs) per main-loop call instead of a transport hard block (DEC-020 Phase 3). At most one finite-state-machine sub-step per call while capture is active. A 300 µs budget checked between steps does not bound `LoopPersist` `VerifyAndRename` (`atomicRenameTempFile`).
 1b. **Persist / snapshot same-turn exclusion** — while PLAYING or OVERDUBBING and both persist and first-record snapshot are pending, each main-loop turn runs one owner. Mid-pass chunk persist during capture is unchanged. `VerifyAndRename` stays one SD step.

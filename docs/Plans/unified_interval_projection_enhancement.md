@@ -2,7 +2,7 @@
 
 **Date:** 2026-07-05 (refined)  
 **Branch:** `derived-note-overlap-logic`  
-**OpenSpec:** [`openspec/changes/unified-interval-projection/`](../../openspec/changes/unified-interval-projection/)  
+**OpenSpec:** [`openspec/changes/archive/2026-12-20-unified-interval-projection/`](../../openspec/changes/archive/2026-12-20-unified-interval-projection/)  
 **Apply command:** `/opsx:apply unified-interval-projection`
 
 ---
@@ -77,7 +77,7 @@ Loop wrapping never mutates storage.
 
 ## Delivery phases
 
-See [`tasks.md`](../../openspec/changes/unified-interval-projection/tasks.md).
+See [`tasks.md`](../../openspec/changes/archive/2026-12-20-unified-interval-projection/tasks.md).
 
 | Phase | Handoff |
 |-------|---------|
@@ -110,8 +110,8 @@ Do **not** span Phases 1→4 in one chat — context drift is the main failure m
 Phase N only — see tasks.md §N
 
 Load:
-- openspec/changes/unified-interval-projection/design.md (D-sections for this phase)
-- openspec/changes/unified-interval-projection/tasks.md §N
+- openspec/changes/archive/2026-12-20-unified-interval-projection/design.md (D-sections for this phase)
+- openspec/changes/archive/2026-12-20-unified-interval-projection/tasks.md §N
 - docs/Plans/unified_interval_projection_enhancement.md (this file)
 - docs/Runtime/CURRENT_WORK.md + PROJECT_STATE.md
 ```
@@ -121,7 +121,7 @@ Add target test files and brownfield files listed in `tasks.md` for that phase.
 ### Before closing the chat
 
 1. Run the phase exit gate (`pio test -e native` at minimum).
-2. Mark completed tasks in [`tasks.md`](../../openspec/changes/unified-interval-projection/tasks.md).
+2. Mark completed tasks in [`tasks.md`](../../openspec/changes/archive/2026-12-20-unified-interval-projection/tasks.md).
 3. Update [`CURRENT_WORK.md`](../Runtime/CURRENT_WORK.md) if phase status changed.
 4. Commit when ready (user request only).
 
@@ -147,11 +147,11 @@ OpenSpec `design.md` + delta specs → `tasks.md` → this handoff → code. Tes
 - **D22:** Trim dead `PlaybackWindow` fields; refactor `DisplayWindowUtils` post-projection (Phases 3–4)
 - **D23:** `window` is `TickInterval` frame — never `ProjectedNoteInterval`
 
-Full decision log: [`design.md`](../../openspec/changes/unified-interval-projection/design.md) § Decisions.
+Full decision log: [`design.md`](../../openspec/changes/archive/2026-12-20-unified-interval-projection/design.md) § Decisions.
 
 ---
 
 ## References
 
-- [`design.md`](../../openspec/changes/unified-interval-projection/design.md)
+- [`design.md`](../../openspec/changes/archive/2026-12-20-unified-interval-projection/design.md)
 - [`derived_note_overlap_logic_handoff.md`](derived_note_overlap_logic_handoff.md) — blocked until UIP Phases 1–5

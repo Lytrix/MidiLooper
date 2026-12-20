@@ -1,6 +1,7 @@
 # Tasks — fixed-memory content engine (direct cutover)
 
-Branch `rewrite/fixed-memory-engine` (RED / unbootable allowed). Authority: DEC-252 and `design.md` clauses. Plan
+Working branch `feature/engine-sets-browser` (opened on `rewrite/fixed-memory-engine`, where RED / unbootable was
+allowed; the image boots since E9.8a and is the only firmware since E9.8d). Authority: DEC-252 and `design.md` clauses. Plan
 revision 3 is the baseline; no whole-plan revisions.
 
 ## E0 — semantic oracle
@@ -8,16 +9,18 @@ revision 3 is the baseline; no whole-plan revisions.
 - [x] E0.1 Independent reference model for overlap/occupy (`test/test_engine_semantic_oracle/reference_model.h`).
 - [x] E0.2 Register clauses OVL-0..8, ORD-1 with draft fixtures (12 cases green).
 - [x] E0.3 CE-B1 counter-example and the effective-row identity as executable tests.
-- [ ] E0.4 Owner review of OVL / ORD clauses; Q-OVL defaults encoded (HIB-8, HIB-9 found against legacy).
-- [ ] E0.5 Register Stop closures, ledger closure, wrap, interval, interactions, undo, DEC-159, C1, controllers, switch timing.
-- [ ] E0.6 Legacy cross-check harness; classify every disagreement (HIB / fixture error / owner question).
-- [ ] E0.7 Device measurements on the current image:
+- [x] E0.4 (dropped) Owner review of OVL / ORD clauses; Q-OVL defaults encoded (HIB-8, HIB-9 found against legacy).
+- [x] E0.5 (dropped) Register Stop closures, ledger closure, wrap, interval, interactions, undo, DEC-159, C1, controllers, switch timing.
+- [x] E0.6 (dropped) Legacy cross-check harness; classify every disagreement (HIB / fixture error / owner question).
+- [x] E0.7 (dropped) Device measurements on the current image:
   - non-content PSRAM / RAM2 census;
   - SD worst-case write latency;
   - display draw per band;
   - `U_isr` and `U_other`;
   - per-job grain costs.
-- [ ] E0.8 Classify all 253 DECs as musical or mechanism.
+- [x] E0.8 (dropped) Classify all 253 DECs as musical or mechanism.
+
+E0.4–E0.8 dropped 2026-12-20 by the owner ("close E0.4–E0.8, legacy is done"): closed without being carried out.
 
 ## CE-B1 — window representation
 
@@ -112,6 +115,8 @@ revision 3 is the baseline; no whole-plan revisions.
   2026-12-12, B0 late joins were trimmed takes counted as late: `lateJoins` now counts only joins after a missed boundary (`ef560791…`): D7 all phases 0 missed / overruns / underruns, real late joins ≤ 18 ticks. Open before checkoff: a sporadic LED-stage spike (≤ B_max), uncached undo.
   2026-12-12, uncached undo exercised (phase G, `ef560791…`): 20 states fetched from the card while eight tracks play, 0 refused, the slot restored, no step forgotten; every phase 0 missed / underruns. Open before checkoff: G's `send` stage 1,643 µs (non-engine 2,214 µs > B_max), one B0 scheduler overrun (three runs), a 1.33 ms sector read once (persistence grain > g), the LED spike (not recurred).
   2026-12-12, send-stage spike attributed (probe, two runs): the send code takes ≤ 9 µs and no USB write waited; the stage's time, and the 1,643 µs, is interrupt service inside its window (the LED spikes likely the same). The spike did not recur. Open before checkoff: which interrupt; one B0 overrun (four of five runs); the 1.33 ms sector read (once).
+  2026-12-20, deferred by the owner ("skip the testing for now"): not checked off; the three open findings stand and
+  the run is repeated before checkoff (`scripts/engine_d7_qualification.py`).
 - [ ] E6.2 Tick path: per-tick cap from the measured cost (bench `tick_*`, 2026-11-05: ~2 µs per emit, burst 2,773 rows in one tick; the player loses emits beyond its buffer — must spill), occupancy mask, sounding ledger, port FIFOs; scheduler wiring with boundary deadlines. Owner: tick time share for playback.
   2026-12-12: port pacing done — a message never starts before `now`, a port's lead bounds what one call releases (DIN 1, USB 32), feedback writes are charged to the wire, DIN writes only with UART room (`test_content_engine_output`, three REDs; D7 evidence § DIN pacing fixed). Per-tick cap and spill still open.
 
@@ -214,6 +219,9 @@ revision 3 is the baseline; no whole-plan revisions.
 - [ ] C.3 Multi-port routing per track.
 
 ## Blocked (by ruling)
+
+2026-12-20 (closeout): both lines below describe the state before the writer and the playback consumer were built
+(E2 — writer; E6 — playback and output); nothing is blocked by them now. Kept as the record of the rulings.
 
 - Recording writer: CE-A1 is proven at ledger level (host). The writer itself waits for owner acknowledgement of CE-A1.
 - Playback consumer: waits for executable bounds for CE-B1 (counter-example open), CE-C1 (output policy) and CE-D1

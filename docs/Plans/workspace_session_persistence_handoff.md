@@ -7,7 +7,7 @@
 
 **Next work:** [`set_revision_persistence_architecture_enhancement.md`](set_revision_persistence_architecture_enhancement.md) — OpenSpec **`set-revision-persistence`** task **1.1** (metadata + catalog foundation).
 
-**Superseded for new implementation:** flat SavedSet snapshots, auto-save-before-load, packed `loops.bin`, M3/M4 as written in this change. See `openspec/changes/set-revision-persistence/` and `workspace-session-persistence/SUPERSEDED.md`.
+**Superseded for new implementation:** flat SavedSet snapshots, auto-save-before-load, packed `loops.bin`, M3/M4 as written in this change. See `openspec/changes/archive/2026-12-20-set-revision-persistence/` and `workspace-session-persistence/SUPERSEDED.md`.
 
 Prior chat transcript:
 [`19cef367-7beb-4322-98c6-3e619ef0449c`](../../.cursor/projects/Users-eelkejager-Documents-PlatformIO-Projects-250513-215524-teensy41/agent-transcripts/19cef367-7beb-4322-98c6-3e619ef0449c/19cef367-7beb-4322-98c6-3e619ef0449c.jsonl)
@@ -80,7 +80,7 @@ OpenSpec `workspace-session-persistence` tasks **1.1–1.12, 2.1–2.12, 2.8–2
 | Display | `DisplayManager::drawSaveStatusIndicator` — 4 dots, bottom-right sidebar |
 | Telemetry | `#CAP,SAVE,<phase>,rotateStep` on phase transitions |
 | Native tests | `test_save_status_display` — **PASS** |
-| OpenSpec | `openspec/changes/save-status-display/` — task **4.3 manual** unchecked |
+| OpenSpec | `openspec/changes/archive/2026-12-20-save-status-display/` — task **4.3 manual** unchecked |
 
 ### HITL script fixes
 
@@ -144,7 +144,7 @@ M2 `saveNewSet` copies CurrentSet tree (per-slot files). **Hybrid layout change*
 | **SavedSet** | `set.bin` + packed `loops.bin` | Low file count, fast snapshot |
 | **Slot index** | Slot-summary rows in `workspace.bin` | Browser/search without opening loop files |
 
-See `openspec/changes/currentset-savedset-storage-layout/design.md` Decisions 1–5.
+See `openspec/changes/archive/2026-12-20-currentset-savedset-storage-layout/design.md` Decisions 1–5.
 
 ---
 

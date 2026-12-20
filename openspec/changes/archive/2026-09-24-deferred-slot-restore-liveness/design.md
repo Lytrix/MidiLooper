@@ -3,7 +3,7 @@
 See `proposal.md` — Why. This section records only the current state and the constraints that shape
 the approach. All code claims below were read from the tree on 2026-09-23 (`feature/runtime-working-set-ownership`,
 clean, HEAD `22ae260c`); device claims are cited to the sessions named in
-`docs/Runtime/PROJECT_STATE.md` and `openspec/changes/runtime-working-set-ownership/ARCHITECTURE-REVIEW.md`
+`docs/Runtime/PROJECT_STATE.md` and `openspec/changes/archive/2026-12-20-runtime-working-set-ownership/ARCHITECTURE-REVIEW.md`
 § Device session — RWSO-24CAP.
 
 **Owners and call paths that matter.**

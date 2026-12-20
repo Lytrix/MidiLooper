@@ -3,10 +3,10 @@
 **Kind:** handoff  
 **Date:** 2026-07-09 (updated 2026-08-10)  
 **Branch:** `dev`  
-**Authority:** [DEC-020](../DECISION_LOG.md#dec-020-continuous-runtime-persistence-architecture), OpenSpec [`continuous-runtime-persistence`](../../openspec/changes/continuous-runtime-persistence/)  
+**Authority:** [DEC-020](../DECISION_LOG.md#dec-020-continuous-runtime-persistence-architecture), OpenSpec [`continuous-runtime-persistence`](../../openspec/changes/archive/2026-12-20-continuous-runtime-persistence/)  
 **Status:** **Not started** — pick as CURRENT_WORK track B (orthogonal to set-revision overlay track A)
 
-Load first: [`CURRENT_WORK.md`](../Runtime/CURRENT_WORK.md), [`ARCHITECTURE-REVIEW.md` § Phase 5](../../openspec/changes/continuous-runtime-persistence/ARCHITECTURE-REVIEW.md), [`tasks.md` § Phase 5](../../openspec/changes/continuous-runtime-persistence/tasks.md), [`RUNTIME_STORAGE_AND_PERSISTENCE.md`](../Guides/RUNTIME_STORAGE_AND_PERSISTENCE.md).
+Load first: [`CURRENT_WORK.md`](../Runtime/CURRENT_WORK.md), [`ARCHITECTURE-REVIEW.md` § Phase 5](../../openspec/changes/archive/2026-12-20-continuous-runtime-persistence/ARCHITECTURE-REVIEW.md), [`tasks.md` § Phase 5](../../openspec/changes/archive/2026-12-20-continuous-runtime-persistence/tasks.md), [`RUNTIME_STORAGE_AND_PERSISTENCE.md`](../Guides/RUNTIME_STORAGE_AND_PERSISTENCE.md).
 
 ---
 
@@ -72,11 +72,11 @@ Relevant paths:
 | SAVE token / quarantine | [`CurrentSetStorage.cpp`](../../src/CurrentSetStorage.cpp), `quarantineStorageFile` in [`WorkspaceSave.cpp`](../../src/StorageManager/WorkspaceSave.cpp) |
 | Seal journal paths | `formatLoopSlotSealJournalPath`, `removeLoopSlotSealJournal` |
 
-**Normative behavior** ([`persistence-lifecycle` spec](../../openspec/changes/continuous-runtime-persistence/specs/persistence-lifecycle/spec.md)):
+**Normative behavior** ([`persistence-lifecycle` spec](../../openspec/changes/archive/2026-12-20-continuous-runtime-persistence/specs/persistence-lifecycle/spec.md)):
 
 > Recovery SHALL treat the **longest valid prefix** in **seal order**.
 
-**Worst-case loss** ([`design.md`](../../openspec/changes/continuous-runtime-persistence/design.md)): ≤ one unsealed **recording** chunk (not yet sealed at crash).
+**Worst-case loss** ([`design.md`](../../openspec/changes/archive/2026-12-20-continuous-runtime-persistence/design.md)): ≤ one unsealed **recording** chunk (not yet sealed at crash).
 
 ---
 
@@ -157,7 +157,7 @@ Reference: [`scripts/quarantine_workspace_serial_boot.py`](../../scripts/quarant
 ### Step 4 — Guide + OpenSpec closeout
 
 - Update [`RUNTIME_STORAGE_AND_PERSISTENCE.md`](../Guides/RUNTIME_STORAGE_AND_PERSISTENCE.md) § Recovery with prefix algorithm and quarantine rules.
-- Check off [`tasks.md` § Phase 5](../../openspec/changes/continuous-runtime-persistence/tasks.md) + ARCHITECTURE-REVIEW implementation review.
+- Check off [`tasks.md` § Phase 5](../../openspec/changes/archive/2026-12-20-continuous-runtime-persistence/tasks.md) + ARCHITECTURE-REVIEW implementation review.
 - Update [`CURRENT_WORK.md`](../Runtime/CURRENT_WORK.md) / [`PROJECT_STATE.md`](../Runtime/PROJECT_STATE.md).
 
 ### Step 5 — Verification
@@ -207,7 +207,7 @@ Reference: [`scripts/quarantine_workspace_serial_boot.py`](../../scripts/quarant
 ```text
 Implement DEC-020 Phase 5 from docs/Plans/continuous_runtime_persistence_phase5_recovery_handoff.md.
 
-Branch: dev. OpenSpec: openspec/changes/continuous-runtime-persistence/
+Branch: dev. OpenSpec: openspec/changes/archive/2026-12-20-continuous-runtime-persistence/
 
 Before firmware: post Phase 5 architecture gate from ARCHITECTURE-REVIEW.md (ownership + transition = YES, expected).
 
@@ -224,8 +224,8 @@ Baseline boot captures must keep working: session_20260709_171951.log (full rest
 
 | Doc | Role |
 |-----|------|
-| [`openspec/changes/continuous-runtime-persistence/design.md`](../../openspec/changes/continuous-runtime-persistence/design.md) | Recovery invariant |
-| [`openspec/changes/continuous-runtime-persistence/specs/persistence-lifecycle/spec.md`](../../openspec/changes/continuous-runtime-persistence/specs/persistence-lifecycle/spec.md) | Seal-order prefix |
+| [`openspec/changes/archive/2026-12-20-continuous-runtime-persistence/design.md`](../../openspec/changes/archive/2026-12-20-continuous-runtime-persistence/design.md) | Recovery invariant |
+| [`openspec/changes/archive/2026-12-20-continuous-runtime-persistence/specs/persistence-lifecycle/spec.md`](../../openspec/changes/archive/2026-12-20-continuous-runtime-persistence/specs/persistence-lifecycle/spec.md) | Seal-order prefix |
 | [`docs/Guides/DEFERRED_RUNTIME_PERSISTENCE.md`](../Guides/DEFERRED_RUNTIME_PERSISTENCE.md) | SD layout, SAVE tokens |
 | [`docs/Plans/m5_sd_load_extmem_routing_handoff.md`](m5_sd_load_extmem_routing_handoff.md) | Adopt-on-load (orthogonal) |
 | [`test/test_storage_loop_io/test_storage_loop_io.cpp`](../../test/test_storage_loop_io/test_storage_loop_io.cpp) | Existing truncate-fail tests |

@@ -2,10 +2,14 @@
 
 Status: proposal for the owner (2026-11-08), not implementation authority. Revision 4 makes musical milestones the
 identity inside a set, adds the next-id preview to the save popup, tightens the suggestion rules, and connects the
-browser to the planned loop retrieval (`openspec/changes/set-revision-persistence/specs/slot-loop-import/spec.md`,
+browser to the planned loop retrieval (`openspec/changes/archive/2026-12-20-set-revision-persistence/specs/slot-loop-import/spec.md`,
 tasks §4.8–4.10). Revision 3's controls and walkthrough structure stand, with the owner's decisions since: the browser
 opens from any mode (an open edit is closed and kept first), loads switch live at a global point, and the buttons sit
 in a row `REC TRK EDIT PLAY`.
+
+**Closed 2026-12-20 (owner).** Delivered: slices 1–3 and 6 (6a, 6b), the trash, the working set across a reboot.
+Dropped, never started: slice 4 (the activity-based suggestion) and slice 5 (the timeline strip and fork lanes). The
+owner expects to refactor the browser later.
 
 ## 1. Milestones
 

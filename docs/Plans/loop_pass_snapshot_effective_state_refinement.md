@@ -1,7 +1,7 @@
 # Loop Pass Snapshot Effective State Refinement
 
 **Status:** Approved — architecture/specification only
-**OpenSpec:** [`immutable-loop-snapshot-passes`](../../openspec/changes/immutable-loop-snapshot-passes/)
+**OpenSpec:** [`immutable-loop-snapshot-passes`](../../openspec/changes/archive/2026-12-20-immutable-loop-snapshot-passes/)
 **Base:** `546169f66658b87c54e6166b79eba74628aa3d1e`
 
 ## Intent

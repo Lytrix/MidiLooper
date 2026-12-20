@@ -4,7 +4,7 @@ Read-only code/device investigation, 2026-10-12, requested by owner (“trace it
 
 ## Scope traced
 
-Stopped Save creating S0001_v0001 in `captures/i4-checkpoint-t8s4-02`; Git26125cebb08980342ba56ed2b77e5397783ac8e5+dirty, installed default capture HEX8ed5a9dc97ae56dc0612808d55f353526025c57d54f856ad1067ebea4e518c6b. User confirmed responsive OLED and visible completion, but rejected duration. Source receipts and prior qualification: [upload/checkpoint evidence](../../openspec/changes/runtime-working-set-ownership/evidence/2026-10-12-i4-ui-storage/UPLOAD-CHECKPOINT.md).
+Stopped Save creating S0001_v0001 in `captures/i4-checkpoint-t8s4-02`; Git26125cebb08980342ba56ed2b77e5397783ac8e5+dirty, installed default capture HEX8ed5a9dc97ae56dc0612808d55f353526025c57d54f856ad1067ebea4e518c6b. User confirmed responsive OLED and visible completion, but rejected duration. Source receipts and prior qualification: [upload/checkpoint evidence](../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-12-i4-ui-storage/UPLOAD-CHECKPOINT.md).
 
 ## Quantitative attribution — VERIFIED
 

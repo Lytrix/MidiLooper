@@ -50,7 +50,7 @@ and released when no live owner remains. Capacity is derived from measurement, n
 
 The whole-setup term is **Playhead-scheduled MVCC** ([NAMING.md](../NAMING.md)); the stage shape is a
 **Pipeline of role-owned stages** with declared cost and deadline. The binding invariants and the staged plan
-live in `openspec/changes/runtime-working-set-ownership/`.
+live in `openspec/changes/archive/2026-12-20-runtime-working-set-ownership/`.
 
 **Epoch lease, structurally.** A working set's identity is `owner + generation + role`; release is by
 identity, and a release whose generation does not match is a **rejected, reported no-op**, so a late

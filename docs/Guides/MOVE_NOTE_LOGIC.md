@@ -22,7 +22,7 @@ During NOTE_EDIT, editable geometry is owned by **`NoteEditCurrentState`**. **`N
 
 `enterDefaultNoteEditSessionState` hands a clamp-qualified same-stack selection to the real `EditSelectNoteState::onEnter`. The FSM avoids a repeated nearest scan only when the selected display tick remains inside the already-computed navigation span; outside it, the legacy second clamp/nearest pass can change the landing and remains authoritative. Direct Select entry also retains its nearest behavior. Scoped flag/limit metadata are not asynchronous readiness receipts or another selection authority.
 
-Active Select entry observes cached-or-canonical event-value count without materializing a vector, COW, syncing or dirty marking just for the count. Other legacy selection/projection calls can still materialize values. Whole entry, source-miss preparation, cleanup and feedback are not thereby bounded or hardware-qualified. Native/build evidence and remaining integration gates: [Select-state handoff packet](../../openspec/changes/runtime-working-set-ownership/evidence/2026-10-09-s75b8-note-edit-entry-boundary/SELECT-STATE-HANDOFF.md).
+Active Select entry observes cached-or-canonical event-value count without materializing a vector, COW, syncing or dirty marking just for the count. Other legacy selection/projection calls can still materialize values. Whole entry, source-miss preparation, cleanup and feedback are not thereby bounded or hardware-qualified. Native/build evidence and remaining integration gates: [Select-state handoff packet](../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-09-s75b8-note-edit-entry-boundary/SELECT-STATE-HANDOFF.md).
 
 ---
 

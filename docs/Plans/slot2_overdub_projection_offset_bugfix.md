@@ -30,7 +30,7 @@ Track-level `projectionCycleStartTick` is advanced on wrap in **`playMidiEventsF
 
 | Plan | Link |
 |------|------|
-| Multi-slot overdub **out of scope** | [`slot-performance-interaction` D22](../../openspec/changes/slot-performance-interaction/design.md) |
+| Multi-slot overdub **out of scope** | [`slot-performance-interaction` D22](../../openspec/changes/archive/2026-12-20-slot-performance-interaction/design.md) |
 | Dimmed playing-slot overlay (separate) | D23 + [`slot_playback_window_interaction_architecture.md`](slot_playback_window_interaction_architecture.md) |
 | Mapper B unchanged | [`capture_coordinate_canonical_decision_refinement.md`](capture_coordinate_canonical_decision_refinement.md) |
 

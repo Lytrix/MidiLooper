@@ -43,4 +43,4 @@ struct TriggerEvent {
 };
 ```
 
-See [`openspec/changes/unified-interval-projection/design.md`](../../openspec/changes/unified-interval-projection/design.md) D14, D17–D19.
+See [`openspec/changes/archive/2026-12-20-unified-interval-projection/design.md`](../../openspec/changes/archive/2026-12-20-unified-interval-projection/design.md) D14, D17–D19.

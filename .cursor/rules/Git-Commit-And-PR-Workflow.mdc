@@ -62,7 +62,7 @@ host side of HITL (new scripts, probes, host modules, their tests):
 - **Branch first:** every verified stage commit goes on a **working branch**, never directly on
   `dev`. "Commit the stage" means *update that branch*.
 - **Which working branch:** `dev` holds the **last stable version**. Day-to-day integration happens
-  on the active long-lived branch — currently `feature/runtime-working-set-ownership` — so an
+  on the active long-lived branch — currently `feature/engine-sets-browser` — so an
   in-flight slice commits there. Create a short-lived `feature/`/`refactor/` branch off `dev` only
   when starting a new slice from stable.
 - **Update that branch:** follow-up slices, review fixes and closeout edits are extra commits on the

@@ -14,7 +14,7 @@ generation or capacity predicate is weakened; a stale candidate still waits/refr
 tests with initially empty/held affected ledgers preserve exact0/23/24/36 canonical rows; consecutive
 stops retain normalization and release workers. Native/full/build/review verified; compiler-time
 arbitrary ledger churn, captured CanonicalTail phase5 wait and physical timing remain unqualified.
-[Stop repair evidence](../../openspec/changes/shipping-rolling-activation/evidence/2026-10-24-three-playback-issues/STOP-REPAIR.md).
+[Stop repair evidence](../../openspec/changes/archive/2026-12-20-shipping-rolling-activation/evidence/2026-10-24-three-playback-issues/STOP-REPAIR.md).
 
 **2026-10-16 — I5 — actual rolling growth HITL evidence:** full07/full08 growth leg verifies ordered USB62/64/60 pairs at98/0, exact6-row record/effective inventory and NoteIds1/2/3 matching source-qualified window endpoints; ledger closes, corrected frozen mismatch verified, critical-loss0. Full recipe NOTpassed: empty reused take stalls, held/no-retrigger and matching physical Stop remain unverified. Visual private-worker cancellation fixed; stale idle-shell fix has focused505/fullnative3281pass7skip/ASan10/build proof only, not device proof. Exact default restored/guard15/two drains/nolatch; retry approval needed. Original metadata hash caveat and upload-chain pins in [I5 — actual execution](../../openspec/changes/windowed-playback-generation/evidence/2026-10-13-i5-running-capture-service/ROLLING-RECORD-HITL-EXECUTION.md); no full ledger/lifecycle/physical timing acceptance from this partial leg.
 
@@ -45,7 +45,7 @@ ledger. Repeated edges cannot retrigger an emitted pair, and accepted live
 Capture keeps its own echo path (not a second committed-ledger writer). The
 shared-finalization regressions assert exact first/second-bar, live overdub and
 wrap MIDI plus zero remaining open ledger notes. Source-current retention does
-not change identity pairing or closure policy. [Evidence](../../openspec/changes/runtime-working-set-ownership/evidence/2026-10-11-record-return-recovery/EXECUTION.md).
+not change identity pairing or closure policy. [Evidence](../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-11-record-return-recovery/EXECUTION.md).
 Bound first-bar identity handoff likewise seeks past the last serviced phase,
 not the current tick: the regression preserves Off60 then On61 at tick720,
 rejects a duplicate same-tick emission, and closes the remaining ledger note

@@ -1,6 +1,6 @@
 """S7.5a envelope measurements: one measurement per missing continuity timing.
 
-S7.5a — continuity envelope and timing oracle (`openspec/changes/runtime-working-set-ownership/tasks.md`)
+S7.5a — continuity envelope and timing oracle (`openspec/changes/archive/2026-12-20-runtime-working-set-ownership/tasks.md`)
 requires numeric limits, units, measurement points and clock correlation to be **derived before** any
 qualifying run, from grain costs and the worst permitted service gap (`DEC-108` §13b: "no invented
 microsecond budget"). This module is the **measurement** half of that work: it reads the device's own rows

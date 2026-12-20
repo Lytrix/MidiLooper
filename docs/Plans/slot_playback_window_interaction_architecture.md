@@ -1,6 +1,6 @@
 # Playback Window / Slot Interaction Model (Naming + Architecture)
 
-**Status:** Authoritative architecture input for OpenSpec change [`slot-performance-interaction`](../../openspec/changes/slot-performance-interaction/).  
+**Status:** Authoritative architecture input for OpenSpec change [`slot-performance-interaction`](../../openspec/changes/archive/2026-12-20-slot-performance-interaction/).  
 **Principle:** Name the thing on which an action operates, not the action itself.
 
 ---
@@ -26,7 +26,7 @@ The system converges on one central concept:
 | Triple | Redo (`REDO`) |
 | Long | Clear selected slot (`CLEAR_TRACK`) |
 
-**Slot buttons (notes 50–57) are performance, LoopTriggerSequence chain entry, and management only.** They SHALL NOT arm, record, overdub, undo, or redo (except LTS-local undo inside **`LoopTriggerSequence Edit Mode`** per [`unified-interval-projection`](../../openspec/changes/unified-interval-projection/)).
+**Slot buttons (notes 50–57) are performance, LoopTriggerSequence chain entry, and management only.** They SHALL NOT arm, record, overdub, undo, or redo (except LTS-local undo inside **`LoopTriggerSequence Edit Mode`** per [`unified-interval-projection`](../../openspec/changes/archive/2026-12-20-unified-interval-projection/)).
 
 - Empty slot short press → **select slot only** (no record arm)
 - Capture while switching slots → `finalizeCaptureAndSelectSlot` when Record-driven capture is active and user selects another slot via slot press (focus change only)
@@ -43,7 +43,7 @@ The system converges on one central concept:
 | **Triple** | — | Open **slot management overlay** | Open overlay | Open overlay |
 | **Very long (~4s)** | — | **Delete slot** (+ global undo checkpoint) | Delete slot | No-op |
 
-### Long press → LoopTriggerSequence chain ([`unified-interval-projection`](../../openspec/changes/unified-interval-projection/) Phase 7)
+### Long press → LoopTriggerSequence chain ([`unified-interval-projection`](../../openspec/changes/archive/2026-12-20-unified-interval-projection/) Phase 7)
 
 Long press on loop slots SHALL **not** open the management overlay and SHALL **not** use legacy multi-hold enabled-set layering (`beginSlotLayerHold`).
 
@@ -166,6 +166,6 @@ HOLD_ONE / HOLD_TWO / bar-step gestures → transient `PlaybackWindow` on select
 
 ## Related artifacts
 
-- OpenSpec: [`openspec/changes/slot-performance-interaction/`](../../openspec/changes/slot-performance-interaction/)
+- OpenSpec: [`openspec/changes/archive/2026-12-20-slot-performance-interaction/`](../../openspec/changes/archive/2026-12-20-slot-performance-interaction/)
 - Impact review: prior session analysis (`MidiButtonActions`, `TrackManager`, `SlotStateMachine`, …)
 - Control surface: [`docs/Guides/control-surface/Loops.md`](../Guides/control-surface/Loops.md) (rewrite on implement)

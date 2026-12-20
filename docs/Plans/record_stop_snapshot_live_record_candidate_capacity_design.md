@@ -3,7 +3,7 @@
 **Status:** **6C-A + 6C-B SHIPPED** (2026-09-12). `kExtraBars = 2` (was 16). OpenSpec **6.6.3** closed; native 18/25-bar fixtures PASS.
 **Priority:** P0 — first-root publication debt on loops longer than ~17 bars
 **Parent plan:** [`record_stop_snapshot_publication_gap_display_bugfix.md`](record_stop_snapshot_publication_gap_display_bugfix.md)
-**OpenSpec:** [`immutable-loop-snapshot-passes`](../openspec/changes/immutable-loop-snapshot-passes/)
+**OpenSpec:** [`immutable-loop-snapshot-passes`](../openspec/changes/archive/2026-12-20-immutable-loop-snapshot-passes/)
 **Authority:** DEC-044, DEC-045 (amendment required), DEC-047, [`ExecutionBounds.md`](../Authority/Architecture/ExecutionBounds.md) rows 21–22
 
 **Supersedes as next slice:** Stage **6B** (first-root PLAYING construction-unit boost) — **DEFERRED**, not rejected permanently.

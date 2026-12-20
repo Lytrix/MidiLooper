@@ -38,7 +38,7 @@ isProject: false
 
 # Memory pressure reclaim — refinement
 
-**OpenSpec:** [`runtime-derived-representation-heap`](../../openspec/changes/runtime-derived-representation-heap/) · **M6 follow-on**  
+**OpenSpec:** [`runtime-derived-representation-heap`](../../openspec/changes/archive/2026-12-20-runtime-derived-representation-heap/) · **M6 follow-on**  
 **Predecessor (merged to `dev`):** [`multi_track_playback_pressure_closure_refinement.md`](multi_track_playback_pressure_closure_refinement.md) — Ph 1–2 + record-start headroom  
 **Evidence:** [`session_20260714_215312.log`](../../captures/session_20260714_215312.log) — 64-bar record, ~148 s overdub, 7 tracks playing; no crash; 42× `Capture append failed`; heap 114688 → 49152; M6 display ~10:1 incremental
 

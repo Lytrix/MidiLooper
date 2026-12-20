@@ -4,9 +4,9 @@
 RAM1 line unchanged); the tier rule is implemented without a fixture; no device evidence.
 **Branch:** `feature/unified-rolling-playback-path` (heavily dirty — 77+ modified paths; preserve all).
 **Installed image:** `7c04edd8…` (owner reports it made display *worse* — do not defend it).
-**Authority trail:** [084714 evidence](../openspec/changes/immediate-record-overdub-handoff/evidence/2026-10-27-084714-DISPLAY.md)
+**Authority trail:** [084714 evidence](../openspec/changes/archive/2026-12-20-immediate-record-overdub-handoff/evidence/2026-10-27-084714-DISPLAY.md)
 is the live contract; task **4.19** holds it. Implementation record:
-[RETAINED-DISPLAY-SOURCE](../openspec/changes/immediate-record-overdub-handoff/evidence/2026-10-27-RETAINED-DISPLAY-SOURCE.md).
+[RETAINED-DISPLAY-SOURCE](../openspec/changes/archive/2026-12-20-immediate-record-overdub-handoff/evidence/2026-10-27-RETAINED-DISPLAY-SOURCE.md).
 This file is the entry point, not a second source of truth.
 
 ---

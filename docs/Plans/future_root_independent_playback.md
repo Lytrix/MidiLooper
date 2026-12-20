@@ -1,7 +1,7 @@
 # Future — root-independent (window-first) playback
 
 **Status:** parked design note. **Not authority, not scheduled, no implementation approval.**
-Moved out of [`display-freeze-under-overdub-chain`](../../openspec/changes/display-freeze-under-overdub-chain/design.md)
+Moved out of [`display-freeze-under-overdub-chain`](../../openspec/changes/archive/2026-12-20-display-freeze-under-overdub-chain/design.md)
 on 2026-10-29 (DEC-193) because the active defect is a **regression at the DEC-191 image boundary**, not a
 demonstrated architectural invalidity of the existing playback path.
 
@@ -9,7 +9,7 @@ demonstrated architectural invalidity of the existing playback path.
 depended on an unsafe or accidental behavior that cannot legitimately be restored. Until then this document
 is a record of a rejected-as-premature direction, not a queue item.
 
-Active work: [`playback-regression-after-retained-start-fix`](../../openspec/changes/playback-regression-after-retained-start-fix/proposal.md).
+Active work: [`playback-regression-after-retained-start-fix`](../../openspec/changes/archive/2026-12-20-playback-regression-after-retained-start-fix/proposal.md).
 
 ## Why this direction was raised (historical)
 

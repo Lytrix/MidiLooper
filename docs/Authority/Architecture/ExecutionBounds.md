@@ -15,7 +15,7 @@ revalidate the existing fixed-capacity ledger/cursor/source preflight and enter 
 publication on that same owner turn. It executes no second preparation or cleanup grain. This
 removes post-completion yields, not a safety check or work-credit bound. The composed physical
 cost remains a device measurement gate, not a timing guarantee; no owner bound class is promoted.
-See [stop repair packet](../../../openspec/changes/shipping-rolling-activation/evidence/2026-10-24-three-playback-issues/STOP-REPAIR.md).
+See [stop repair packet](../../../openspec/changes/archive/2026-12-20-shipping-rolling-activation/evidence/2026-10-24-three-playback-issues/STOP-REPAIR.md).
 
 
 ## Bounded Record tail-repair prerequisite
@@ -32,7 +32,7 @@ take length; no 2,048-event ceiling is introduced.
 
 This prerequisite is not dispatched by production Record normalization yet.
 `finalizeWrapWindowOnStore` and the existing sort/minimum-length paths retain their
-previous unbounded classification. See [tail-repair execution evidence](../../../openspec/changes/runtime-working-set-ownership/S4F18-TAIL-EXECUTION.md).
+previous unbounded classification. See [tail-repair execution evidence](../../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/S4F18-TAIL-EXECUTION.md).
 
 ## Bounded minimum-length decision prerequisite
 
@@ -47,7 +47,7 @@ This is a decision primitive, not canonical compaction. The production
 `removePairsShorterThanNoteMinLength` still copies/sorts/reloads synchronously and
 retains its unbounded classification. Future integration must budget/prewarm an
 exclusive role and apply receipts to the same ordered source generation. See
-[minimum-length execution evidence](../../../openspec/changes/runtime-working-set-ownership/S4F18-MINIMUM-EXECUTION.md).
+[minimum-length execution evidence](../../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/S4F18-MINIMUM-EXECUTION.md).
 
 ## Canonical rewrite retirement
 
@@ -58,7 +58,7 @@ middle erase made a single retirement proportional to the remaining chunk count.
 The retained prefix, terminal row inventory and ownership checks are unchanged.
 The current finalizer uses canonical copy; this corrects the in-place rewrite API,
 whose wrapper is currently exercised by native fixtures, without switching routes.
-See [compaction execution evidence](../../../openspec/changes/runtime-working-set-ownership/S4F18-COMPACTION-EXECUTION.md).
+See [compaction execution evidence](../../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/S4F18-COMPACTION-EXECUTION.md).
 
 ## Private prepared-chunk tick ordering
 
@@ -73,7 +73,7 @@ The persistence-state accessor is a FLASH-resident, non-allocating read; queue
 prewarming is never triggered from a sort grain.
 Only completion exposes refreshed chunk metadata and valid ordered output; the
 caller must keep partial output private. No production Record dispatch changes.
-See [ordering execution evidence](../../../openspec/changes/runtime-working-set-ownership/S4F18-ORDER-EXECUTION.md).
+See [ordering execution evidence](../../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/S4F18-ORDER-EXECUTION.md).
 
 ## Private prepared filter compaction
 
@@ -92,7 +92,7 @@ readable by playback, undo or persistence. Store/pool identity, directory shape,
 exclusive refs and NotScheduled state qualify every access. Raw frozen Capture
 remains separate. Production Record normalization remains inline and unbounded;
 ordering/policy composition and worker admission/publication are still open.
-See [filter execution evidence](../../../openspec/changes/runtime-working-set-ownership/S4F18-FILTER-EXECUTION.md).
+See [filter execution evidence](../../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/S4F18-FILTER-EXECUTION.md).
 
 ## Quiescent retained-source descriptor reuse
 
@@ -102,7 +102,7 @@ after proving no reader needs the old revision and matching the exact ordered pa
 its metadata walk is content-dependent. Existing index rebuild and the row2 **Unbounded** classification
 are unchanged; neither the two-candidate cap nor native correctness is a new timing guarantee.
 No retirement worker, MIDI boundary, resident field or source role is added. Contract and verification:
-[source-reuse packet](../../../openspec/changes/reboot-undo-redo-consistency/design.md#execution-packet--same-inventory-source-descriptor-reuse-owner-approved).
+[source-reuse packet](../../../openspec/changes/archive/2026-12-20-reboot-undo-redo-consistency/design.md#execution-packet--same-inventory-source-descriptor-reuse-owner-approved).
 
 ## Interval path
 
@@ -241,7 +241,7 @@ resetting the single global producer, including its ready result before paint co
 scheduler, persistent ownership flag, budget or MIDI-clock work. Background stop/private/Snapshot
 work is unchanged; background cache production resumes with focus/gap change. This is the existing
 producer's structural work-unit bound, not a measured physical latency guarantee for row19's aggregate.
-[Native source/contended-owner evidence](../../../openspec/changes/immediate-record-overdub-handoff/evidence/2026-10-27-002014-DISPLAY.md).
+[Native source/contended-owner evidence](../../../openspec/changes/archive/2026-12-20-immediate-record-overdub-handoff/evidence/2026-10-27-002014-DISPLAY.md).
 
 084714 exposes that the initial wakeup is excluded while any Stop job remains pending. The local,
 unshipped correction selects at most one source child in that branch's existing VisualCache slot,
@@ -249,7 +249,7 @@ after its stop grain: the existing private producer while owed, otherwise the ex
 display continuation. It adds no quantum or source child stacking. Compilation/RAM1 passes, but the
 first wrapped frame still fails exact Record identity; source current/candidate lifetime/coverage
 and peak-memory acceptance remain blocked. This row is no continuity/timing acceptance claim.
-[Current failing evidence](../../../openspec/changes/immediate-record-overdub-handoff/evidence/2026-10-27-084714-DISPLAY.md).
+[Current failing evidence](../../../openspec/changes/archive/2026-12-20-immediate-record-overdub-handoff/evidence/2026-10-27-084714-DISPLAY.md).
 
 Thirteen rows are unbounded. Bounding those owners is Owner-Boundary Gate work (roadmap L1–L7). It is not a reason to introduce a scheduling class or a new Manager.
 
@@ -263,7 +263,7 @@ bound in row31 is not transferred to Start; no quantum, fairness or reservation 
 Display composes existing live and finalizing preview representations through its existing overlay
 owner; no MIDI-storage traversal or whole-take reconstruction is added to a command edge. Composed
 paint/preview traversal and physical timing remain separately unqualified.
-[Regression execution evidence](../../../openspec/changes/immediate-record-overdub-handoff/evidence/2026-10-26-REGRESSION-EXECUTION.md).
+[Regression execution evidence](../../../openspec/changes/archive/2026-12-20-immediate-record-overdub-handoff/evidence/2026-10-26-REGRESSION-EXECUTION.md).
 
 
 DEC-130 — builder-call cancellation and live-source exclusion adds fixed saved-mask
@@ -981,7 +981,7 @@ fixed-capacity indexes. The selected full-loop bridge is consumed by production
 playback, including its wrap tail. These helpers are not yet wired to production
 capture-stop admission, so this does not reclassify the complete row-27/28
 owners or establish device grain cost. See
-[bridge progress](../../../openspec/changes/resumable-midi-boundary-playback-maintenance/BRIDGE-PROGRESS.md).
+[bridge progress](../../../openspec/changes/archive/2026-12-20-resumable-midi-boundary-playback-maintenance/BRIDGE-PROGRESS.md).
 
 ### Draw-source resolve (row 3)
 
@@ -1172,7 +1172,7 @@ Existing owner/time/SD gates and empirical class stay unchanged; metadata/sort/S
 step duration and hardware seconds-scale completion are not qualified by byte caps.
 Forward cursors reuse existing scalar scratch; local512-byte output buffer only,
 no new resident cache. Native byte/fault/work-cap evidence and pending device gate:
-[I4 — serializer packet](../../../openspec/changes/runtime-working-set-ownership/evidence/2026-10-12-i4-ui-storage/SERIALIZER-OPTIMIZATION.md).
+[I4 — serializer packet](../../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-12-i4-ui-storage/SERIALIZER-OPTIMIZATION.md).
 
 **Save-time migration (no eager owner):** legacy body on disk → load adopts passes →
 `queueLoadedSnapshotPublish` + idle construction → `publishedSnapshotIsCurrent()` →
@@ -1536,7 +1536,7 @@ Track resolution is capped by `NUM_TRACKS`; queue admission uses the existing 25
 `getInternalHeapFreeBytes` reads the arena-tail scalar. No job/Track fields or content-sized
 work are added. The reused helper is FLASH-resident. This does not reclassify storage allocation,
 serialization, the entire atomic-transfer turn, or prove device MIDI timing. Evidence and
-integration limits: [persistence execution packet](../../../openspec/changes/runtime-working-set-ownership/S4F20-PERSISTENCE-EXECUTION.md).
+integration limits: [persistence execution packet](../../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/S4F20-PERSISTENCE-EXECUTION.md).
 
 ### Frozen record source window consumer (2026-09-27)
 
@@ -1550,7 +1550,7 @@ separate existing bounded grain after copying; the frozen source is no longer bo
 Total window scanning is still linear in source extent. This consumer does not prove onward
 playback deadlines or make the current inline record-stop edge bounded. Held-note closure,
 pass preparation and record admission integration remain open. Evidence:
-[source execution packet](../../../openspec/changes/runtime-working-set-ownership/S4F18-SOURCE-EXECUTION.md).
+[source execution packet](../../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/S4F18-SOURCE-EXECUTION.md).
 
 
 ### Record held-note identity receipt (2026-09-27)
@@ -1564,7 +1564,7 @@ from 1,052 to 1,056 bytes per existing held-note node; Track/job descriptors and
 static RAM are unchanged. The host layout uses existing padding (1,072 bytes).
 This does not reclassify append/dedup/preview work or the rest of finalization;
 raw-event callers without a pending key and overdub retain existing resolution.
-Evidence: [closure execution packet](../../../openspec/changes/runtime-working-set-ownership/S4F18-CLOSURE-EXECUTION.md).
+Evidence: [closure execution packet](../../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/S4F18-CLOSURE-EXECUTION.md).
 
 
 ### Job-owned Record closure output consumer (2026-09-28)
@@ -1581,7 +1581,7 @@ existing one-entry cleanup pattern. Output uses pre-reserved chunks/directory ca
 This consumer is not yet dispatched by production Record admission. It does not prove
 normalization, pass construction, publication, first-bar/onward deadlines, or expand the
 current overdub-specific admission contract. Evidence:
-[Record output execution packet](../../../openspec/changes/runtime-working-set-ownership/S4F18-OUTPUT-EXECUTION.md).
+[Record output execution packet](../../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/S4F18-OUTPUT-EXECUTION.md).
 
 
 ### Prepared canonical chunk-directory transfer (2026-09-28)
@@ -1600,7 +1600,7 @@ immutable raw CaptureRange input is not touched. Cursor footprint is 64 B ARM /
 `detachChunksToCommittedChunkIds` wrapper still drains synchronously, using this
 primitive only for fully prewarmed stores. This does not reclassify the entire
 legacy stop path or close Record normalization/admission/playback deadlines.
-[Transfer execution evidence](../../../openspec/changes/runtime-working-set-ownership/S4F18-TRANSFER-EXECUTION.md).
+[Transfer execution evidence](../../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/S4F18-TRANSFER-EXECUTION.md).
 
 
 ### Resumable job-owned pass staging (2026-09-28)
@@ -1624,7 +1624,7 @@ undo estimates after collection and protected publication preparation finish, in
 scalar work; busy/denied collection retains its obligation, and refused protected
 publication retries the retained entry in a later turn. This is not a device
 latency measurement or completion of Record normalization/admission/playback.
-[Staging execution evidence](../../../openspec/changes/runtime-working-set-ownership/S4F18-STAGING-EXECUTION.md).
+[Staging execution evidence](../../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/S4F18-STAGING-EXECUTION.md).
 
 ### Capture evidence outcome accounting
 
@@ -1635,7 +1635,7 @@ latches a count/timestamp; serial reporting occurs only on a safe drain budget
 (`maxRecords > 8`), with USB capacity checked first. The explicit stopped-only
 `emitIdentityPathStats` request adds two fixed-format rows. No input-edge serial
 write or dynamically growing history is introduced. See the runtime change's
-[S4f.22 evidence-accounting packet](../../../openspec/changes/runtime-working-set-ownership/S4F17-CUTOVER-PACKET.md#s4f22--record-evidence-loss-accounting-2026-09-29).
+[S4f.22 evidence-accounting packet](../../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/S4F17-CUTOVER-PACKET.md#s4f22--record-evidence-loss-accounting-2026-09-29).
 
 ### Record-family ring reserve
 
@@ -1676,65 +1676,65 @@ lookahead tests do not qualify continuous throughput. Evidence: window change
 
 ### NOTE_EDIT default-selection preparation primitive
 
-`EditManager::beginDefaultNoteEditSelectionPreparation` accepts fixed metadata; `stepDefaultNoteEditSelectionPreparation` is **structurally bounded per unit**: one chunk/visual row/reference/comparison or topology/phase transition. A snapshot read includes at most 255 prefix links under the existing 256-page membership cap, plus one reference; over-cap topology is rejected. Empty topology counts as work. State is fixed-size, non-owning metadata on the single EditManager role: no full-loop scratch, map/array growth, retained root/page lease, sort or projection call. Page coordinates are reacquired against a qualified current root on each unit; result queries are read-only and reject stale/incomplete results. Contract and evidence: [selection preparation packet](../../../openspec/changes/runtime-working-set-ownership/evidence/2026-10-09-s75b8-note-edit-entry-boundary/SELECTION-PREPARATION.md).
+`EditManager::beginDefaultNoteEditSelectionPreparation` accepts fixed metadata; `stepDefaultNoteEditSelectionPreparation` is **structurally bounded per unit**: one chunk/visual row/reference/comparison or topology/phase transition. A snapshot read includes at most 255 prefix links under the existing 256-page membership cap, plus one reference; over-cap topology is rejected. Empty topology counts as work. State is fixed-size, non-owning metadata on the single EditManager role: no full-loop scratch, map/array growth, retained root/page lease, sort or projection call. Page coordinates are reacquired against a qualified current root on each unit; result queries are read-only and reject stale/incomplete results. Contract and evidence: [selection preparation packet](../../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-09-s75b8-note-edit-entry-boundary/SELECTION-PREPARATION.md).
 
-The completed private result now models final Select entry: an outside-span first landing causes one scalar transition to another nearest-only traversal using the same per-unit bound. Captured FSM context qualifies pending and complete results; already-Select avoids reentry and source rebind resets both passes. No allocation or provisional receipt is added. Aggregate traversal/dedup work and full entry timing remain unqualified. Evidence: [second-clamp preparation packet](../../../openspec/changes/runtime-working-set-ownership/evidence/2026-10-09-s75b8-note-edit-entry-boundary/SECOND-CLAMP-PREPARATION.md).
+The completed private result now models final Select entry: an outside-span first landing causes one scalar transition to another nearest-only traversal using the same per-unit bound. Captured FSM context qualifies pending and complete results; already-Select avoids reentry and source rebind resets both passes. No allocation or provisional receipt is added. Aggregate traversal/dedup work and full entry timing remain unqualified. Evidence: [second-clamp preparation packet](../../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-09-s75b8-note-edit-entry-boundary/SECOND-CLAMP-PREPARATION.md).
 
 This primitive is **not wired into open/reopen or main-loop dispatch**. Its classification does not reclassify complete entry, the old initial-selection/FSM helpers, source-miss rematerialization, retirement, or feedback. Exact `(NoteId,startTick)` dedup uses bounded prior-reference rewalking and has quadratic aggregate work; no full-operation latency, active-transport duration, feedback deadline or composed service-gap guarantee follows from the unit bound. Those acceptance gates remain in S7.5b.8b–d.
 
 ### NOTE_EDIT committed NoteId preparation prerequisite
 
-`Loop::beginCommittedNoteIdPreparation` accepts scalar metadata only; `stepCommittedNoteIdPreparation` is **structurally bounded per grant** to one pass/terminal transition or one validated committed chunk, at most `LoopEventStoreConfig::CHUNK_CAPACITY` (256) row inspections/scalar ID allocations plus constant validation. Empty/disabled transitions consume grants. Progress is caller-owned fixed-size non-owning coordinates; no resident Loop field, retained chunk/root lease, COW, directory copy or allocation. `committedNoteIdPreparationComplete` never advances work and qualifies canonical/Capture generation and receiver/revision receipt. Contract, interleaving/fault fixtures and native/build evidence: [committed-ID packet](../../../openspec/changes/runtime-working-set-ownership/evidence/2026-10-09-s75b8-note-edit-entry-boundary/COMMITTED-ID-PREPARATION.md). This is not dispatched by entry/main yet; row 26's composed open/focus remains unbounded, and no device duration/latency guarantee is established.
+`Loop::beginCommittedNoteIdPreparation` accepts scalar metadata only; `stepCommittedNoteIdPreparation` is **structurally bounded per grant** to one pass/terminal transition or one validated committed chunk, at most `LoopEventStoreConfig::CHUNK_CAPACITY` (256) row inspections/scalar ID allocations plus constant validation. Empty/disabled transitions consume grants. Progress is caller-owned fixed-size non-owning coordinates; no resident Loop field, retained chunk/root lease, COW, directory copy or allocation. `committedNoteIdPreparationComplete` never advances work and qualifies canonical/Capture generation and receiver/revision receipt. Contract, interleaving/fault fixtures and native/build evidence: [committed-ID packet](../../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-09-s75b8-note-edit-entry-boundary/COMMITTED-ID-PREPARATION.md). This is not dispatched by entry/main yet; row 26's composed open/focus remains unbounded, and no device duration/latency guarantee is established.
 
 ### NOTE_EDIT real Select-entry handoff
 
-`EditSelectNoteState::onEnter` now observes active-session value count via `LoopEventVectorCache::eventValueCount` (cached values if present, otherwise canonical metadata), with no lazy vector copy/COW/dirty mutation. A lexical EditManager flag plus previously computed navigation span qualify when default selection can be consumed without another nearest pass; guard restoration is scoped. This scalar/count prefix is structurally bounded, but direct/out-of-span entry retains the unbounded legacy nearest helper because a second clamp can change the selected identity. Logging and surrounding owner/projection/feedback work are not thereby timing-qualified or reclassified. The prepared worker/main async gate remains open; row26's composed entry/focus remains unbounded. Native real-FSM oracle, compatibility discriminator, build/memory and review evidence: [Select-state handoff packet](../../../openspec/changes/runtime-working-set-ownership/evidence/2026-10-09-s75b8-note-edit-entry-boundary/SELECT-STATE-HANDOFF.md).
+`EditSelectNoteState::onEnter` now observes active-session value count via `LoopEventVectorCache::eventValueCount` (cached values if present, otherwise canonical metadata), with no lazy vector copy/COW/dirty mutation. A lexical EditManager flag plus previously computed navigation span qualify when default selection can be consumed without another nearest pass; guard restoration is scoped. This scalar/count prefix is structurally bounded, but direct/out-of-span entry retains the unbounded legacy nearest helper because a second clamp can change the selected identity. Logging and surrounding owner/projection/feedback work are not thereby timing-qualified or reclassified. The prepared worker/main async gate remains open; row26's composed entry/focus remains unbounded. Native real-FSM oracle, compatibility discriminator, build/memory and review evidence: [Select-state handoff packet](../../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-09-s75b8-note-edit-entry-boundary/SELECT-STATE-HANDOFF.md).
 
 ### NOTE_EDIT departed direct-entry rejection
 
-`openNoteEditSession` and `enterDefaultNoteEditSessionState` reject a nonselected Track before source reads/mutation, using the existing reopen pointer comparison against TrackManager's scalar selected-Track lookup. This rejection prefix is structurally constant and adds no state/allocation. Valid-target body and immediate-use caller tails remain unbounded/unqualified; row26 is not reclassified. [Departed-entry packet](../../../openspec/changes/runtime-working-set-ownership/evidence/2026-10-09-s75b8-note-edit-entry-boundary/DEPARTED-ENTRY-GUARDS.md).
+`openNoteEditSession` and `enterDefaultNoteEditSessionState` reject a nonselected Track before source reads/mutation, using the existing reopen pointer comparison against TrackManager's scalar selected-Track lookup. This rejection prefix is structurally constant and adds no state/allocation. Valid-target body and immediate-use caller tails remain unbounded/unqualified; row26 is not reclassified. [Departed-entry packet](../../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-09-s75b8-note-edit-entry-boundary/DEPARTED-ENTRY-GUARDS.md).
 
 ### NOTE_EDIT committed snapshot inventory preparation
 
-`Loop::beginCommittedSnapshotInventoryPreparation` is scalar metadata-only acceptance with empty caller outputs; no enumeration, allocation, `hasCommittedPasses` scan or owner release. Caller-owned cursor qualifies Loop/generation/committed revision/geometry/record/topology and output header/size/capacity/data. Each `stepCommittedSnapshotInventoryPreparation` grant inspects one capture/edit metadata row, advances one phase, or reserves one empty vector. Count and emit are separate passes; reserves copy zero old elements and emission never grows capacity. This is a structurally bounded metadata traversal, not allocator byte cost/duration/failure, arbitrary portable STL complexity, device timing or allocation-free behavior. Qualified completion retains captured coverage; caller excludes writes/reuse/parallel cursors and keeps Loop/output headers alive. No resident Loop fields/root leases or entry/main/pending-owner adoption. [Snapshot-inventory packet](../../../openspec/changes/runtime-working-set-ownership/evidence/2026-10-09-s75b8-note-edit-entry-boundary/SNAPSHOT-INVENTORY-PREPARATION.md).
+`Loop::beginCommittedSnapshotInventoryPreparation` is scalar metadata-only acceptance with empty caller outputs; no enumeration, allocation, `hasCommittedPasses` scan or owner release. Caller-owned cursor qualifies Loop/generation/committed revision/geometry/record/topology and output header/size/capacity/data. Each `stepCommittedSnapshotInventoryPreparation` grant inspects one capture/edit metadata row, advances one phase, or reserves one empty vector. Count and emit are separate passes; reserves copy zero old elements and emission never grows capacity. This is a structurally bounded metadata traversal, not allocator byte cost/duration/failure, arbitrary portable STL complexity, device timing or allocation-free behavior. Qualified completion retains captured coverage; caller excludes writes/reuse/parallel cursors and keeps Loop/output headers alive. No resident Loop fields/root leases or entry/main/pending-owner adoption. [Snapshot-inventory packet](../../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-09-s75b8-note-edit-entry-boundary/SNAPSHOT-INVENTORY-PREPARATION.md).
 
 **Composed publication qualification debt:** row22's structural classification does not establish the currently synchronous pending-box replacement/finish/failure/candidate destruction paths. `queueLoadedSnapshotPublish` and `requestCommittedPassesRepublish` still scan the whole inventory; `clearPendingSnapshotPublish` and default `LoopSnapshotConstruction` destruction may release content-sized workspaces/graphs. Existing immutable-root `ReleaseCursor` does not cover construction cancellation. Bounded producer/construction/graph retirement and actual inventory adoption remain required within the authorized entry work; neither row22's required bound nor this prerequisite is evidence they already meet it. Composed entry row26 remains unbounded.
 
 ### NOTE_EDIT qualified derived-state retirement
 
-`EditManager::beginNoteEditDerivedStateClear` accepts only a completed same-live-session payload receipt, inactive session, null/departed FSM and selected Track; scalar acceptance retains cache/selection/nested payload. Caller-owned fixed cursor carries track/slot/receipt/phase, not graph leases or resident per-slot state. Every query/grant checks owner/receipt/inactive/FSM/track/slot; step supersession is sticky and legacy reset invalidates receipts before mutation. One phase per grant: one trivial flat buffer, one scalar ID/empty-capacity release, one shared undo-entry nested unit, phase transition, drained shell reset, or terminal. Six maps shrink before shell; flat payloads statically require trivial destructors. Fixed allocator duration/failure, portable STL complexity and device timing remain unqualified. Existing synchronous invalidation is retained; no live entry/main dispatch or source publication. Caller excludes rebuilds/live use/writes/overlapping cursors and settles edit/FSM obligations. Composed entry row26 remains unbounded. [Derived-state packet](../../../openspec/changes/runtime-working-set-ownership/evidence/2026-10-09-s75b8-note-edit-entry-boundary/DERIVED-STATE-RETIREMENT.md).
+`EditManager::beginNoteEditDerivedStateClear` accepts only a completed same-live-session payload receipt, inactive session, null/departed FSM and selected Track; scalar acceptance retains cache/selection/nested payload. Caller-owned fixed cursor carries track/slot/receipt/phase, not graph leases or resident per-slot state. Every query/grant checks owner/receipt/inactive/FSM/track/slot; step supersession is sticky and legacy reset invalidates receipts before mutation. One phase per grant: one trivial flat buffer, one scalar ID/empty-capacity release, one shared undo-entry nested unit, phase transition, drained shell reset, or terminal. Six maps shrink before shell; flat payloads statically require trivial destructors. Fixed allocator duration/failure, portable STL complexity and device timing remain unqualified. Existing synchronous invalidation is retained; no live entry/main dispatch or source publication. Caller excludes rebuilds/live use/writes/overlapping cursors and settles edit/FSM obligations. Composed entry row26 remains unbounded. [Derived-state packet](../../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-09-s75b8-note-edit-entry-boundary/DERIVED-STATE-RETIREMENT.md).
 
 ### NOTE_EDIT composed session payload retirement
 
-`EditSession::beginPayloadClear` accepts fixed scalar state plus a same-live-owner/token receipt without releasing payload. `stepPayloadClear` processes one store/current-state/undo/focus/ID/apply-row unit OR one empty/terminal phase transition, rejecting wrong/zero/stale receipts first. Nested apply rows reuse undo's MIDI-element/empty-row retirement; scalar buffers and empty outer row/undo buffers release in separate grants. Child undo token/empty checks prevent replacement-entry destruction. Receipt is not Track/slot/source qualification, public-mutation detection or an object-lifetime lease; caller settles obligations, excludes live use/writes/borrowers and cancels before legacy reuse. Fixed state resides on existing EditSession, not each slot/wrapper; observed fixed RAM2+32. Buffer/empty-shell allocator duration/failure and device timing remain unqualified. Existing reopen/main and entry row26 remain unbounded; manager-derived caches/sessionState/FSM and source/caller integration are outside this prerequisite. [Session-payload packet](../../../openspec/changes/runtime-working-set-ownership/evidence/2026-10-09-s75b8-note-edit-entry-boundary/SESSION-PAYLOAD-RETIREMENT.md).
+`EditSession::beginPayloadClear` accepts fixed scalar state plus a same-live-owner/token receipt without releasing payload. `stepPayloadClear` processes one store/current-state/undo/focus/ID/apply-row unit OR one empty/terminal phase transition, rejecting wrong/zero/stale receipts first. Nested apply rows reuse undo's MIDI-element/empty-row retirement; scalar buffers and empty outer row/undo buffers release in separate grants. Child undo token/empty checks prevent replacement-entry destruction. Receipt is not Track/slot/source qualification, public-mutation detection or an object-lifetime lease; caller settles obligations, excludes live use/writes/borrowers and cancels before legacy reuse. Fixed state resides on existing EditSession, not each slot/wrapper; observed fixed RAM2+32. Buffer/empty-shell allocator duration/failure and device timing remain unqualified. Existing reopen/main and entry row26 remain unbounded; manager-derived caches/sessionState/FSM and source/caller integration are outside this prerequisite. [Session-payload packet](../../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-09-s75b8-note-edit-entry-boundary/SESSION-PAYLOAD-RETIREMENT.md).
 
 ### NOTE_EDIT focus retirement prerequisite
 
-`NoteEditFocus::beginClear` invalidates fixed scalar metadata without releasing either map. `stepClear` retires one global-head baseline/overlap node or EMPTY bucket-table compaction (baseline first); false is an observational terminal. Pinned target/native map layouts reuse the current-state/undo traversal proof: global-head erase avoids collision-chain search; empty rehash visits no nodes, produces at most2 target buckets and frees the old table before destruction. Fixed small allocation/deallocation duration and failure remain unqualified. No resident token/cursor; caller must qualify session/focus and exclude live use/borrowers. Existing synchronous clear/reopen and composed entry row26 remain unchanged/unbounded. [Focus-retirement packet](../../../openspec/changes/runtime-working-set-ownership/evidence/2026-10-09-s75b8-note-edit-entry-boundary/FOCUS-RETIREMENT.md).
+`NoteEditFocus::beginClear` invalidates fixed scalar metadata without releasing either map. `stepClear` retires one global-head baseline/overlap node or EMPTY bucket-table compaction (baseline first); false is an observational terminal. Pinned target/native map layouts reuse the current-state/undo traversal proof: global-head erase avoids collision-chain search; empty rehash visits no nodes, produces at most2 target buckets and frees the old table before destruction. Fixed small allocation/deallocation duration and failure remain unqualified. No resident token/cursor; caller must qualify session/focus and exclude live use/borrowers. Existing synchronous clear/reopen and composed entry row26 remain unchanged/unbounded. [Focus-retirement packet](../../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-09-s75b8-note-edit-entry-boundary/FOCUS-RETIREMENT.md).
 
 ### NOTE_EDIT store-wrapper retirement prerequisite
 
-`LoopEventVectorCache::stepClear` is a destructive component grant: one flat-cache owner drop without sync, shared canonical-header detachment without clone, unique chunk release through `releaseCaptureChunkGrain`, or drained-header replacement. `Complete` is a separate observational empty turn. Supported event payloads are statically trivial; chunk-ID/bar-index vectors are scalar, so buffer/header destruction has no content-destructor traversal under the current target/native libraries. Fixed header allocation and buffer deallocation latency/failure remain unqualified; no allocation-free, portable STL or device-duration claim. No resident cursor/token: eventual departure caller qualifies session/focus and excludes borrowers on every grant. Stamped Capture pool-lifetime reset safety is reused; legacy unstamped stores retain live-pool precondition. Existing reopen/main stay synchronous and row26 remains unbounded. [Store-retirement packet](../../../openspec/changes/runtime-working-set-ownership/evidence/2026-10-09-s75b8-note-edit-entry-boundary/STORE-RETIREMENT.md).
+`LoopEventVectorCache::stepClear` is a destructive component grant: one flat-cache owner drop without sync, shared canonical-header detachment without clone, unique chunk release through `releaseCaptureChunkGrain`, or drained-header replacement. `Complete` is a separate observational empty turn. Supported event payloads are statically trivial; chunk-ID/bar-index vectors are scalar, so buffer/header destruction has no content-destructor traversal under the current target/native libraries. Fixed header allocation and buffer deallocation latency/failure remain unqualified; no allocation-free, portable STL or device-duration claim. No resident cursor/token: eventual departure caller qualifies session/focus and excludes borrowers on every grant. Stamped Capture pool-lifetime reset safety is reused; legacy unstamped stores retain live-pool precondition. Existing reopen/main stay synchronous and row26 remains unbounded. [Store-retirement packet](../../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-09-s75b8-note-edit-entry-boundary/STORE-RETIREMENT.md).
 
 ### NOTE_EDIT nested session undo retirement prerequisite
 
-`NoteEditSessionUndoStack::beginClear` accepts scalar token/state only; `stepClear(token)` rejects stale tokens and retires at most one global-head map node, empty-map bucket table, scalar or nested MIDI element, already-empty entry shell, or terminal transition. Content traversal is structurally bounded under the pinned host libc++/target GCC11.3.1 layouts: global-head erase does not walk collisions; empty rehash visits no nodes and creates at most2 buckets before freeing the old array. Every map is shrunk before shell destruction because target empty-map destructor still memsets all buckets. A fixed set of allocator calls may occur; allocator latency/failure and device duration are unqualified, not an allocation-free/timing guarantee. `NoteEditCurrentState::stepClear` owns its corresponding row/table unit. Native observers may inventory whole payloads but are not grants. No new retirement owner/full clone; synchronous clear and composed entry row26 remain unchanged/unbounded, and entry/main do not yet use this API. [Undo-retirement packet](../../../openspec/changes/runtime-working-set-ownership/evidence/2026-10-09-s75b8-note-edit-entry-boundary/UNDO-RETIREMENT.md).
+`NoteEditSessionUndoStack::beginClear` accepts scalar token/state only; `stepClear(token)` rejects stale tokens and retires at most one global-head map node, empty-map bucket table, scalar or nested MIDI element, already-empty entry shell, or terminal transition. Content traversal is structurally bounded under the pinned host libc++/target GCC11.3.1 layouts: global-head erase does not walk collisions; empty rehash visits no nodes and creates at most2 buckets before freeing the old array. Every map is shrunk before shell destruction because target empty-map destructor still memsets all buckets. A fixed set of allocator calls may occur; allocator latency/failure and device duration are unqualified, not an allocation-free/timing guarantee. `NoteEditCurrentState::stepClear` owns its corresponding row/table unit. Native observers may inventory whole payloads but are not grants. No new retirement owner/full clone; synchronous clear and composed entry row26 remain unchanged/unbounded, and entry/main do not yet use this API. [Undo-retirement packet](../../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-09-s75b8-note-edit-entry-boundary/UNDO-RETIREMENT.md).
 
 ### NOTE_EDIT construction-owned retirement prerequisite
 
-Construction release acceptance must be scalar-only and retain payload. Its single-use non-owning cursor must qualify the same live admitted construction; foreign/overlapping calls cannot reset irreversible progress. Each grant retires one existing graph ownership grain, one row after its retained edge drains, one empty buffer/shell, or a phase transition. Workspace aliases and private membership-copy chains must drain before candidate/frozen/parent final edges; mutable edges move into the existing const walker without an additional surviving owner. Exclusive snapshot span/event/shell releases are separate. Caller excludes semantic borrowers/writes/weak resurrection and keeps owner/cursor alive through completion. This structural traversal contract does not qualify allocator duration/failure, portable STL deallocation complexity, allocation-free operation or device timing. Unadmitted destruction and pending-box resets remain synchronous; publication and composed-entry rows are not established by this unused primitive. [Construction-retirement packet](../../../openspec/changes/runtime-working-set-ownership/evidence/2026-10-09-s75b8-note-edit-entry-boundary/CONSTRUCTION-RETIREMENT.md).
+Construction release acceptance must be scalar-only and retain payload. Its single-use non-owning cursor must qualify the same live admitted construction; foreign/overlapping calls cannot reset irreversible progress. Each grant retires one existing graph ownership grain, one row after its retained edge drains, one empty buffer/shell, or a phase transition. Workspace aliases and private membership-copy chains must drain before candidate/frozen/parent final edges; mutable edges move into the existing const walker without an additional surviving owner. Exclusive snapshot span/event/shell releases are separate. Caller excludes semantic borrowers/writes/weak resurrection and keeps owner/cursor alive through completion. This structural traversal contract does not qualify allocator duration/failure, portable STL deallocation complexity, allocation-free operation or device timing. Unadmitted destruction and pending-box resets remain synchronous; publication and composed-entry rows are not established by this unused primitive. [Construction-retirement packet](../../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-09-s75b8-note-edit-entry-boundary/CONSTRUCTION-RETIREMENT.md).
 
 ### NOTE_EDIT pending-box payload retirement prerequisite
 
-Unused box-local cleanup requires caller-established semantic retirement/quiescence: exclude publisher/queue/prepared-companion writes and stale-root overlay readers, borrowers/weak resurrection and owner/cursor lifetime reuse. Acceptance must retain payload and semantic metadata. One grant may admit/step one construction unit, release one in-place graph grain or scalar leaf edge, pop one drained row, retire one empty buffer/shell, or advance a phase. Both retained progress batches and nested wrap fragment previous edges/change vectors/parent graphs count even when validity flags are false. Empty companion reservation must preserve exact allocation under Retain; Release retires it separately. Complete means payload drainage, not cancelled obligations/readiness or permission to reuse the live box. No graph lease/detached root owner; roots stay in owner fields. Existing synchronous clear/reset/publish paths are unchanged and do not inherit this bound. Allocator duration/failure, portable STL cleanup complexity, allocation-free behavior and device timing unqualified. [Pending-box packet](../../../openspec/changes/runtime-working-set-ownership/evidence/2026-10-09-s75b8-note-edit-entry-boundary/PENDING-BOX-RETIREMENT.md).
+Unused box-local cleanup requires caller-established semantic retirement/quiescence: exclude publisher/queue/prepared-companion writes and stale-root overlay readers, borrowers/weak resurrection and owner/cursor lifetime reuse. Acceptance must retain payload and semantic metadata. One grant may admit/step one construction unit, release one in-place graph grain or scalar leaf edge, pop one drained row, retire one empty buffer/shell, or advance a phase. Both retained progress batches and nested wrap fragment previous edges/change vectors/parent graphs count even when validity flags are false. Empty companion reservation must preserve exact allocation under Retain; Release retires it separately. Complete means payload drainage, not cancelled obligations/readiness or permission to reuse the live box. No graph lease/detached root owner; roots stay in owner fields. Existing synchronous clear/reset/publish paths are unchanged and do not inherit this bound. Allocator duration/failure, portable STL cleanup complexity, allocation-free behavior and device timing unqualified. [Pending-box packet](../../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-09-s75b8-note-edit-entry-boundary/PENDING-BOX-RETIREMENT.md).
 
 ### NOTE_EDIT qualified inventory adoption prerequisite
 
-Header preparation is a separate fixed-object allocation grant into an absent eligible Loop pending owner, not an allocator timing/failure guarantee. Adoption must be fixed metadata work: qualify Complete inventory/current output headers, fresh unretired obligation-free destination and full companion reservation; capture coverage, swap two vector headers, advance pending companion generation, set legacy mode metadata and consume receipt explicitly. No allocation, variable traversal, populated reserve/copy/clear, root release or retained-buffer destruction in adoption. Refusal changes nothing. Incoming companion capacity preserves existing destination grant and full unchanged snapshot/history limits/headroom/both exchange buffers. Loaded requires no published box; Republish retains it. Fixed open-note slot checks are bounded by existing journal cap, not loop content. Caller establishes external quiescence/lifetime; old queue/cancellation/publisher and composed-entry bounds are not established by this prerequisite. Allocator/portable STL/device timing remain unqualified. [Inventory-adoption packet](../../../openspec/changes/runtime-working-set-ownership/evidence/2026-10-09-s75b8-note-edit-entry-boundary/INVENTORY-ADOPTION.md).
+Header preparation is a separate fixed-object allocation grant into an absent eligible Loop pending owner, not an allocator timing/failure guarantee. Adoption must be fixed metadata work: qualify Complete inventory/current output headers, fresh unretired obligation-free destination and full companion reservation; capture coverage, swap two vector headers, advance pending companion generation, set legacy mode metadata and consume receipt explicitly. No allocation, variable traversal, populated reserve/copy/clear, root release or retained-buffer destruction in adoption. Refusal changes nothing. Incoming companion capacity preserves existing destination grant and full unchanged snapshot/history limits/headroom/both exchange buffers. Loaded requires no published box; Republish retains it. Fixed open-note slot checks are bounded by existing journal cap, not loop content. Caller establishes external quiescence/lifetime; old queue/cancellation/publisher and composed-entry bounds are not established by this prerequisite. Allocator/portable STL/device timing remain unqualified. [Inventory-adoption packet](../../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-09-s75b8-note-edit-entry-boundary/INVENTORY-ADOPTION.md).
 
 ### NOTE_EDIT live settled-current-root entry preparation
 
-The frozen lane on existing EditManager admits scalar target/source/context/caller intent only, no clears/selection/feedback. A main-loop opportunity advances one installed payload/derived/committed-ID/selection grain or phase; empty singleton reserve is separate and allocator duration/failure unqualified. Qualified final publication installs session/selection/Select coherently without legacy UI inventory scans or nearest reselection. Before target/source/shared-state reuse, cancellation invalidates private work and deferred tails. No full-loop representation or root lease. Compatibility cold/stale/Capture/active/non-null-FSM/debug-bisect entry remains unbounded until its cutover gates; existing preview/feedback wrapper execution, including delay(10), is separate unqualified work, not a new bound from deferral. Actual MIDI gap/readiness/feedback and contention duration require HITL; main service placement is source/build verified unless explicitly measured. [Live entry packet](../../../openspec/changes/runtime-working-set-ownership/evidence/2026-10-09-s75b8-note-edit-entry-boundary/LIVE-CURRENT-ROOT-ENTRY.md).
+The frozen lane on existing EditManager admits scalar target/source/context/caller intent only, no clears/selection/feedback. A main-loop opportunity advances one installed payload/derived/committed-ID/selection grain or phase; empty singleton reserve is separate and allocator duration/failure unqualified. Qualified final publication installs session/selection/Select coherently without legacy UI inventory scans or nearest reselection. Before target/source/shared-state reuse, cancellation invalidates private work and deferred tails. No full-loop representation or root lease. Compatibility cold/stale/Capture/active/non-null-FSM/debug-bisect entry remains unbounded until its cutover gates; existing preview/feedback wrapper execution, including delay(10), is separate unqualified work, not a new bound from deferral. Actual MIDI gap/readiness/feedback and contention duration require HITL; main service placement is source/build verified unless explicitly measured. [Live entry packet](../../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-09-s75b8-note-edit-entry-boundary/LIVE-CURRENT-ROOT-ENTRY.md).
 
 ### Raw-prefix source observation prerequisite
 

@@ -2,7 +2,7 @@
 """Tests for the HITL boot decision: attach when the state is right, else own a fresh boot.
 
 The behaviour under test is the setup latency contract from the **setup-latency** slice of
-`openspec/changes/response-driven-hitl-acceptance/tasks.md` (task 6.3's "three consecutive passes on
+`openspec/changes/archive/2026-12-20-response-driven-hitl-acceptance/tasks.md` (task 6.3's "three consecutive passes on
 one boot" depends on it): the run must not wait on a fixed post-open window, must not wait on the
 device's boot-load steps, and must reset only when the device is not already in the state the
 scenario needs.

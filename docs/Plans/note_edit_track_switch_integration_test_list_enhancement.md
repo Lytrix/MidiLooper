@@ -92,7 +92,7 @@ Tier 2 likely needs `Track` + partial `Track.cpp` or extracted test seams; mark 
 
 ## Cross-links
 
-- OpenSpec backlog: [`openspec/changes/unified-interval-projection/tasks.md`](../../openspec/changes/unified-interval-projection/tasks.md) § TODO (**NTS-***)
+- OpenSpec backlog: [`openspec/changes/archive/2026-12-20-unified-interval-projection/tasks.md`](../../openspec/changes/archive/2026-12-20-unified-interval-projection/tasks.md) § TODO (**NTS-***)
 - Native session tests: [`test_note_edit_track_switch/test_note_edit_track_switch.cpp`](../../test/test_note_edit_track_switch/test_note_edit_track_switch.cpp)
 - HITL catalog: [`docs/Guides/HITL_TEST_SCENARIOS.md`](../Guides/HITL_TEST_SCENARIOS.md)
 - UIP Phase 5 HITL (parent matrix): [`unified_interval_projection_enhancement.md`](unified_interval_projection_enhancement.md)

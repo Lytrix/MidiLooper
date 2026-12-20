@@ -1,7 +1,7 @@
 # Unified interval projection — coordinate model refinement
 
 **Kind:** refinement (OpenSpec `unified-interval-projection`)  
-**Status:** Integrated into `openspec/changes/unified-interval-projection/` design + spec (2026-07-05)
+**Status:** Integrated into `openspec/changes/archive/2026-12-20-unified-interval-projection/` design + spec (2026-07-05)
 
 ## Summary
 

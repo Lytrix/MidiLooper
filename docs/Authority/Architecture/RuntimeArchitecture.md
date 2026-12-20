@@ -208,7 +208,7 @@ Code identifiers may still say `VisualCache` until a rename migration; docs use 
 |-------|----------|
 | Storage / passes / undo | [Guides/LOOP_MIDI_STORAGE_AND_VALIDATION.md](../../Guides/LOOP_MIDI_STORAGE_AND_VALIDATION.md) |
 | Memory tiers | [Guides/INTERNAL_HEAP_AND_EXTERNAL_MEMORY.md](../../Guides/INTERNAL_HEAP_AND_EXTERNAL_MEMORY.md) |
-| UIP engine | [IntervalProjection.md](IntervalProjection.md), `openspec/changes/unified-interval-projection/design.md` |
+| UIP engine | [IntervalProjection.md](IntervalProjection.md), `openspec/changes/archive/2026-12-20-unified-interval-projection/design.md` |
 | End-to-end timeline | [plans/record_overdub_memory_display_timeline_enhancement.md](../../Plans/record_overdub_memory_display_timeline_enhancement.md) |
 | Module ownership | [ARCHITECTURE_RULES.md](../ARCHITECTURE_RULES.md) |
 

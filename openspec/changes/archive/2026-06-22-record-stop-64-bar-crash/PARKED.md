@@ -29,6 +29,6 @@ Into `long-record-memory-headroom` (now archived):
 ## What was dropped from scope
 
 - Long-loop display scaling (16-bar window + overview strip, original §6) is deferred to
-  **`long-loop-piano-roll-window`** (`openspec/changes/long-loop-piano-roll-window/`).
+  **`long-loop-piano-roll-window`** (`openspec/changes/archive/2026-12-20-long-loop-piano-roll-window/`).
 
 Working state preserved in checkpoint commit `db26344`.

@@ -1,7 +1,7 @@
 # Loop content resolution — 5.7 DFRAME during sliced append (reserve)
 
 **Status:** **5.7c FROZEN** 2026-08-15 — representation part of Stage 5.7 closed [`170024`](../captures/session_20260815_170024.log). Successor: [`loop_content_resolution_pair_index_refinement.md`](loop_content_resolution_pair_index_refinement.md) (`pair` `DFRAME` 1.277 s). Do not reopen 5.7c.  
-**Change:** `openspec/changes/loop-content-resolution/` (DEC-037 Stage 9)  
+**Change:** `openspec/changes/archive/2026-12-20-loop-content-resolution/` (DEC-037 Stage 9)  
 **Parent:** 5.17 complete — [`loop_content_resolution_tick_index_flat_event_index_refinement.md`](loop_content_resolution_tick_index_flat_event_index_refinement.md)  
 **Evidence:** [`162630`](../captures/session_20260815_162630.log)
 
@@ -204,7 +204,7 @@ Open-note contract is not the fail. Do not shrink the map to the current 8 event
 
 ### Derived-index storage invariant (DEC-037, not a new DEC)
 
-Formalized after 5.7c [`170024`](../captures/session_20260815_170024.log). Authority: [DEC-037](../DECISION_LOG.md#dec-037-loop-content-resolution-parallel-prototype) amendment 2026-08-15, [`design.md`](../../openspec/changes/loop-content-resolution/design.md) decision 10, architecture hard invariant 8.
+Formalized after 5.7c [`170024`](../captures/session_20260815_170024.log). Authority: [DEC-037](../DECISION_LOG.md#dec-037-loop-content-resolution-parallel-prototype) amendment 2026-08-15, [`design.md`](../../openspec/changes/archive/2026-12-20-loop-content-resolution/design.md) decision 10, architecture hard invariant 8.
 
 | Derived structure | Associative PSRAM | Flat A | [`170024`](../captures/session_20260815_170024.log) |
 |-------------------|-------------------|--------|--------|

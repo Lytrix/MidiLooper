@@ -199,7 +199,7 @@ before the final same-log report snapshot. The report records
 `assertions.record_evidence_drain.persistence_shutdown`; incomplete cleanup,
 missing result and failed result remain non-PASS. The outer managed shutdown
 still drains every exit. No extra persistence sleep or post-hoc verdict override.
-Unmanaged runs are unchanged. [Tests and 300 BPM device PASS](../../openspec/changes/runtime-working-set-ownership/evidence/2026-10-11-record-return-recovery/HOST_REPORT_REPAIR.md).
+Unmanaged runs are unchanged. [Tests and 300 BPM device PASS](../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-11-record-return-recovery/HOST_REPORT_REPAIR.md).
 
 ## Seeded-edit pass qualification
 
@@ -226,7 +226,7 @@ to its focus NoteId within the direct selection interval; that identity-qualifie
 geometry takes precedence over DNTE's mutable display-index compatibility rows.
 Conflicting direct geometry refuses proof. This is a capture-only observation,
 not a selection behavior, timing guarantee or physical-pixel witness.
-[Repair and composed core qualification](../../openspec/changes/runtime-working-set-ownership/evidence/2026-10-12-i3b-source-confirmation/EXECUTION.md).
+[Repair and composed core qualification](../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-12-i3b-source-confirmation/EXECUTION.md).
 
 Core success is `PASS_CORE`, not complete timing/retention qualification. Optional
 zero-observation cases are `UNMEASURED` with nullable `ok`; broader qualification
@@ -237,7 +237,7 @@ after both handoff rows; elapsed hold time is not a witness. This proves app-pai
 path execution, not physical pixels or completed DMA. Shed witnesses may timeout.
 Record drain results retain `stop_job_state` and `last_stop_status` independently
 of fence errors; balanced counters do not prove a pending finalizer is idle.
-[Local verification and remaining device requirements](../../openspec/changes/runtime-working-set-ownership/evidence/2026-10-12-hitl-pass-validation/EXECUTION.md).
+[Local verification and remaining device requirements](../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-12-hitl-pass-validation/EXECUTION.md).
 
 ## Preserving checkpoint before UI/storage qualification
 
@@ -261,7 +261,7 @@ serializer optimization, thirdleg creates S0001_v0002 in14.86s with matching ord
 tail workload shape; owner confirms responsive visible completion and acceptable wait.
 This stopped-leg timing/receipt qualification is not full SD/MIDI byte parity,
 record→PLAYING spinner/load/focus/restore acceptance or a general time limit.
-[I4 — optimized installed-image evidence](../../openspec/changes/runtime-working-set-ownership/evidence/2026-10-12-i4-ui-storage/OPTIMIZED-HARDWARE.md).
+[I4 — optimized installed-image evidence](../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-12-i4-ui-storage/OPTIMIZED-HARDWARE.md).
 
 ## Live guarded overlay navigation
 
@@ -288,14 +288,14 @@ The owner-approved observation imagec455babb is now uploaded. Managed stopped pr
 verify the fresh closed/idle query, canonical two-drain shutdown and settled heap readiness.
 Owner confirms normal screen/no four-dot overlay problem after upload. This is not
 playing-overlay/load responsiveness, USB timing or full hardware load qualification.
-[I4 — upload and stopped-query evidence](../../openspec/changes/runtime-working-set-ownership/evidence/2026-10-12-i4-ui-storage/OBSERVATION-UPLOAD.md).
+[I4 — upload and stopped-query evidence](../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-12-i4-ui-storage/OBSERVATION-UPLOAD.md).
 
 After the Set-index ownership repair, fresh-boot run03 reaches Set1 history on imageecd4f671;
 the owner confirms S0001/v0002 is visible and responsive. This closes the missing-Set/browser
 visibility prerequisite only. The original identity-timeout report remains incomplete for Load:
 no dirtyYes/preserving commit/load-complete/auto-exit proof. Run04 has no completed report or
 shutdown evidence, so future device work must establish safe readiness/drain first.
-[I4 — Set/history visibility closeout](../../openspec/changes/runtime-working-set-ownership/evidence/2026-10-12-i4-ui-storage/SET-BROWSER-VISIBILITY-CLOSEOUT.md).
+[I4 — Set/history visibility closeout](../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-12-i4-ui-storage/SET-BROWSER-VISIBILITY-CLOSEOUT.md).
 
 ## Capture journal boot lifetime
 
@@ -315,7 +315,7 @@ Owner confirms normal stable OLED/no reboot loop; canonical teardown completed.
 The initial pre-handoff missing-query report remains incomplete, not retroactively PASS.
 This qualifies bounded boot recovery, not cold-power-cycle stress or full playing Load.
 No Set/card cleanup was needed.
-[I4 — boot recovery evidence](../../openspec/changes/runtime-working-set-ownership/evidence/2026-10-12-i4-ui-storage/BOOT-JOURNAL-RECOVERY.md).
+[I4 — boot recovery evidence](../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-12-i4-ui-storage/BOOT-JOURNAL-RECOVERY.md).
 
 ## Playing overlay dirty-Yes load qualification
 
@@ -330,4 +330,4 @@ The earlieridentitywindowtimeout05 andlateapprovalremainoriginalevidence;
 the successfulretryconsumedonlyitsnewnonce/session/labelproof. This qualification
 doesnotcoverNo/Cancel/clean/reopen-midload/defaultTransport/independentfocus
 restore orhardwarecontentbyteparity. No unsafelegacyserialrunnerwasexecuted.
-[I4 — playing-load evidence and scope](../../openspec/changes/runtime-working-set-ownership/evidence/2026-10-12-i4-ui-storage/PLAYING-LOAD-QUALIFICATION.md).
+[I4 — playing-load evidence and scope](../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-12-i4-ui-storage/PLAYING-LOAD-QUALIFICATION.md).

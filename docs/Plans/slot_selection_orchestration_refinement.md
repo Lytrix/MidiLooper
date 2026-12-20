@@ -6,7 +6,7 @@ Side fix **parallel to UIP Phase 5** — does not block UIP HITL or overlap resu
 |----------|----------|
 | Implementation plan | [`.cursor/plans/slot_selection_orchestration_e2452b69.plan.md`](../../.cursor/plans/slot_selection_orchestration_e2452b69.plan.md) |
 | **Next-chat handoff** | [`slot_selection_focus_implementation_handoff.md`](slot_selection_focus_implementation_handoff.md) |
-| OpenSpec | `openspec/changes/slot-selection-focus/` — **proposed** (run `/opsx:apply` to implement) |
+| OpenSpec | `openspec/changes/archive/2026-12-20-slot-selection-focus/` — **proposed** (run `/opsx:apply` to implement) |
 | UIP link | One row in `unified-interval-projection/proposal.md` only — **not** UIP tasks |
 
 ## OpenSpec decision
@@ -68,7 +68,7 @@ Single-transition cases plus **repeated slot 1↔2 stress** — no stale caches,
 
 ## Propose checklist
 
-OpenSpec change created at `openspec/changes/slot-selection-focus/`:
+OpenSpec change created at `openspec/changes/archive/2026-12-20-slot-selection-focus/`:
 
 - [x] `proposal.md`, `design.md`, `tasks.md`, delta specs
 - [x] UIP **Relationship** row in `unified-interval-projection/proposal.md`

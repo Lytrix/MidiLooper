@@ -7,7 +7,7 @@ E5.8) and the `DEC-###` entries in [`DECISION_LOG.md`](../DECISION_LOG.md); this
 override them. When a figure here and its source disagree, the source wins; update this page.
 
 **Not the engine:** the S7.5a continuity envelope (rows L1.1–L1.11: `DIAG,midi_gap`, `envelope_instr`, `late_route`,
-`env_dist`, `win_gap`; [`DECLARED-LIMITS.md`](../../openspec/changes/runtime-working-set-ownership/evidence/2026-10-11-s75a-continuity-envelope/DECLARED-LIMITS.md))
+`env_dist`, `win_gap`; [`DECLARED-LIMITS.md`](../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-11-s75a-continuity-envelope/DECLARED-LIMITS.md))
 belongs to the legacy runtime. The engine firmware prints none of those rows; its instruments are below.
 
 ## The clock

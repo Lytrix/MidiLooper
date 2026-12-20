@@ -2,8 +2,8 @@
 
 **Date:** 2026-07-05  
 **Branch:** `derived-note-overlap-logic` (uncommitted partial work — see below)  
-**OpenSpec:** [`openspec/changes/slot-selection-focus/`](../../openspec/changes/slot-selection-focus/) — **proposed, reviewed, apply-ready**  
-**Apply command:** `/opsx:apply slot-selection-focus` or implement from [`tasks.md`](../../openspec/changes/slot-selection-focus/tasks.md) §1–8  
+**OpenSpec:** [`openspec/changes/archive/2026-12-20-slot-selection-focus/`](../../openspec/changes/archive/2026-12-20-slot-selection-focus/) — **proposed, reviewed, apply-ready**  
+**Apply command:** `/opsx:apply slot-selection-focus` or implement from [`tasks.md`](../../openspec/changes/archive/2026-12-20-slot-selection-focus/tasks.md) §1–8  
 **Parallel to:** UIP Phase 5 — **does not block** UIP 5.5 HITL  
 **Refinement plan:** [`slot_selection_orchestration_refinement.md`](slot_selection_orchestration_refinement.md)
 
@@ -18,7 +18,7 @@
 | Native tests | **Not started** |
 | Manual / HITL | **Not started** |
 
-**Primary OpenSpec still active on branch:** [`unified-interval-projection`](../../openspec/changes/unified-interval-projection/) Phase 5.5 HITL remaining.
+**Primary OpenSpec still active on branch:** [`unified-interval-projection`](../../openspec/changes/archive/2026-12-20-unified-interval-projection/) Phase 5.5 HITL remaining.
 
 ---
 
@@ -194,8 +194,8 @@ Register suite in `platformio.ini` `[env:native]`.
 ## Agent session start checklist
 
 1. Read [`docs/Runtime/PROJECT_STATE.md`](../Runtime/PROJECT_STATE.md) + [`CURRENT_WORK.md`](../Runtime/CURRENT_WORK.md)  
-2. Read [`openspec/changes/slot-selection-focus/tasks.md`](../../openspec/changes/slot-selection-focus/tasks.md)  
-3. Skim [`design.md`](../../openspec/changes/slot-selection-focus/design.md) D1–D6  
+2. Read [`openspec/changes/archive/2026-12-20-slot-selection-focus/tasks.md`](../../openspec/changes/archive/2026-12-20-slot-selection-focus/tasks.md)  
+3. Skim [`design.md`](../../openspec/changes/archive/2026-12-20-slot-selection-focus/design.md) D1–D6  
 4. Run architecture checkpoint only if changing ownership/transitions beyond this spec  
 5. Consolidate partial diff before adding parallel paths  
 6. Update `tasks.md` checkboxes + `CURRENT_WORK.md` on completion  
@@ -207,7 +207,7 @@ Register suite in `platformio.ini` `[env:native]`.
 
 | Doc | Role |
 |-----|------|
-| [`openspec/changes/slot-selection-focus/proposal.md`](../../openspec/changes/slot-selection-focus/proposal.md) | Why / capabilities |
-| [`openspec/changes/slot-selection-focus/specs/slot-selection-focus/spec.md`](../../openspec/changes/slot-selection-focus/specs/slot-selection-focus/spec.md) | Normative requirements |
+| [`openspec/changes/archive/2026-12-20-slot-selection-focus/proposal.md`](../../openspec/changes/archive/2026-12-20-slot-selection-focus/proposal.md) | Why / capabilities |
+| [`openspec/changes/archive/2026-12-20-slot-selection-focus/specs/slot-selection-focus/spec.md`](../../openspec/changes/archive/2026-12-20-slot-selection-focus/specs/slot-selection-focus/spec.md) | Normative requirements |
 | [`docs/Guides/control-surface/Loops.md`](../Guides/control-surface/Loops.md) | Button semantics (update in task 2.4) |
-| UIP cross-link | [`unified-interval-projection/proposal.md`](../../openspec/changes/unified-interval-projection/proposal.md) Relationship table |
+| UIP cross-link | [`unified-interval-projection/proposal.md`](../../openspec/changes/archive/2026-12-20-unified-interval-projection/proposal.md) Relationship table |

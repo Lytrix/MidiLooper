@@ -11,7 +11,7 @@
 - [x] 0.5 Append DECISION_LOG when implementation starts
 - [x] 0.7 Prior art decisions → [`edit_session_action_geometry_prior_art_refinement.md`](../../docs/Plans/edit_session_action_geometry_prior_art_refinement.md)
 - [x] 0.8 LOOP_MIDI guide NOTE_EDIT pairing paragraph (Q10)
-- [x] 0.9 Park follow-on OpenSpec **`capture-pass-boundary-materialization`** (Q9 + Q16 NoteMinLength hot stop) — [`PARKED.md`](../../openspec/changes/capture-pass-boundary-materialization/PARKED.md)
+- [x] 0.9 Park follow-on OpenSpec **`capture-pass-boundary-materialization`** (Q9 + Q16 NoteMinLength hot stop) — [`PARKED.md`](../../openspec/changes/archive/2026-12-20-capture-pass-boundary-materialization/PARKED.md)
 - [x] 0.10 Brownfield interim fixes documented in `design.md` § Brownfield interim (NOTELEN fader block, empty-step F2–F4, playback audition, `edit_minimal` HITL smoke) — preserve on pipeline wire
 
 ## 1. Types + relationship analysis (Phase 1)

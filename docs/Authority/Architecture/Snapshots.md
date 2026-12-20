@@ -5,7 +5,7 @@
 **Naming:** [NAMING.md](../NAMING.md) — **Snapshot** is the act; **`LoopSnapshot`**
 is the object. Do not call it a `LoopPass`, a flat MIDI vector, or a tile/lane.
 
-**Authority:** [`immutable-loop-snapshot-passes`](../../../openspec/changes/immutable-loop-snapshot-passes/),
+**Authority:** [`immutable-loop-snapshot-passes`](../../../openspec/changes/archive/2026-12-20-immutable-loop-snapshot-passes/),
 [DEC-044](../../DECISION_LOG.md), [DEC-047](../../DECISION_LOG.md) (+ 2026-09-16
 amendment), [DEC-048](../../DECISION_LOG.md), [DEC-057](../../DECISION_LOG.md), and
 [ExecutionBounds.md](ExecutionBounds.md) rows 21–22.

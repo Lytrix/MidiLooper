@@ -53,7 +53,7 @@ Recording past ~32 bars crashed (USB serial drops). Root cause was **RAM2 heap e
 
 ## Change 2 — `long-loop-piano-roll-window` (do this next)
 
-**OpenSpec:** `openspec/changes/long-loop-piano-roll-window/`  
+**OpenSpec:** `openspec/changes/archive/2026-12-20-long-loop-piano-roll-window/`  
 **Plan:** `docs/Plans/long_loop_piano_roll_overview_enhancement.md`  
 **Apply:** `/opsx:apply` on `tasks.md`
 
@@ -114,4 +114,4 @@ Full 64+64 baseline: `.cursor/rules/HITL-Test-Flow.mdc`
 
 ## Suggested first message for new chat
 
-> Apply `long-loop-piano-roll-window` M1 (16-bar detailed window + overview strip). Branch `refactor/timeline-data-model`. Read `openspec/changes/long-loop-piano-roll-window/tasks.md` and `docs/Plans/long_loop_piano_roll_overview_enhancement.md`. Prerequisite `long-record-memory-headroom` is shipped.
+> Apply `long-loop-piano-roll-window` M1 (16-bar detailed window + overview strip). Branch `refactor/timeline-data-model`. Read `openspec/changes/archive/2026-12-20-long-loop-piano-roll-window/tasks.md` and `docs/Plans/long_loop_piano_roll_overview_enhancement.md`. Prerequisite `long-record-memory-headroom` is shipped.

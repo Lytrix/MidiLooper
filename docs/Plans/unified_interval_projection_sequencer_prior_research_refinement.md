@@ -1,10 +1,10 @@
 # Prior research — sequencer interval projection
 
 **Date:** 2026-07-04  
-**OpenSpec:** [`unified-interval-projection`](../../openspec/changes/unified-interval-projection/)  
+**OpenSpec:** [`unified-interval-projection`](../../openspec/changes/archive/2026-12-20-unified-interval-projection/)  
 **Status:** Appendix — supports UIP Phases 1–5; **does not expand scope**
 
-Primary authority: [`unified-interval-projection/design.md`](../../openspec/changes/unified-interval-projection/design.md) (engine + Edit/Display/Playback migration).
+Primary authority: [`unified-interval-projection/design.md`](../../openspec/changes/archive/2026-12-20-unified-interval-projection/design.md) (engine + Edit/Display/Playback migration).
 
 ---
 

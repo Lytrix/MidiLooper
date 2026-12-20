@@ -2,7 +2,7 @@
 
 **Kind:** bugfix  
 **Capture:** `captures/session_20260703_132750.log`  
-**OpenSpec:** `openspec/changes/note-edit-tick-coordinates-and-audition/`
+**OpenSpec:** `openspec/changes/archive/2026-12-20-note-edit-tick-coordinates-and-audition/`
 
 ## Symptom
 
@@ -43,7 +43,7 @@ Playback used `mergeActiveCapturePasses` only — live session edits not auditio
 
 Follow-up wrap regression (`captures/session_20260703_140021.log`): F4 pitch reverts at loop BAR wrap because stale `lastSentCC` is not refreshed on pitch edit and `FEEDBACK_IGNORE_PERIOD` bypass allows motor echo.
 
-**OpenSpec:** Tier 3 tasks in [`openspec/changes/note-edit-tick-coordinates-and-audition/tasks.md`](../../openspec/changes/note-edit-tick-coordinates-and-audition/tasks.md); delta spec [`specs/note-edit-fader-feedback/spec.md`](../../openspec/changes/note-edit-tick-coordinates-and-audition/specs/note-edit-fader-feedback/spec.md).
+**OpenSpec:** Tier 3 tasks in [`openspec/changes/archive/2026-12-20-note-edit-tick-coordinates-and-audition/tasks.md`](../../openspec/changes/archive/2026-12-20-note-edit-tick-coordinates-and-audition/tasks.md); delta spec [`specs/note-edit-fader-feedback/spec.md`](../../openspec/changes/archive/2026-12-20-note-edit-tick-coordinates-and-audition/specs/note-edit-fader-feedback/spec.md).
 
 **Implementation plan:** `.cursor/plans/f4_pitch_wrap_simplification_368efdef.plan.md`
 

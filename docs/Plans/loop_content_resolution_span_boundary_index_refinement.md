@@ -1,7 +1,7 @@
 # Loop content resolution — span-boundary index (5.15 design)
 
 **Status:** **5.15 complete** 2026-08-15 — A settled on device [`151450`](../captures/session_20260815_151450.log). No A2. No B. Successor: [`loop_content_resolution_device_phase_budget_refinement.md`](loop_content_resolution_device_phase_budget_refinement.md) (5.16).
-**Change:** `openspec/changes/loop-content-resolution/` (DEC-037 Stage 9)  
+**Change:** `openspec/changes/archive/2026-12-20-loop-content-resolution/` (DEC-037 Stage 9)  
 **Does not start:** 5.1 / 5.2 re-run, Stage 6 production swap, batch-size 1 or 4, deleting `materializeToEventVector`
 
 **Boundary:** trust `resolveState` / `resolveWindow` answers and `walk=0` after the index exists ([`143009`](../captures/session_20260815_143009.log) `st=16384` `rep=350` `hist=2394` `walk=0`). Investigate **how the lookup is stored and built**, not whether indexed find is the right query model.

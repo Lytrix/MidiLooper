@@ -48,7 +48,7 @@ docs/
         HITL_REGRESSION_WORKFLOW.md   ← long-lived: regression investigation process
         HITL_TEST_SCENARIOS.md        ← long-lived: scenario/preset catalogue (existing)
 
-openspec/changes/hitl-cli-rebuild/    ← temporary: migration tasks, design notes, phase gates
+openspec/changes/archive/2026-12-20-hitl-cli-rebuild/    ← temporary: migration tasks, design notes, phase gates
 
 .cursor/rules/
     HITL-Test-Flow.mdc                ← short agent rules; links to docs above (no duplication)
@@ -117,7 +117,7 @@ Agent/contributor pointers:
 This document has two parts:
 
 1. **Part I — Architecture (staging)** — copied to `HITL_ARCHITECTURE.md` in Phase 1; maintained there after extraction.
-2. **Part II — Migration** — phases 0–5; moves to `openspec/changes/hitl-cli-rebuild/` as implementation authority during migration.
+2. **Part II — Migration** — phases 0–5; moves to `openspec/changes/archive/2026-12-20-hitl-cli-rebuild/` as implementation authority during migration.
 
 ---
 
@@ -759,14 +759,14 @@ This keeps `HITL_ARCHITECTURE.md` trustworthy six months later: the doc shows wh
 
 # Part II — Migration
 
-Migration phases are **scheduling only**. Implementation authority during migration: `openspec/changes/hitl-cli-rebuild/tasks.md` (created Phase 0). When complete, Part I lives in [`HITL_ARCHITECTURE.md`](../Authority/Architecture/HITL_ARCHITECTURE.md); this doc and the OpenSpec change are archived.
+Migration phases are **scheduling only**. Implementation authority during migration: `openspec/changes/archive/2026-12-20-hitl-cli-rebuild/tasks.md` (created Phase 0). When complete, Part I lives in [`HITL_ARCHITECTURE.md`](../Authority/Architecture/HITL_ARCHITECTURE.md); this doc and the OpenSpec change are archived.
 
 ## Phase 0 — Inventory + doc scaffold (no production code)
 
-**Status:** complete (2026-08-04). OpenSpec: [`openspec/changes/hitl-cli-rebuild/`](../../openspec/changes/hitl-cli-rebuild/).
+**Status:** complete (2026-08-04). OpenSpec: [`openspec/changes/archive/2026-12-20-hitl-cli-rebuild/`](../../openspec/changes/archive/2026-12-20-hitl-cli-rebuild/).
 
 1. Helper inventory (tables below).
-2. `openspec/changes/hitl-cli-rebuild/` — `proposal.md`, `tasks.md`, `design.md`, `.openspec.yaml`.
+2. `openspec/changes/archive/2026-12-20-hitl-cli-rebuild/` — `proposal.md`, `tasks.md`, `design.md`, `.openspec.yaml`.
 3. Documentation map in OpenSpec `design.md`.
 4. `capture_transitions.py` consolidation targets documented.
 
@@ -865,7 +865,7 @@ Migration phases are **scheduling only**. Implementation authority during migrat
 
 ## Phase 3 — Layered presets: `base` + `edit_full` only
 
-**Scope lock (2026-08-04):** Active layered presets are **only** `base` (`record_overdub`) and `edit_full`. Authority: [`openspec/changes/hitl-cli-rebuild/tasks.md`](../../openspec/changes/hitl-cli-rebuild/tasks.md).
+**Scope lock (2026-08-04):** Active layered presets are **only** `base` (`record_overdub`) and `edit_full`. Authority: [`openspec/changes/archive/2026-12-20-hitl-cli-rebuild/tasks.md`](../../openspec/changes/archive/2026-12-20-hitl-cli-rebuild/tasks.md).
 
 - Stabilize layered `edit_full` (bridge → `legacy_edit_baseline`; Mode B managed capture).
 - Device PASS: `--layered --preset base` and `--layered --preset edit_full`.
@@ -903,7 +903,7 @@ After functional migration and UIP 5.5 gate:
 - Remove empty placeholder modules.
 - Verify ownership table in `HITL_ARCHITECTURE.md` still accurate.
 - **Archive migration artifacts:**
-  - `openspec/changes/hitl-cli-rebuild/` → `openspec/changes/archive/`
+  - `openspec/changes/archive/2026-12-20-hitl-cli-rebuild/` → `openspec/changes/archive/`
   - `docs/Plans/hitl_cli_rebuild_enhancement.md` → `docs/Plans/archive/` (or delete after OpenSpec archive; retain pointer in `HITL_ARCHITECTURE.md` changelog)
 - Update `docs/Runtime/CURRENT_WORK.md` / `PROJECT_STATE.md` — HITL rebuild complete.
 

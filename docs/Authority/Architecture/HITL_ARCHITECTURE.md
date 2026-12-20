@@ -111,7 +111,7 @@ Overdub session pairing prefers typed ST/ODUB stop evidence, then explicit overd
 stop text, with reentry-window text only as a missing-typed-evidence fallback.
 Generic `Reentry released` retires a job, not necessarily the current input
 interval, and is not an overdub boundary. A stop may not cross the next distinct
-machine or human start. [Regression/device evidence](../../../openspec/changes/runtime-working-set-ownership/evidence/2026-10-11-record-return-recovery/HOST_REPORT_REPAIR.md).
+machine or human start. [Regression/device evidence](../../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-11-record-return-recovery/HOST_REPORT_REPAIR.md).
 
 **Content verification** is a separate procedure over the same capture layer:
 dump `record` / `overdub` / `effective`, capture playback, compare inventory. The

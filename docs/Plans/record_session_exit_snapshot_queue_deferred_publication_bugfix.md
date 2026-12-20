@@ -8,8 +8,8 @@ stimulus.
 deferred Record publication with the inline Record stop), reachable only through the production
 Record stop converted by **S4f.17 — common interval and stop admission** and **S4f.21 — Record-stop
 caller migration**.
-**Governing change:** [`runtime-working-set-ownership`](../../openspec/changes/runtime-working-set-ownership/proposal.md).
-**Packet:** [`S4F17-CUTOVER-PACKET.md`](../../openspec/changes/runtime-working-set-ownership/S4F17-CUTOVER-PACKET.md)
+**Governing change:** [`runtime-working-set-ownership`](../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/proposal.md).
+**Packet:** [`S4F17-CUTOVER-PACKET.md`](../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/S4F17-CUTOVER-PACKET.md)
 § "S4f.20 — the deferred Record publication queues the record session-exit snapshot".
 **Decision:** `DEC-094` — a passing pass-commit queues the session-exit publication on every route, and
 the snapshot coverage watermark may not advance over a pass the box did not enumerate.

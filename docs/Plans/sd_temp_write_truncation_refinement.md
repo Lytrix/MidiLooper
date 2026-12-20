@@ -20,7 +20,7 @@ read-only analysis — completed and was device-verified read-only 2026-09-24: i
 either recorded sweep and identified the shrinking count as window-scoped ([DEC-083](../DECISION_LOG.md);
 durable behavior in [`RUNTIME_STORAGE_AND_PERSISTENCE.md`](../Guides/RUNTIME_STORAGE_AND_PERSISTENCE.md#the-on-demand-library-observation)).**
 **Found by:** the `runtime-working-set-ownership` device session
-([ARCHITECTURE-REVIEW § Device session — RWSO-24CAP](../../openspec/changes/runtime-working-set-ownership/ARCHITECTURE-REVIEW.md)),
+([ARCHITECTURE-REVIEW § Device session — RWSO-24CAP](../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/ARCHITECTURE-REVIEW.md)),
 which was blocked by it.
 
 Related decision: **DEC-022** — *Runtime bundle save tail integrity*. DEC-022 found the same class at

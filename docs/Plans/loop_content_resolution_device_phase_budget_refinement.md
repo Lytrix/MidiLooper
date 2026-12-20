@@ -1,7 +1,7 @@
 # Loop content resolution — device phase-budget audit (5.16)
 
 **Status:** Open 2026-08-15 — 5.16c device **PASS** for `prep` [`153920`](../captures/session_20260815_153920.log). 182 ms one-shot gone. 5.7 still open on `idx`/`recon` slices and `DFRAME` gaps.  
-**Change:** `openspec/changes/loop-content-resolution/` (DEC-037 Stage 9)  
+**Change:** `openspec/changes/archive/2026-12-20-loop-content-resolution/` (DEC-037 Stage 9)  
 **Parent:** 5.15 closed — [`loop_content_resolution_span_boundary_index_refinement.md`](loop_content_resolution_span_boundary_index_refinement.md)
 
 **Does not start:** A2, B, `byTick` swap, `resolveState` / checkpoint changes, 5.1 / 5.2, Stage 6, restoring the arm cap.

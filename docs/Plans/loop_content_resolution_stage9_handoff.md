@@ -4,7 +4,7 @@
 **Kind:** handoff  
 **Branch:** `feature/loop-content-resolution` (local; not pushed)  
 **HEAD:** local `feature/loop-content-resolution` — 6D.4 publish landed. Not pushed.  
-**OpenSpec:** [`openspec/changes/loop-content-resolution/`](../../openspec/changes/loop-content-resolution/)  
+**OpenSpec:** [`openspec/changes/archive/2026-12-20-loop-content-resolution/`](../../openspec/changes/archive/2026-12-20-loop-content-resolution/)  
 **Authority:** [DEC-037](../DECISION_LOG.md#dec-037-loop-content-resolution-parallel-prototype)  
 **Plan:** [`loop_event_sourced_resolution_architecture.md`](loop_event_sourced_resolution_architecture.md)  
 **6D:** [`loop_content_resolution_incremental_commit_maintenance_refinement.md`](loop_content_resolution_incremental_commit_maintenance_refinement.md)
@@ -132,7 +132,7 @@ Healthy after-complete `DFRAME` cadence is **~0.968 s**. Consecutive `frameIndex
 
 ## 5.2 PASS — [`180624`](../../captures/session_20260815_180624.log)
 
-**Task:** [`openspec/changes/loop-content-resolution/tasks.md`](../../openspec/changes/loop-content-resolution/tasks.md) item 5.2 **checked**.
+**Task:** [`openspec/changes/archive/2026-12-20-loop-content-resolution/tasks.md`](../../openspec/changes/archive/2026-12-20-loop-content-resolution/tasks.md) item 5.2 **checked**.
 
 Same 139-bar class: `DISP,0,PLAYING,106752` notes **2388**. Scored PLAYING→OVERDUB at 32.312 s after `slice_clean` notes=2388 dirty=0.
 

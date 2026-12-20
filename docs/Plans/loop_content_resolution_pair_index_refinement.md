@@ -1,7 +1,7 @@
 # Loop content resolution — pair index (5.18 design)
 
 **Status:** **5.18 FROZEN** 2026-08-15 — last-wins flat `byNoteId` device PASS [`173842`](../captures/session_20260815_173842.log). `openOnByPitch` retained. Do not flatten `openOnByPitch`. Do not reopen 5.18.  
-**Change:** `openspec/changes/loop-content-resolution/` (DEC-037 Stage 9)  
+**Change:** `openspec/changes/archive/2026-12-20-loop-content-resolution/` (DEC-037 Stage 9)  
 **Parent:** 5.7c **frozen** — [`loop_content_resolution_spans_dframe_gap_refinement.md`](loop_content_resolution_spans_dframe_gap_refinement.md)  
 **Evidence:** [`173842`](../captures/session_20260815_173842.log) `bn=225` `nsort=10003` `tot=7950`. Baseline [`172927`](../captures/session_20260815_172927.log) `bn=5345535`.
 

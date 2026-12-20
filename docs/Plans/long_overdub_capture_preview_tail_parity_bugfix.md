@@ -4,7 +4,7 @@
 **Branch:** `bugfix/long-overdub-display-freeze`  
 **Evidence:** [`session_20260811_013056.log`](../../captures/session_20260811_013056.log)  
 **Parent:** [`long_overdub_display_freeze_bugfix.md`](long_overdub_display_freeze_bugfix.md)  
-**OpenSpec:** [`runtime-derived-representation-heap`](../../openspec/changes/runtime-derived-representation-heap/)
+**OpenSpec:** [`runtime-derived-representation-heap`](../../openspec/changes/archive/2026-12-20-runtime-derived-representation-heap/)
 
 ## Problem
 

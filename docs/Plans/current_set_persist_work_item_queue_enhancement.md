@@ -464,7 +464,7 @@ Empty work queue + no in-flight work → **no SD I/O**.
 
 - Domain admits work — does **not** bump `currentWorkspaceEpoch`
 - **`FinalizeWorkspace`** serialization bumps epoch + writes `workspace.bin`
-- `lastCommittedEpoch` on revision commit COMPLETE only ([`current-workspace/spec.md`](../../openspec/changes/set-revision-persistence/specs/current-workspace/spec.md))
+- `lastCommittedEpoch` on revision commit COMPLETE only ([`current-workspace/spec.md`](../../openspec/changes/archive/2026-12-20-set-revision-persistence/specs/current-workspace/spec.md))
 
 ---
 

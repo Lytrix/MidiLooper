@@ -4,7 +4,7 @@
 **Trigger:** [`session_20260713_134558.log`](../captures/session_20260713_134558.log) — wrap lag, wrong display pairing, notes recorded off playhead  
 **Blocks:** Any change to `Track::capturePhaseTick()` until Phase 2 decision is recorded
 
-**Related:** [`capture_projection_phase_fix`](../../.cursor/plans/capture_projection_phase_fix_05b55c08.plan.md), UIP [`unified_interval_projection_enhancement.md`](unified_interval_projection_enhancement.md), linear storage [`openspec/changes/linear-loop-tick-storage/specs/linear-loop-tick-storage/spec.md`](../../openspec/changes/linear-loop-tick-storage/specs/linear-loop-tick-storage/spec.md)
+**Related:** [`capture_projection_phase_fix`](../../.cursor/plans/capture_projection_phase_fix_05b55c08.plan.md), UIP [`unified_interval_projection_enhancement.md`](unified_interval_projection_enhancement.md), linear storage [`openspec/changes/archive/2026-12-20-linear-loop-tick-storage/specs/linear-loop-tick-storage/spec.md`](../../openspec/changes/archive/2026-12-20-linear-loop-tick-storage/specs/linear-loop-tick-storage/spec.md)
 
 ---
 

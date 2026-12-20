@@ -229,7 +229,7 @@ made an unreproducible "shrinking library" look like loss. Nothing captured a pe
 **Date:** 2026-09-24
 **Owner:** `StorageManager` restore path (`RestoreRequestState`, `LoadLoopJob`, `LoopSlotRestoreQueue`), the blocking drain (`PersistenceSyncDrainBudget` / `PersistenceDrainOutcome`), CLEAR in `MidiButtonActions`
 **Status:** Accepted — implemented and native-verified; device evidence exists for the request lifecycle (Packet B) and for content (A5.2). The **drain-advance device integration (A3.7 shape b) is not yet verified**, so the governing change was archived 2026-09-24 with that clause explicitly **deferred, not passed**, to `runtime-working-set-ownership` S2b.7.
-**Governing change:** `deferred-slot-restore-liveness` (Packets A–D), **archived 2026-09-24** as `2026-09-24-deferred-slot-restore-liveness` with a reduced scope; its two undelivered clauses were transferred to [`runtime-working-set-ownership`](../openspec/changes/runtime-working-set-ownership/tasks.md) as **S2b.7** (drain-driven advancement, bound by `resumable-midi-boundary-playback-maintenance` task 3.3) and **S2b.8** (set-change epoch / external resets, landed 2026-09-24).
+**Governing change:** `deferred-slot-restore-liveness` (Packets A–D), **archived 2026-09-24** as `2026-09-24-deferred-slot-restore-liveness` with a reduced scope; its two undelivered clauses were transferred to [`runtime-working-set-ownership`](../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/tasks.md) as **S2b.7** (drain-driven advancement, bound by `resumable-midi-boundary-playback-maintenance` task 3.3) and **S2b.8** (set-change epoch / external resets, landed 2026-09-24).
 
 ### Context
 
@@ -431,7 +431,7 @@ per-track cardinality changes, an ownerless sealed-range retry path, duplicated 
 and ambiguous composition of stop/switch/start requests.
 
 ### Decision
-Use `openspec/changes/runtime-working-set-ownership/IMPLEMENTATION_CONTRACT.md` as the current contract
+Use `openspec/changes/archive/2026-12-20-runtime-working-set-ownership/IMPLEMENTATION_CONTRACT.md` as the current contract
 for these five points. Boot removal and its Stop-only retry/liveness prerequisites ship in one slice.
 Price per-holder costs at source-derived simultaneous counts, including current roots and overlap.
 On runtime loss/OOM, the existing live CaptureStopJob retains the sealed range and receipts and retries
@@ -465,7 +465,7 @@ uses external placement and declared bounded grains. A general multi-finalizer a
 not authorized by a descriptor-capacity calculation.
 
 ### Related OpenSpec
-[Runtime working-set ownership handoff](../openspec/changes/runtime-working-set-ownership/IMPLEMENTATION_CONTRACT.md).
+[Runtime working-set ownership handoff](../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/IMPLEMENTATION_CONTRACT.md).
 
 ### Migration notes
 S2b pulls forward only the placement/Stop/liveness prerequisites listed in handoff §1. Later S3/S4/S4f
@@ -725,11 +725,11 @@ pool that supports on the order of **four** resident bundles — and the arm cha
 - `Architecture/IntervalProjection.md` carries the readiness contract and the **window-size tunable** (bar-based
   today; 1/16 beat = 12 ticks, 1/32 beat = 6 ticks at 192 PPQN, i.e. 31 ms and 16 ms at 120 BPM), with the three
   coupled effects: resident bytes, achievable switch granularity, publication load.
-- New change `openspec/changes/runtime-working-set-ownership/` (stages S0–S7) with a
-  [`FALSIFICATION.md`](../openspec/changes/runtime-working-set-ownership/FALSIFICATION.md) review: the envelope
+- New change `openspec/changes/archive/2026-12-20-runtime-working-set-ownership/` (stages S0–S7) with a
+  [`FALSIFICATION.md`](../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/FALSIFICATION.md) review: the envelope
   is **N derived** (not 2 per track), the unbudgeted per-sounding-slot root term is removed rather than budgeted,
   finalization is a queue, and 8 tracks today with bank switching to 16 MIDI channels as the target.
-- Instrumentation change `openspec/changes/capture-tier-a-budget-profiles/` keeps a 15–20 minute session inside
+- Instrumentation change `openspec/changes/archive/2026-12-20-capture-tier-a-budget-profiles/` keeps a 15–20 minute session inside
   the 1 MiB capture ring; the measurements above depend on it.
 - The arm-exit fix (`immutable-loop-snapshot-passes` §5.13) stays as a safeguard only.
 
@@ -1588,7 +1588,7 @@ descriptors are retired and **both** session-exit publications are resolved (a s
 `kSessionExitReceiptCapacity = 4`), display/paint routing changes, DEC-067's admission direction,
 and DEC-045's idle publication scheduling.
 
-**References:** `openspec/changes/successor-capture-reentry-unguarding/` tasks 2.3/5.1/5.4/6.2,
+**References:** `openspec/changes/archive/2026-12-20-successor-capture-reentry-unguarding/` tasks 2.3/5.1/5.4/6.2,
 [`CURRENT_WORK.md`](Runtime/CURRENT_WORK.md) § Now implementing, native
 `test_successor_same_interval_transfers_exactly_once`.
 
@@ -1663,7 +1663,7 @@ the deferred-stop grain budget, or the event-horizon ceiling.
 
 **References:** `captures/successor-reentry-19` / `-20` (device denials),
 `captures/successor-reentry-13` / `-14` / `-17` (starts only after `bridge_ready`),
-[`successor-capture-reentry-unguarding`](../openspec/changes/successor-capture-reentry-unguarding/),
+[`successor-capture-reentry-unguarding`](../openspec/changes/archive/2026-12-20-successor-capture-reentry-unguarding/),
 [`CURRENT_WORK.md`](Runtime/CURRENT_WORK.md) § Now implementing item 2.
 
 ## DEC-066 — Per-owner capacity derivation for the stop working set, under the existing ceilings
@@ -1834,8 +1834,8 @@ old-job cleanup isolation or audible readiness. Keep task 2.3 and HITL open.
 Canonical/persistence ownership and SD format are unchanged. No production Track
 caller uses the range cut in this checkpoint.
 
-**References:** [ownership audit and migration](../openspec/changes/resumable-midi-boundary-playback-maintenance/CONTINUOUS-CAPTURE-OWNERSHIP.md),
-[authorized plan](../openspec/changes/resumable-midi-boundary-playback-maintenance/CONTINUOUS-CAPTURE-IMPLEMENTATION-PLAN.md).
+**References:** [ownership audit and migration](../openspec/changes/archive/2026-12-20-resumable-midi-boundary-playback-maintenance/CONTINUOUS-CAPTURE-OWNERSHIP.md),
+[authorized plan](../openspec/changes/archive/2026-12-20-resumable-midi-boundary-playback-maintenance/CONTINUOUS-CAPTURE-IMPLEMENTATION-PLAN.md).
 
 ---
 
@@ -1904,7 +1904,7 @@ four range destinations per track), all slots ready with 8 credits
 
 ### Decision
 
-Implement the [recommended undo publication transaction](../openspec/changes/resumable-midi-boundary-playback-maintenance/UNDO-PUBLICATION-REASSESSMENT.md).
+Implement the [recommended undo publication transaction](../openspec/changes/archive/2026-12-20-resumable-midi-boundary-playback-maintenance/UNDO-PUBLICATION-REASSESSMENT.md).
 Preserve feedback-based oldest-entry trimming: complete each entry's bounded
 final-reference release before rechecking actual memory pressure. Prewarm private
 entry, stack bookkeeping and retirement capacity before accepting capture; charge
@@ -1990,7 +1990,7 @@ order. Parity is measured against the revised reference. Create's existing
 present-ID bookkeeping remains: added nonzero NoteOn identities re-enter the
 sequence's present-ID set after earlier Delete rows.
 
-The [Create reassessment](../openspec/changes/resumable-midi-boundary-playback-maintenance/CREATE-HISTORY-REASSESSMENT.md)
+The [Create reassessment](../openspec/changes/archive/2026-12-20-resumable-midi-boundary-playback-maintenance/CREATE-HISTORY-REASSESSMENT.md)
 contains a native 25-event counterexample and the approved reference patch.
 Task 2.3, production integration, aggregate bounds, and validation/HITL gates
 remain open; semantic approval does not close them.
@@ -2006,7 +2006,7 @@ pass order with the existing stable raw-tick merge. Repeated NoteIds in separate
 passes are resolved independently. Pairing within each pass retains DEC-059.
 The flattened incremental seal path is not the reference for this preparation.
 
-The approved [scope reassessment](../openspec/changes/resumable-midi-boundary-playback-maintenance/COMPANION-SCOPE-REASSESSMENT.md)
+The approved [scope reassessment](../openspec/changes/archive/2026-12-20-resumable-midi-boundary-playback-maintenance/COMPANION-SCOPE-REASSESSMENT.md)
 records Length-overlap and repeated-NoteId Delete counterexamples. Input must
 retain immutable pass membership/order and provenance through application and
 merge; flattened base events alone cannot prove canonical parity. This preserves
@@ -2019,7 +2019,7 @@ MIDI trace validation, and HITL remain open; approval is not evidence of complet
 listed validation/HITL gates remain open.
 
 **OpenSpec:** `resumable-midi-boundary-playback-maintenance`.
-**Evidence:** [companion pairing reassessment](../openspec/changes/resumable-midi-boundary-playback-maintenance/COMPANION-PAIRING-REASSESSMENT.md).
+**Evidence:** [companion pairing reassessment](../openspec/changes/archive/2026-12-20-resumable-midi-boundary-playback-maintenance/COMPANION-PAIRING-REASSESSMENT.md).
 
 ### Decision
 
@@ -2046,8 +2046,8 @@ The approving review itself changed no repository files or firmware behavior.
 | **Status** | Accepted — implementation authorized; evidence gates remain open |
 | **Date** | 2026-09-13 |
 | **OpenSpec** | `resumable-midi-boundary-playback-maintenance` |
-| **Reassessment** | [`ARCHITECTURE-REASSESSMENT.md`](../openspec/changes/resumable-midi-boundary-playback-maintenance/ARCHITECTURE-REASSESSMENT.md) |
-| **Transfer** | [`OWNERSHIP_TRANSFER.md`](../openspec/changes/resumable-midi-boundary-playback-maintenance/OWNERSHIP_TRANSFER.md) |
+| **Reassessment** | [`ARCHITECTURE-REASSESSMENT.md`](../openspec/changes/archive/2026-12-20-resumable-midi-boundary-playback-maintenance/ARCHITECTURE-REASSESSMENT.md) |
+| **Transfer** | [`OWNERSHIP_TRANSFER.md`](../openspec/changes/archive/2026-12-20-resumable-midi-boundary-playback-maintenance/OWNERSHIP_TRANSFER.md) |
 
 ### Decision
 
@@ -2673,7 +2673,7 @@ as the published root catches `playbackRevision`.
 
 **Scope:** `feature/immutable-loop-snapshot-passes`
 
-**Authority:** [`immutable-loop-snapshot-passes`](../openspec/changes/immutable-loop-snapshot-passes/),
+**Authority:** [`immutable-loop-snapshot-passes`](../openspec/changes/archive/2026-12-20-immutable-loop-snapshot-passes/),
 [`INTERNAL_HEAP_AND_EXTERNAL_MEMORY.md`](Guides/INTERNAL_HEAP_AND_EXTERNAL_MEMORY.md).
 
 **Decision:**
@@ -2706,7 +2706,7 @@ gated by the phase architecture and device verification gates.
 
 **Scope:** `feature/immutable-loop-snapshot-passes`
 
-**Authority:** [`immutable-loop-snapshot-passes`](../openspec/changes/immutable-loop-snapshot-passes/),
+**Authority:** [`immutable-loop-snapshot-passes`](../openspec/changes/archive/2026-12-20-immutable-loop-snapshot-passes/),
 [`overdub_wrap_source_snapshot_migration_refinement.md`](Plans/overdub_wrap_source_snapshot_migration_refinement.md),
 and [`ExecutionBounds.md`](Authority/Architecture/ExecutionBounds.md).
 
@@ -2867,7 +2867,7 @@ not reopen the admission design.
 **Status:** Accepted
 **Scope:** `feature/immutable-loop-snapshot-passes`
 **Authority:** [`ExecutionBounds.md`](Authority/Architecture/ExecutionBounds.md) `LoopSnapshotConstruction::step` and session-exit publish,
-[`immutable-loop-snapshot-passes`](../openspec/changes/immutable-loop-snapshot-passes/)
+[`immutable-loop-snapshot-passes`](../openspec/changes/archive/2026-12-20-immutable-loop-snapshot-passes/)
 
 **Context:** After Phase 3 playback began reading the published `LoopSnapshot`,
 overdub stop ran `tryPublishSessionExitSnapshot` on the button path.
@@ -3047,7 +3047,7 @@ still showed first-PLAYING stacked `idle_maint`/snapshot/persist and later
 **Status:** Accepted — design phase
 **Scope:** `feature/immutable-loop-snapshot-passes`, forked from
 `546169f66658b87c54e6166b79eba74628aa3d1e`
-**Authority:** [`immutable-loop-snapshot-passes`](../openspec/changes/immutable-loop-snapshot-passes/),
+**Authority:** [`immutable-loop-snapshot-passes`](../openspec/changes/archive/2026-12-20-immutable-loop-snapshot-passes/),
 [`loop_pass_snapshot_effective_state_refinement.md`](Plans/loop_pass_snapshot_effective_state_refinement.md)
 
 **Context:** The maintained `LoopContentResolution` lifecycle added after the fork
@@ -3152,7 +3152,7 @@ old representation.
 **Amendment (2026-08-25) — formal architecture reassessment approval:**
 
 25. The formal reassessment in
-    [`ARCHITECTURE-REASSESSMENT.md`](../openspec/changes/immutable-loop-snapshot-passes/ARCHITECTURE-REASSESSMENT.md)
+    [`ARCHITECTURE-REASSESSMENT.md`](../openspec/changes/archive/2026-12-20-immutable-loop-snapshot-passes/ARCHITECTURE-REASSESSMENT.md)
     is approved for the design/specification phase. It approves the
     ownership evolution to `Loop` / `LoopPasses` for complete immutable
     `LoopSnapshot` state while retaining existing capture, overlap, NOTE_EDIT
@@ -3160,7 +3160,7 @@ old representation.
     It does not authorize firmware, runtime publication, a physical directory
     choice, or an execution-bound classification.
 
-**References:** [`immutable-loop-snapshot-passes`](../openspec/changes/immutable-loop-snapshot-passes/),
+**References:** [`immutable-loop-snapshot-passes`](../openspec/changes/archive/2026-12-20-immutable-loop-snapshot-passes/),
 [`loop_pass_snapshot_effective_state_refinement.md`](Plans/loop_pass_snapshot_effective_state_refinement.md),
 [`loop_snapshot_pitch_bar_span_index_refinement.md`](Plans/loop_snapshot_pitch_bar_span_index_refinement.md),
 [`timeline-passes`](../openspec/specs/timeline-passes/),
@@ -3407,7 +3407,7 @@ Persist grain is one wrap so wrap-2 can overlap wrap-1 via prepared `resolveStat
 
 ### Related OpenSpec
 
-`openspec/changes/loop-content-resolution/`. Preflight: `openspec/changes/loop-content-resolution/PREFLIGHT-WRAP-COMMIT.md`.
+`openspec/changes/archive/2026-12-20-loop-content-resolution/`. Preflight: `openspec/changes/archive/2026-12-20-loop-content-resolution/PREFLIGHT-WRAP-COMMIT.md`.
 
 ### Migration notes
 
@@ -3421,7 +3421,7 @@ Persist grain is one wrap so wrap-2 can overlap wrap-1 via prepared `resolveStat
 **Status:** Accepted  
 **Owner:** `LoopContentResolution` (new) — effective state/window queries; `LoopPasses` remains content authority; `StorageManager` remains persist owner  
 **Plan:** [`loop_event_sourced_resolution_architecture.md`](Plans/loop_event_sourced_resolution_architecture.md)  
-**OpenSpec:** `openspec/changes/loop-content-resolution/`  
+**OpenSpec:** `openspec/changes/archive/2026-12-20-loop-content-resolution/`  
 **Parent:** [DEC-036](#dec-036-runtime-effective-event-source-for-overdub) (overdub entry without display reconstruction still holds; D1 eager flatten stays withdrawn)  
 **Does not supersede:** DEC-016 four-layer model; DEC-035 content-only persist; DEC-036 overdub-entry contract; DEC-031/032 overlap semantics
 
@@ -3666,7 +3666,7 @@ Not a new DEC. Prepared LCR is not late at the overdub button. `Track::processDe
 
 **6D is not capability letter C** and is **not** “LCR is now always live.” It is DEC-037 capability **B** for the overdub query. `openOnByPitch` stays a pairing-time LIFO stack. Checkpoints, `byNoteId`, edits, and undo are later 6D slices, not 6D.1.
 
-**Gate before firmware:** native 6D.1 **FAIL** (one-vector sort/merge tracks H). **6D.2/6D.3 native PASS** (split history+delta; repeated overdubs track accumulated Δ, not H). **Production architecture gate posted 2026-08-15 — not approved.** Formal trigger: restamping `preparedWindowReady` after a PLAYING overdub commit. 6.0 vs commit-site sort is the approval pin. Preflight: `openspec/changes/loop-content-resolution/PREFLIGHT.md`. Production architecture stays untouched until that approval. `< 3 ms` is consume of already-prepared state ([`045556`](../captures/session_20260814_045556.log) 2214 µs copy), not a promise that switching to LCR is 2.2 ms.
+**Gate before firmware:** native 6D.1 **FAIL** (one-vector sort/merge tracks H). **6D.2/6D.3 native PASS** (split history+delta; repeated overdubs track accumulated Δ, not H). **Production architecture gate posted 2026-08-15 — not approved.** Formal trigger: restamping `preparedWindowReady` after a PLAYING overdub commit. 6.0 vs commit-site sort is the approval pin. Preflight: `openspec/changes/archive/2026-12-20-loop-content-resolution/PREFLIGHT.md`. Production architecture stays untouched until that approval. `< 3 ms` is consume of already-prepared state ([`045556`](../captures/session_20260814_045556.log) 2214 µs copy), not a promise that switching to LCR is 2.2 ms.
 
 **6.0 approved reading 2026-08-15:** overdub **button / source-view open** must not construct, sort, checkpoint, or resolve LCR. Bounded delta sort + restamp may run at `finalizeCommitSideEffects` after a committed `OverdubPass` when a prepared index already exists. A prepared index may become valid through that commit-site update, not exclusively through STOPPED `deviceGateComplete`. **6D.4 landed** (`publishPreparedOverdubPass`, session `delta`). Not all of LCR incrementally live.
 
@@ -3748,7 +3748,7 @@ Not a new DEC. Executes the naming phase of [`overdub_participant_loop_content_a
 
 ### Related OpenSpec
 
-`openspec/changes/loop-content-resolution/` (producer). Editor hydrate is a separate work path: [`note_edit_hydrate_enhancement.md`](Plans/note_edit_hydrate_enhancement.md). Playback gather is a separate work path: [`playback_gather_lcr_consume_enhancement.md`](Plans/playback_gather_lcr_consume_enhancement.md). DEC-036 change `loop-effective-event-source` remains for Layer D 3b closeout; D3/D4 stay out of that change.
+`openspec/changes/archive/2026-12-20-loop-content-resolution/` (producer). Editor hydrate is a separate work path: [`note_edit_hydrate_enhancement.md`](Plans/note_edit_hydrate_enhancement.md). Playback gather is a separate work path: [`playback_gather_lcr_consume_enhancement.md`](Plans/playback_gather_lcr_consume_enhancement.md). DEC-036 change `loop-effective-event-source` remains for Layer D 3b closeout; D3/D4 stay out of that change.
 
 ### Migration notes
 
@@ -4089,7 +4089,7 @@ Architecture checkpoint: ownership and state transitions change — not a stop-p
 
 ### Related OpenSpec
 
-[`openspec/changes/continuous-runtime-persistence/`](../../openspec/changes/continuous-runtime-persistence/)
+[`openspec/changes/archive/2026-12-20-continuous-runtime-persistence/`](../../openspec/changes/archive/2026-12-20-continuous-runtime-persistence/)
 
 ### Migration notes
 
@@ -4108,7 +4108,7 @@ Supersedes persistence starvation workarounds on `runtime-derived-representation
 **Decision:**
 
 1. **Split current set restore from SD** into two steps: (a) load current set bundle (transport + slot metadata + undo metadata), (b) restore loop slot payloads from `slots/loop_TT_SS.bin`.
-2. At boot, queue **every** track/slot with a verified SD loop payload (up to 64) into `processDeferredLoopSlotRestore`; **priority orders restore only** — admission does not depend on playback layer or saved index flags. *(Amended 2026-07-09 — [`slot-performance-interaction`](../openspec/changes/slot-performance-interaction/) D21; was: enabled/active/selected only.)*
+2. At boot, queue **every** track/slot with a verified SD loop payload (up to 64) into `processDeferredLoopSlotRestore`; **priority orders restore only** — admission does not depend on playback layer or saved index flags. *(Amended 2026-07-09 — [`slot-performance-interaction`](../openspec/changes/archive/2026-12-20-slot-performance-interaction/) D21; was: enabled/active/selected only.)*
 3. At boot, read undo stack **metadata** only (`readGlobalUndoStackMetadataFromFile`); hydrate snapshot bodies per track in idle (`processDeferredUndoSnapshots`) or before first undo.
 4. Emit `#CAP,BOOT,ram1,...` after restore; extend `stabilizeBootMemoryAfterLoad` to trim undo when heap or pool free is below reserve.
 
@@ -4117,14 +4117,14 @@ Supersedes persistence starvation workarounds on `runtime-derived-representation
 - Supersedes workspace-session-persistence non-goal “all 8×8 at boot” for stack safety.
 - Play entry uses `loop.midiEvents()` in `ensurePlaybackWindowBuilt`; transport start skips `updateAllTracks(0)` when no capture is pending.
 
-**References:** DEC-019, [`m5_sd_load_extmem_routing_handoff.md`](Plans/m5_sd_load_extmem_routing_handoff.md), `loadCurrentSetBundleAndActiveLoopSlots`. **Amendment:** DEC-025, [`slot-performance-interaction`](../openspec/changes/slot-performance-interaction/) D21.
+**References:** DEC-019, [`m5_sd_load_extmem_routing_handoff.md`](Plans/m5_sd_load_extmem_routing_handoff.md), `loadCurrentSetBundleAndActiveLoopSlots`. **Amendment:** DEC-025, [`slot-performance-interaction`](../openspec/changes/archive/2026-12-20-slot-performance-interaction/) D21.
 
 ---
 
 ## DEC-025 — Split focus: playing / preview / pending
 
 **Date:** 2026-07-09  
-**Owner:** [`slot-performance-interaction`](../openspec/changes/slot-performance-interaction/) (D18–D21)  
+**Owner:** [`slot-performance-interaction`](../openspec/changes/archive/2026-12-20-slot-performance-interaction/) (D18–D21)  
 **Status:** Accepted
 
 **Context:** While transport runs, slot UI mixed preview (piano roll, edit) with playing (audible MIDI, bar/16th LEDs). Boot admission for deferred restore still filtered non-active slots (DEC-021 pre-amendment).
@@ -4137,7 +4137,7 @@ Supersedes persistence starvation workarounds on `runtime-derived-representation
 4. **Display:** preview playhead at destination `loopStartTick`, flashing until playing catches up; **LED phase** stays on playing slot.
 5. **`slotHasLoopContent`:** true when RAM has data or SD has verified payload.
 
-**References:** [`slot-performance-interaction/design.md`](../openspec/changes/slot-performance-interaction/design.md) D18–D21, DEC-021 amendment.
+**References:** [`slot-performance-interaction/design.md`](../openspec/changes/archive/2026-12-20-slot-performance-interaction/design.md) D18–D21, DEC-021 amendment.
 
 ---
 
@@ -4160,7 +4160,7 @@ Supersedes persistence starvation workarounds on `runtime-derived-representation
 - Spec delta ADDED scenarios under `internal-heap-external-memory-routing` (marked spike).
 - Implementation tasks tracked in `tasks.md` § M5.
 
-**References:** DEC-016, DEC-018, [`spike_sd_load_extmem_routing.md`](../../openspec/changes/runtime-derived-representation-heap/spike_sd_load_extmem_routing.md), [`64bar_regression_commit_analysis_enhancement.md`](Plans/64bar_regression_commit_analysis_enhancement.md).
+**References:** DEC-016, DEC-018, [`spike_sd_load_extmem_routing.md`](../../openspec/changes/archive/2026-12-20-runtime-derived-representation-heap/spike_sd_load_extmem_routing.md), [`64bar_regression_commit_analysis_enhancement.md`](Plans/64bar_regression_commit_analysis_enhancement.md).
 
 ---
 
@@ -4185,7 +4185,7 @@ Supersedes persistence starvation workarounds on `runtime-derived-representation
 - [`docs/Plans/64bar_regression_commit_analysis_enhancement.md`](Plans/64bar_regression_commit_analysis_enhancement.md) links to the OpenSpec change.
 - User-local Cursor plans marked superseded (not deleted).
 
-**References:** DEC-016, DEC-017, commit `cdd9c2b`, [`openspec/changes/runtime-derived-representation-heap/`](../../openspec/changes/runtime-derived-representation-heap/).
+**References:** DEC-016, DEC-017, commit `cdd9c2b`, [`openspec/changes/archive/2026-12-20-runtime-derived-representation-heap/`](../../openspec/changes/archive/2026-12-20-runtime-derived-representation-heap/).
 
 ---
 
@@ -4239,7 +4239,7 @@ Supersedes persistence starvation workarounds on `runtime-derived-representation
 - Future features (clip launch, multi-window, LTS) add a representation, an interval source, or a consumer — not parallel cache systems.
 - Code rename (`VisualCache` → representation naming) is deferred; docs use architecture terms with brownfield mapping table in [DerivedViews.md](Authority/Architecture/DerivedViews.md).
 
-**References:** DEC-015, [unified-interval-projection/design.md](../openspec/changes/unified-interval-projection/design.md), [overdub_start_64bar_playing_window_regression_bugfix.md](Plans/overdub_start_64bar_playing_window_regression_bugfix.md).
+**References:** DEC-015, [unified-interval-projection/design.md](../openspec/changes/archive/2026-12-20-unified-interval-projection/design.md), [overdub_start_64bar_playing_window_regression_bugfix.md](Plans/overdub_start_64bar_playing_window_regression_bugfix.md).
 
 ---
 
@@ -4261,7 +4261,7 @@ Supersedes persistence starvation workarounds on `runtime-derived-representation
 
 **Consequences:** Phases 2–5 migrate consumers to supply `ProjectionContext` only; overlap pipeline blocked until Phase 5 HITL. Native gate: `test_interval_projection`.
 
-**References:** `openspec/changes/unified-interval-projection/`, DEC-013 linear storage.
+**References:** `openspec/changes/archive/2026-12-20-unified-interval-projection/`, DEC-013 linear storage.
 
 ---
 
@@ -4310,7 +4310,7 @@ Loop MIDI storage mixed modulo ticks, wrap-pair geometry, and projection — cau
 ### Consequences
 
 - `validateAndCleanupMidiEvents` logs canonical failures and performs orphan removal only (no synth loop-end insert on idle).
-- OpenSpec: `openspec/changes/linear-loop-tick-storage/`.
+- OpenSpec: `openspec/changes/archive/2026-12-20-linear-loop-tick-storage/`.
 
 ---
 
@@ -5344,7 +5344,7 @@ meaning of an accepted interaction, even when old diagnostics use denial vocabul
 
 ### Related OpenSpec
 
-[Response-driven HITL acceptance](../openspec/changes/response-driven-hitl-acceptance/design.md),
+[Response-driven HITL acceptance](../openspec/changes/archive/2026-12-20-response-driven-hitl-acceptance/design.md),
 a prerequisite of S4f.13 — accepted-sequence acceptance in `runtime-working-set-ownership`.
 
 ### Migration notes
@@ -5406,7 +5406,7 @@ exemptions. The contract's per-slice fixture/bounds gates precede firmware behav
 
 ### Related OpenSpec
 
-[Shared capture finalization contract](../openspec/changes/runtime-working-set-ownership/SHARED-CAPTURE-FINALIZATION.md),
+[Shared capture finalization contract](../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/SHARED-CAPTURE-FINALIZATION.md),
 runtime design Revision 25 and S4f.15–S4f.22; `response-driven-hitl-acceptance` remains the harness dependency.
 
 ### Migration notes
@@ -5421,7 +5421,7 @@ acceptance is implied, and no data operation is authorized by this record.
 **Date:** 2026-09-29
 **Status:** Accepted — implemented and native-verified (fixture red-proved by removing the queued call); build verified; no device run in this slice
 **Owner:** `Track::stepDeferredRecordPublication` (deferred Record route) → `Loop::queueSessionExitSnapshot` (publication owner)
-**Governing change:** [`runtime-working-set-ownership`](../openspec/changes/runtime-working-set-ownership/proposal.md) — S4f.20 parity of the deferred Record publication; parent plan [`record_session_exit_snapshot_queue_deferred_publication_bugfix.md`](../docs/Plans/record_session_exit_snapshot_queue_deferred_publication_bugfix.md)
+**Governing change:** [`runtime-working-set-ownership`](../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/proposal.md) — S4f.20 parity of the deferred Record publication; parent plan [`record_session_exit_snapshot_queue_deferred_publication_bugfix.md`](../docs/Plans/record_session_exit_snapshot_queue_deferred_publication_bugfix.md)
 
 ### Context
 
@@ -5490,7 +5490,7 @@ snapshot publication consumers (`queueSessionExitSnapshot`, DEC-073 coverage); n
 
 ### Related OpenSpec
 
-[`runtime-working-set-ownership`](../openspec/changes/runtime-working-set-ownership/proposal.md) — S4f.17/S4f.20/S4f.21
+[`runtime-working-set-ownership`](../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/proposal.md) — S4f.17/S4f.20/S4f.21
 and the cutover packet's slice record; [`record_stop_snapshot_publication_gap_display_bugfix.md`](../docs/Plans/record_stop_snapshot_publication_gap_display_bugfix.md)
 RC1 gains the queue-call-site requirement its design assumed.
 
@@ -5506,7 +5506,7 @@ separate, approval-gated step: its signature is already readable in the stored r
 **Date:** 2026-09-30
 **Status:** Accepted — implemented, native verified (fixture red-proved, seven mutations); firmware build verified; device A/B on the clean-stop route verified. Not committed yet.
 **Owner:** `Track::processDeferredOverdubStopGrain` (handoff + `prepareDeferredOverdubUndoEntryFromReceipt`) → `TrackPreparedStopCommit::advanceAtomicTransfer*`/`commitSupersededCausalBase` (publication) → `TrackUndoPublication` (protected transaction) → `Loop::gatherSessionExitReceiptUndoIdentities` (identity source)
-**Governing change:** [`runtime-working-set-ownership`](../openspec/changes/runtime-working-set-ownership/proposal.md) — S4f.17 stop admission; parent plan [`overdub_stop_undo_level_short_route_bugfix.md`](../docs/Plans/overdub_stop_undo_level_short_route_bugfix.md)
+**Governing change:** [`runtime-working-set-ownership`](../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/proposal.md) — S4f.17 stop admission; parent plan [`overdub_stop_undo_level_short_route_bugfix.md`](../docs/Plans/overdub_stop_undo_level_short_route_bugfix.md)
 
 ### Context
 
@@ -5569,7 +5569,7 @@ refuses to start) — clearing it with two `stop` messages and a ~6 s wait prece
 
 ### Related OpenSpec
 
-[`runtime-working-set-ownership`](../openspec/changes/runtime-working-set-ownership/proposal.md) — S4f.17 stop
+[`runtime-working-set-ownership`](../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/proposal.md) — S4f.17 stop
 admission and the cutover packet's slice record; DEC-063 (one publication boundary), DEC-068 (the interval's own
 session-exit receipt), DEC-088 (the post-reboot content reconstruction that used to be the only witness).
 
@@ -5786,7 +5786,7 @@ at HEAD (`git f63d5a02`) — and the durable docs that carried the old reachabil
 native fixtures remain S4.1's behaviour acceptance; today's HEAD runs' *baseline* verdicts were non-PASS for
 unrelated, named reasons, and are recorded as such rather than smoothed over. No firmware, SD or content change
 beyond the authorized scoped clear of the base preset's own target (track 5 slot 1). Evidence:
-[`openspec/changes/runtime-working-set-ownership/evidence/2026-10-01-s41-lease-release/EVIDENCE.md`](openspec/changes/runtime-working-set-ownership/evidence/2026-10-01-s41-lease-release/EVIDENCE.md);
+[`openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-01-s41-lease-release/EVIDENCE.md`](openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-01-s41-lease-release/EVIDENCE.md);
 record: `ARCHITECTURE-REVIEW.md` § "S4.1 device leg — the working-set lease release row, observed".
 Gates: `test_lease_release` 13/13, `test_managed_record_drain` 23/23 (two new, mutation red-proved),
 `test_retention_probe` 43/43, host sweep 1,086 tests with the stashed baseline's own failing set and
@@ -5840,7 +5840,7 @@ Fixtures: the tightened `test_a_declared_envelope_breach_is_reported_and_does_no
 dropped; finalizing holders excluded, which is how the two candidate corrections are discriminated; the census
 made to allocate) with byte-identical restores. Focused suite 31/31; full native 2,646 cases / 2,639 succeeded /
 7 skipped / 0 failed; `teensy41-capture-serial` SUCCESS with the RAM1 line unchanged. Record:
-`openspec/changes/runtime-working-set-ownership/ARCHITECTURE-REVIEW.md` § "S4.4 — the declared cap policy".
+`openspec/changes/archive/2026-12-20-runtime-working-set-ownership/ARCHITECTURE-REVIEW.md` § "S4.4 — the declared cap policy".
 
 ## DEC-101 — The switch lane gets its own acceptance surface, and the play branch is lifted for it
 
@@ -5886,7 +5886,7 @@ during the finalization), which is recorded rather than presented as a guard. Th
 `Track::ensurePlaybackMergedEventsForSlot`, is now reachable natively — the surface S4b.6/S4b.7 change next.
 Focused suite 34/34; full native 2,649 cases / 2,642 succeeded / 7 skipped / 0 failed; `teensy41-capture-serial`
 SUCCESS with an unchanged firmware hex and RAM1 line. Record:
-`openspec/changes/runtime-working-set-ownership/ARCHITECTURE-REVIEW.md` § "S4b.1 — the switch lane's acceptance
+`openspec/changes/archive/2026-12-20-runtime-working-set-ownership/ARCHITECTURE-REVIEW.md` § "S4b.1 — the switch lane's acceptance
 surface".
 
 ## DEC-102 — A switch's inbound occupancy has one off-clock owner, and the commit binds to it without taking it
@@ -5941,7 +5941,7 @@ no passing fixture — measured `ready=0 occ=1 pending=1` after provisioning —
 no dead switch" clause stays owed with its reason named; the device leg for this shape is S4b.8 and is unrun; and
 the provisioning ordering "after the predecessor's finalization retires" is the S4b.2 stage's question, left
 unchanged here. Focused suite 36/36; full native 2,651 cases / 2,644 succeeded / 7 skipped / 0 failed. Record:
-`openspec/changes/runtime-working-set-ownership/ARCHITECTURE-REVIEW.md` § "S4b.6/S4b.7 — the occupancy the switch
+`openspec/changes/archive/2026-12-20-runtime-working-set-ownership/ARCHITECTURE-REVIEW.md` § "S4b.6/S4b.7 — the occupancy the switch
 binds to, and who provides it".
 
 ## DEC-103 — The switch's provisioning vehicle is the contract's `SlotProvision` turn, not a reuse of the deferred prewarm request
@@ -5996,7 +5996,7 @@ discharge path — the published-root fixture owed for the demoted-target hold (
 age/bound") is not implemented; a still-pending switch after provisioning is not yet reported with an age.
 RAM1: `code 391,288 / padding 1,928 / locals 34,880` (floor 840) — ITCM returns to the pre-slice value because the
 new turn is `FLASHMEM`, and FLASH code grows by 120 B. Record:
-`openspec/changes/runtime-working-set-ownership/ARCHITECTURE-REVIEW.md` § "S4b.7 — the provisioning turn the
+`openspec/changes/archive/2026-12-20-runtime-working-set-ownership/ARCHITECTURE-REVIEW.md` § "S4b.7 — the provisioning turn the
 contract named".
 
 ## DEC-104 — The long-loop pending hold is bounded, and its terminal is a report rather than a decision
@@ -6052,7 +6052,7 @@ native 2,655 cases / 2,648 succeeded / 7 skipped / 0 failed; `teensy41-capture-s
 existing padding, so the whole slice costs **no RAM1 variable**. **Recorded, not claimed:** the terminal has no
 device observation yet (no HITL leg drives a demoted target's switch, and nothing under `scripts/` parses this
 row), and the bound is chosen from the two known waits rather than from a device measurement of the hold's
-distribution. Record: `openspec/changes/runtime-working-set-ownership/ARCHITECTURE-REVIEW.md` § "S4b.7 — the
+distribution. Record: `openspec/changes/archive/2026-12-20-runtime-working-set-ownership/ARCHITECTURE-REVIEW.md` § "S4b.7 — the
 demoted target, the published root, and the bounded hold".
 
 ## DEC-105 — One active-slot write authority: a guarded entry point over a non-re-entrant commit point, and one cancel for the trio
@@ -6106,7 +6106,7 @@ SUCCESS with RAM1 `code 391,416 + padding 1,800 / locals 34,880` (floor 840; ITC
 **whole** full native suite green, so that contract-mandated term has no fixture yet; the reproducer (an
 accepted-but-unexecuted interaction beside a direct write, which must route through the capture switch rather
 than move the slot) is the named next step, and this record says so instead of implying it is covered. Record:
-`openspec/changes/runtime-working-set-ownership/ARCHITECTURE-REVIEW.md` § "S4b.5 — one active-slot write
+`openspec/changes/archive/2026-12-20-runtime-working-set-ownership/ARCHITECTURE-REVIEW.md` § "S4b.5 — one active-slot write
 authority, and the cancel that owns the trio".
 
 **Discharged 2026-10-01 (test-only; firmware hex byte-identical).** That gap is closed by
@@ -6157,7 +6157,7 @@ stolen" fixtures. Focused suite 41/41; full native 2,658 cases / 2,651 succeeded
 `teensy41-capture-serial` SUCCESS with a **byte-identical** firmware hex (`cdab16f4…`), since this slice changes
 no firmware. Remaining in S4b.2's spirit, recorded for the architect: the lease question above, and the
 `TransferOverlap` budget term's exact accounting. Record:
-`openspec/changes/runtime-working-set-ownership/ARCHITECTURE-REVIEW.md` § "S4b.2 — the inbound is provisioned
+`openspec/changes/archive/2026-12-20-runtime-working-set-ownership/ARCHITECTURE-REVIEW.md` § "S4b.2 — the inbound is provisioned
 before the outbound retires, and the overlap is measured".
 
 ## DEC-107 — The S4f.19 retirement wait is bounded: a frozen-window build no writer can advance must not park the record job
@@ -6290,7 +6290,7 @@ is safe. DEC-108 — windowed publication's fault/last-resort policies and the e
 remain intact and are tested separately; this is not a new firmware failure policy.
 
 ### Related OpenSpec
-- [Runtime continuity requirement](../openspec/changes/runtime-working-set-ownership/specs/runtime-working-set-ownership/spec.md#requirement-continuous-runtime-operation-has-one-end-to-end-acceptance-contract)
+- [Runtime continuity requirement](../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/specs/runtime-working-set-ownership/spec.md#requirement-continuous-runtime-operation-has-one-end-to-end-acceptance-contract)
 - [Windowed contribution and undo/redo requirements](../openspec/changes/windowed-playback-generation/specs/windowed-playback-generation/spec.md#requirement-windowed-publication-contributes-to-the-runtime-continuity-contract)
 
 ### Migration notes
@@ -6359,7 +6359,7 @@ Debug/HITL evidence: `MIDI: Clear removed persisted slot N payload (…)`.
 
 ### Related OpenSpec
 S4.5 — accepted-sequence acceptance (`runtime-working-set-ownership`); evidence and the remaining
-content-parity item: [`evidence/2026-10-02-s45-preparation/FIX.md`](../openspec/changes/runtime-working-set-ownership/evidence/2026-10-02-s45-preparation/FIX.md).
+content-parity item: [`evidence/2026-10-02-s45-preparation/FIX.md`](../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-02-s45-preparation/FIX.md).
 
 ### Migration notes
 No format change: the payload file simply becomes absent for contentless slots, and a slot that has content
@@ -6419,7 +6419,7 @@ breaks the streak and is preserved, not absorbed. No pass may be inferred from r
 ### Related OpenSpec
 S4.5 — accepted-sequence acceptance and S4f.22 — HITL integration gates
 (`runtime-working-set-ownership`); evidence
-[`evidence/2026-10-02-s45-preparation/FIX.md`](../openspec/changes/runtime-working-set-ownership/evidence/2026-10-02-s45-preparation/FIX.md).
+[`evidence/2026-10-02-s45-preparation/FIX.md`](../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-02-s45-preparation/FIX.md).
 
 ### Migration notes
 None. The oracle's classification already behaved this way (pinned by `test_start_after_release_does_not_prove_overlap`
@@ -6500,7 +6500,7 @@ green: `test_retention_probe` **43/43**, accepted-sequence **185/185**, scenario
 ### Related OpenSpec
 S4.5 — accepted-sequence acceptance (`runtime-working-set-ownership`); the guide's expected-residual list gains the
 resolved Hide/Shorten class. Evidence
-[`evidence/2026-10-02-s45-preparation/FIX.md`](../openspec/changes/runtime-working-set-ownership/evidence/2026-10-02-s45-preparation/FIX.md).
+[`evidence/2026-10-02-s45-preparation/FIX.md`](../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-02-s45-preparation/FIX.md).
 
 ### Migration notes
 None for the device. Host readers that consume the mixed report see one new field (`deductions`) and keep the old ones;
@@ -6704,7 +6704,7 @@ Extend the **existing** `Track`/`LoopPlaybackRuntime` playback owner and fixed v
 
 ### Related OpenSpec and migration notes
 
-[`windowed-playback-generation`](../openspec/changes/windowed-playback-generation/) owns the playback builder/reader migration, source-specific adapters, role transitions, parity and timing gates; [`runtime-working-set-ownership`](../openspec/changes/runtime-working-set-ownership/) owns active-role lease scaling and end-to-end continuity under contention. The companion [`architecture reassessment`](../openspec/changes/windowed-playback-generation/ARCHITECTURE-REASSESSMENT.md) records the changed scope. Use fixture-first slices: freeze identical ordered MIDI/ledger traces for short and long loops, Record return, overdub, layered/jam and NOTE_EDIT (including preview undo/exit); migrate source adapters and one reader through production entry/owner/edge; prove clock/tempo/phase deadlines and RAM1/PSRAM/LoopPool envelope on device; only then retire old pair/fixed/merged/paged **reader branches**, keeping a cold parity oracle. Temporary adapters must have one owner and an explicit removal trigger. The prior 3.7a production integration and 3.7c first-window code are transitional evidence, not proof that this target has shipped. **No task checkbox, bound-class reclassification, device acceptance or fallback removal is conferred by this decision.**
+[`windowed-playback-generation`](../openspec/changes/windowed-playback-generation/) owns the playback builder/reader migration, source-specific adapters, role transitions, parity and timing gates; [`runtime-working-set-ownership`](../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/) owns active-role lease scaling and end-to-end continuity under contention. The companion [`architecture reassessment`](../openspec/changes/windowed-playback-generation/ARCHITECTURE-REASSESSMENT.md) records the changed scope. Use fixture-first slices: freeze identical ordered MIDI/ledger traces for short and long loops, Record return, overdub, layered/jam and NOTE_EDIT (including preview undo/exit); migrate source adapters and one reader through production entry/owner/edge; prove clock/tempo/phase deadlines and RAM1/PSRAM/LoopPool envelope on device; only then retire old pair/fixed/merged/paged **reader branches**, keeping a cold parity oracle. Temporary adapters must have one owner and an explicit removal trigger. The prior 3.7a production integration and 3.7c first-window code are transitional evidence, not proof that this target has shipped. **No task checkbox, bound-class reclassification, device acceptance or fallback removal is conferred by this decision.**
 
 ---
 
@@ -6720,7 +6720,7 @@ I2 — envelope declaration recorded the limits and workload, but its duplicated
 
 ### Decision
 
-1. **One current detailed timing table:** [`DECLARED-LIMITS.md` §2](../openspec/changes/runtime-working-set-ownership/evidence/2026-10-11-s75a-continuity-envelope/DECLARED-LIMITS.md) owns the metric, measurement/status and unchanged numerical choice for each row. Historical proposal tables are superseded, not silently reused as qualification oracles.
+1. **One current detailed timing table:** [`DECLARED-LIMITS.md` §2](../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-11-s75a-continuity-envelope/DECLARED-LIMITS.md) owns the metric, measurement/status and unchanged numerical choice for each row. Historical proposal tables are superseded, not silently reused as qualification oracles.
 2. **Combined input cycle:** previous entry → next entry, `C_i = D_i + G_(i+1)`, not physical arrival-to-capture latency. The criterion is **p99 ≤ 6,250 µs per nominal five-second window**, normal target **p99 ≤ 2,000 µs**, with **100 cycle samples** minimum; the recorded component diagnostic floor remains **100 samples per channel**. This is statistical service quality, not an absolute maximum. The **12,500 µs** provisional ceiling is withdrawn. The 2,000 µs target was informed by **gap-only** observations, not measured combined cycles.
 3. **Marginal p99s do not bound combined p99.** `p99(gap) + p99(input)` can cover only98% of cycles. Combined input p99 is **UNMEASURED** pending a direct cycle histogram; no per-event pair logging is necessary. The former7normal/4operating/3exception score and its6,654/14,078/25,086µs proxy sums are withdrawn as combined-cycle classifications.
 4. **Input-only exceptions remain visible and scoped.** Report input maximum, frequency, image/workload/window, owning component and authorized mitigate/accept decision. A p99 violation remains **over-limit**, even if accepted. No input exception waives hard output/deadline bounds, content refusal/loss/parity, fault/latch, second missed traversal, unintended silence or involuntary recovery. A/B may support attribution, not prove causality automatically or accept an exception by itself.
@@ -6748,10 +6748,10 @@ The numerical/workload decision is recorded; **qualification is not complete**. 
 
 ### References
 
-- [`DECLARED-LIMITS.md`](../openspec/changes/runtime-working-set-ownership/evidence/2026-10-11-s75a-continuity-envelope/DECLARED-LIMITS.md) — current table, scoped oracle, retained historical discussion and corrected observations.
-- [`HOLDER-RESERVE-COMPETITOR-BUDGET.md`](../openspec/changes/runtime-working-set-ownership/evidence/2026-10-11-s75a-continuity-envelope/HOLDER-RESERVE-COMPETITOR-BUDGET.md) — specific active-set approval, full holder counts and incomplete budget proof.
-- [`TABLE-CORRECTION.md`](../openspec/changes/runtime-working-set-ownership/evidence/2026-10-11-s75a-continuity-envelope/TABLE-CORRECTION.md) — correction scope, regression oracle and verification record.
-- [`LIMITS-AND-ORACLE-PROPOSAL.md`](../openspec/changes/runtime-working-set-ownership/evidence/2026-10-11-s75a-continuity-envelope/LIMITS-AND-ORACLE-PROPOSAL.md) — historical superseded proposal, not the current scoring oracle.
+- [`DECLARED-LIMITS.md`](../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-11-s75a-continuity-envelope/DECLARED-LIMITS.md) — current table, scoped oracle, retained historical discussion and corrected observations.
+- [`HOLDER-RESERVE-COMPETITOR-BUDGET.md`](../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-11-s75a-continuity-envelope/HOLDER-RESERVE-COMPETITOR-BUDGET.md) — specific active-set approval, full holder counts and incomplete budget proof.
+- [`TABLE-CORRECTION.md`](../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-11-s75a-continuity-envelope/TABLE-CORRECTION.md) — correction scope, regression oracle and verification record.
+- [`LIMITS-AND-ORACLE-PROPOSAL.md`](../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-11-s75a-continuity-envelope/LIMITS-AND-ORACLE-PROPOSAL.md) — historical superseded proposal, not the current scoring oracle.
 - DEC-100 — reported envelope; DEC-108 — window scheduling/clock assumptions; DEC-043 — execution-bound classification.
 
 ---
@@ -6781,7 +6781,7 @@ StorageLoopIoBodyFormatV1, RevisionCommit, existing native storage fixtures; Exe
 
 ### Related OpenSpec / migration
 
-set-revision-persistence — immutable packed revision / same deferred FSM. No SD migration/new Manager/new queue. [I4 — execution packet](../openspec/changes/runtime-working-set-ownership/evidence/2026-10-12-i4-ui-storage/SERIALIZER-OPTIMIZATION.md).
+set-revision-persistence — immutable packed revision / same deferred FSM. No SD migration/new Manager/new queue. [I4 — execution packet](../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-12-i4-ui-storage/SERIALIZER-OPTIMIZATION.md).
 
 ### Hardware observation (2026-10-12)
 
@@ -6790,7 +6790,7 @@ shapes/152bars/256129payloadbytes matchreference02; Save44.656534→14.862218s,
 3.0047×faster/66.7188%elapsedreduction, exactS0001_v0002/live+drainedoracle/two-drainsPASS.
 Owner confirms responsive visiblecompletion andacceptablewait. No change to this
 decision's budgets/caps/source/format; no general deadline, fullhardwarebyteparity
-or broaderI4acceptance inferred. [I4 — hardware evidence](../openspec/changes/runtime-working-set-ownership/evidence/2026-10-12-i4-ui-storage/OPTIMIZED-HARDWARE.md).
+or broaderI4acceptance inferred. [I4 — hardware evidence](../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-12-i4-ui-storage/OPTIMIZED-HARDWARE.md).
 
 ## DEC-119 — Request-only live overlay observation
 
@@ -6822,12 +6822,12 @@ Capture-only live command/emitter; read-only capture broker allowlist; managed q
 No autonomous USB telemetry or ring fallback for this response. Missing/duplicate/malformed/stale/wrong snapshots refuse; never fabricate CAP receipts. No change to persistence/undo/navigation or broad serial timing claims. Hardware pixels/USB timing/load acceptance require separate pinned-image qualification.
 
 ### Related OpenSpec
-load-save-overlay-display-regression tasks6.2–6.4 remain open; local observation prerequisite only. [Execution and verification](../openspec/changes/runtime-working-set-ownership/evidence/2026-10-12-i4-ui-storage/PLAYING-OBSERVATION-FIX.md).
+load-save-overlay-display-regression tasks6.2–6.4 remain open; local observation prerequisite only. [Execution and verification](../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-12-i4-ui-storage/PLAYING-OBSERVATION-FIX.md).
 
 ### Migration notes
 No SD/content migration. Current installedcdfe4b51 lacks this command; new host guard refuses before gestures on that image. Candidatec455babb requires separate upload approval. No device/reset/load/dismissal/SD/Git action in this slice.
 
-**2026-10-12 upload follow-up:** Ownerapproveddefaultc455babb flashedSUCCESS/hashunchanged; managedpre/postdrains2complete/nolatch/newqueryclosedidle/settledheapinspectioncomplete. Ownernormalpanel/nofourdot overlayproblem. No playingnavigation/Load/content/SDdestructive/Git action or hardwareloadclaim. [Upload evidence](../openspec/changes/runtime-working-set-ownership/evidence/2026-10-12-i4-ui-storage/OBSERVATION-UPLOAD.md).
+**2026-10-12 upload follow-up:** Ownerapproveddefaultc455babb flashedSUCCESS/hashunchanged; managedpre/postdrains2complete/nolatch/newqueryclosedidle/settledheapinspectioncomplete. Ownernormalpanel/nofourdot overlayproblem. No playingnavigation/Load/content/SDdestructive/Git action or hardwareloadclaim. [Upload evidence](../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-12-i4-ui-storage/OBSERVATION-UPLOAD.md).
 
 ## DEC-120 — One owner per persisted Set index path
 
@@ -6845,7 +6845,7 @@ read in the *legacy* layout -- which the catalog's 16-byte form never can (its t
 `reserved`+`nextSetId`). Every boot therefore destroyed the catalog index: `listSetRevisionBrowserEntries`
 failed its 16-byte read, the browser showed **no Sets at all**, and a commit could allocate set id 1 over
 an existing `sets/S0001/` folder. Cause, evidence and the review that endorsed it:
-[`SET-BROWSER-EMPTY-CATALOG-DIAGNOSIS.md`](../openspec/changes/runtime-working-set-ownership/evidence/2026-10-12-i4-ui-storage/SET-BROWSER-EMPTY-CATALOG-DIAGNOSIS.md).
+[`SET-BROWSER-EMPTY-CATALOG-DIAGNOSIS.md`](../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-12-i4-ui-storage/SET-BROWSER-EMPTY-CATALOG-DIAGNOSIS.md).
 
 ### Decision
 1. The catalog owns its **own** path: `SetRevisionCatalog::kSetIndexPath` → `/MidiLooper/sets/catalog.bin`,
@@ -6899,7 +6899,7 @@ this decision deletes user data: an unreadable index is metadata, and the folder
 
 ### Related OpenSpec
 `runtime-working-set-ownership` I4 — UI/storage; the browser/load legs stay unchecked until the device leg
-is run. Execution packet: [`SET-BROWSER-INDEX-SPLIT-EXECUTION.md`](../openspec/changes/runtime-working-set-ownership/evidence/2026-10-12-i4-ui-storage/SET-BROWSER-INDEX-SPLIT-EXECUTION.md).
+is run. Execution packet: [`SET-BROWSER-INDEX-SPLIT-EXECUTION.md`](../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-12-i4-ui-storage/SET-BROWSER-INDEX-SPLIT-EXECUTION.md).
 
 ### Migration notes
 On the first boot after flashing, a card whose `sets/index.bin` still holds a valid 16-byte index has it
@@ -6927,9 +6927,9 @@ Existing-owner lifecycle repair; no persistence/undo/content migration. Reinitia
 DebugSessionCapture initialization/append/eviction/replay and real capture-ring native tests. Reset scalar metadata only, cap unchanged, first-use work fixed-size/flash-placed; whole USB drain backend is not a timing guarantee. Corruption counters denote an integrity incident, not an exact number of lost rows. No claim that bounds validation detects every arbitrary RAM corruption or proves the exact hardware caller.
 
 ### Related OpenSpec / migration
-Local prerequisite for load-save-overlay-display-regression; device6.2–6.4 remain blocked. No SD migration or cleanup. Installedecd4f671 still faultloops until separately approved upload/boot qualification. [Execution/results](../openspec/changes/runtime-working-set-ownership/evidence/2026-10-12-i4-ui-storage/BOOT-JOURNAL-FIX.md).
+Local prerequisite for load-save-overlay-display-regression; device6.2–6.4 remain blocked. No SD migration or cleanup. Installedecd4f671 still faultloops until separately approved upload/boot qualification. [Execution/results](../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-12-i4-ui-storage/BOOT-JOURNAL-FIX.md).
 
-**2026-10-13 recovery follow-up:** Approved8050aabc/defaultuploadSUCCESS/hashunchanged; managedboot handoff/censusready, earlyquery01FAIL preserved, settled90s02/16validpairs/no newreset/reconnect/loss/fullheap/drains2/nolatchPASS. OwnernormalstableOLED/no rebootloop. NoLoad/content/SDcleanup/Gitaction; fullplayingLoadremainsopen. [Recovery evidence](../openspec/changes/runtime-working-set-ownership/evidence/2026-10-12-i4-ui-storage/BOOT-JOURNAL-RECOVERY.md).
+**2026-10-13 recovery follow-up:** Approved8050aabc/defaultuploadSUCCESS/hashunchanged; managedboot handoff/censusready, earlyquery01FAIL preserved, settled90s02/16validpairs/no newreset/reconnect/loss/fullheap/drains2/nolatchPASS. OwnernormalstableOLED/no rebootloop. NoLoad/content/SDcleanup/Gitaction; fullplayingLoadremainsopen. [Recovery evidence](../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-12-i4-ui-storage/BOOT-JOURNAL-RECOVERY.md).
 
 ## DEC-122 — Native-gated MIDI input continuation
 
@@ -7579,7 +7579,7 @@ root-return preparation beside the frozen reader, with frozen priority.** Ratifi
 - **Tail discharge (2026-11-04, owner ruling on `9f555003`).** Once the committed root serves the playhead from the
   frame it was re-keyed onto, the Record-return tail no longer raises item 1's containing-interval demand. Pending or
   in-flight work keeps its retry turn. This closes the 33-bar first-traversal gap (`949daedc`, `fc1971af`).
-- Commits `ea05fb82`, `bfd9d94f`, `b0d63d25`, `01e9e9eb`. [Evidence](../openspec/changes/revision-manifest-prototype/evidence/2026-11-03-audibility-and-publication-liveness.md)
+- Commits `ea05fb82`, `bfd9d94f`, `b0d63d25`, `01e9e9eb`. [Evidence](../openspec/changes/archive/2026-12-20-revision-manifest-prototype/evidence/2026-11-03-audibility-and-publication-liveness.md)
 
 ### Related OpenSpec and migration
 `windowed-playback-generation` (3.15b–c — root-current handoff); [I5 — falsification and the proven
@@ -8914,7 +8914,7 @@ Existing fallback serves valid gaps; this change does not claim continuous rolli
 format migration or ownership transfer. Native before-occurrence/adoption/cancellation/supersession controls,
 full native/builds at approved pins, focused review and device launch/continuation gate required before closure.
 Independent partial visual-cache revision correction is ordinary owner invalidation, not this position policy.
-Contract/evidence: [successor/display packet](../openspec/changes/shipping-rolling-activation/evidence/2026-10-24-2.2-fixed-bridge/SUCCESSOR-DISPLAY.md).
+Contract/evidence: [successor/display packet](../openspec/changes/archive/2026-12-20-shipping-rolling-activation/evidence/2026-10-24-2.2-fixed-bridge/SUCCESSOR-DISPLAY.md).
 
 ## DEC-157 — Snapshot publication charges slab headroom to its allocation tier
 
@@ -8980,7 +8980,7 @@ are separate work, not silently included. No display/undo redesign or emitter re
 **Validation/migration:** No SD migration. Real button/manager/worker, denial/recovery/exact-once,
 clear/Stop/resume/slot/identity/focus/empty and final geometry fixtures; full native, shipping build,
 one focused review. Physical response timing and fresh-device acceptance remain separate.
-[`Execution and results`](../openspec/changes/shipping-rolling-activation/evidence/2026-10-25-post-record-overdub/EXECUTION.md).
+[`Execution and results`](../openspec/changes/archive/2026-12-20-shipping-rolling-activation/evidence/2026-10-25-post-record-overdub/EXECUTION.md).
 **Local result:** shared102/102; fullnative3446total/7skip/3439pass/0fail; shipping buildSUCCESS,
 RAM1code392,120+padding1,096 with floor840 unchanged. HEX74392e15… NOTuploaded. Review's final
 geometry finding fixed/retested; no new review loop or physical-timing qualification.
@@ -8991,7 +8991,7 @@ intent. No guard, resource owner, state field or service quantum is added. The n
 case is in the default suite, not hidden behind a profile. Frozen playback main/clock reader lifetime
 and live/finalizing display preview selection were corrected as integration defects, preserving
 source/epoch/storage checks and existing preview ownership. No new architectural decision is made.
-Native/build evidence and remaining device gates: [regression execution](../openspec/changes/immediate-record-overdub-handoff/evidence/2026-10-26-REGRESSION-EXECUTION.md).
+Native/build evidence and remaining device gates: [regression execution](../openspec/changes/archive/2026-12-20-immediate-record-overdub-handoff/evidence/2026-10-26-REGRESSION-EXECUTION.md).
 
 ## DEC-159 — Immediate first-overdub uses pre-admitted per-interval sealed custody
 
@@ -9021,7 +9021,7 @@ upload or content authorization follows from the proposal artifact or this direc
 
 **Migration:** the implemented queued-only DEC-158 and shipping delta remain truthful current
 behavior until replacement is applied; their publication-wait policy is to be superseded explicitly,
-not relabeled immediate. No SD migration. [Proposal/design/investigation/tasks](../openspec/changes/immediate-record-overdub-handoff/).
+not relabeled immediate. No SD migration. [Proposal/design/investigation/tasks](../openspec/changes/archive/2026-12-20-immediate-record-overdub-handoff/).
 **Verification:** strict OpenSpec and artifact links PASS; four planning artifacts complete.
 Only a header-only native size probe was run; no new runtime tests, firmware build or device run.
 
@@ -9086,12 +9086,12 @@ migration.
 
 **Verification:** the deciding fixtures already exist and discriminate: `IMMEDIATE_HANDOFF_CASE=empty` fails
 at `Expected 768 Was 0. empty A cleanup reset geometry still needed by accepted B`
-([fixture receipt](../openspec/changes/immediate-record-overdub-handoff/evidence/PACKET-FIXTURES.md)).
+([fixture receipt](../openspec/changes/archive/2026-12-20-immediate-record-overdub-handoff/evidence/PACKET-FIXTURES.md)).
 Acceptance requires that case to go GREEN with B's rows **and** geometry surviving, a successor undo entry
 surviving a predecessor publication, and both publication orders (A-then-B, B-then-A) yielding identical
 final content and undo chronology. Contract/planning state only at this record: no firmware edit, no build,
-no device run. [Contracts](../openspec/changes/immediate-record-overdub-handoff/CONTRACTS.md).
-[Packet P-C](../openspec/changes/immediate-record-overdub-handoff/packets/P-C-FINALIZATION.md).
+no device run. [Contracts](../openspec/changes/archive/2026-12-20-immediate-record-overdub-handoff/CONTRACTS.md).
+[Packet P-C](../openspec/changes/archive/2026-12-20-immediate-record-overdub-handoff/packets/P-C-FINALIZATION.md).
 
 ## DEC-161 — Additive frozen staging roles preserve closure accounting
 
@@ -9104,7 +9104,7 @@ no device run. [Contracts](../openspec/changes/immediate-record-overdub-handoff/
 The P-A step 2 attempt established that a per-interval finalization receipt alone cannot admit early Stop:
 the two existing staging roles provide only one frozen predecessor plus one live producer. A stopped
 interval retains its role's note reservations and closure credits through canonical ordering. Reusing
-that role for B or C would violate exactly-once closure. See [staging finding](../openspec/changes/immediate-record-overdub-handoff/evidence/PA-STEP2-STAGING.md).
+that role for B or C would violate exactly-once closure. See [staging finding](../openspec/changes/archive/2026-12-20-immediate-record-overdub-handoff/evidence/PA-STEP2-STAGING.md).
 
 ### Decision
 
@@ -9142,8 +9142,8 @@ timing/stack/allocator qualification remain separate gates. No SD migration.
 
 ### Related OpenSpec and verification
 
-[Contracts C1.4a/C2.1](../openspec/changes/immediate-record-overdub-handoff/CONTRACTS.md),
-[P-A packet](../openspec/changes/immediate-record-overdub-handoff/packets/P-A-CUSTODY.md),
+[Contracts C1.4a/C2.1](../openspec/changes/archive/2026-12-20-immediate-record-overdub-handoff/CONTRACTS.md),
+[P-A packet](../openspec/changes/archive/2026-12-20-immediate-record-overdub-handoff/packets/P-A-CUSTODY.md),
 task2.2.14 — staging roles and finalization lease. Required native oracle: B Stop cuts input while A
 is private, then A/B/C seal independently and serialize through the worker; stale/cap/retirement and
 existing regression controls remain intact. Shipping build/resource measurements and one focused
@@ -9184,9 +9184,9 @@ bounded by the declared hold capacity and is not a synchronous scan; no stale/em
 applied; committed currency still refuses the private origin.
 
 ### Related OpenSpec / verification
-`openspec/changes/immediate-record-overdub-handoff/CONTRACTS.md` C3.3/C3.4 (amended),
-[P-B packet](../openspec/changes/immediate-record-overdub-handoff/packets/P-B-SOURCE.md),
-[execution](../openspec/changes/immediate-record-overdub-handoff/evidence/PB-SOURCE-EXECUTION.md).
+`openspec/changes/archive/2026-12-20-immediate-record-overdub-handoff/CONTRACTS.md` C3.3/C3.4 (amended),
+[P-B packet](../openspec/changes/archive/2026-12-20-immediate-record-overdub-handoff/packets/P-B-SOURCE.md),
+[execution](../openspec/changes/archive/2026-12-20-immediate-record-overdub-handoff/evidence/PB-SOURCE-EXECUTION.md).
 Native: `IMMEDIATE_HANDOFF_CASE=source` 10/10, focused 18/18, full native 3,462 passed / 0 failed, build at
 unchanged RAM1 pins. Device timing remains a separate open gate.
 
@@ -9249,9 +9249,9 @@ released, only published; a payload-free `Reserved` one is released by the start
 `closeOverdubSession` for its own session only.
 
 ### Related OpenSpec / verification
-Task 4.20 in `openspec/changes/immediate-record-overdub-handoff/tasks.md`. Packet applied here, with its
+Task 4.20 in `openspec/changes/archive/2026-12-20-immediate-record-overdub-handoff/tasks.md`. Packet applied here, with its
 two mutation proofs and the fixture adaptations:
-[§15](../openspec/changes/immediate-record-overdub-handoff/evidence/2026-10-27-DEVICE-DISPLAY-OK-OVERDUB-HEAP-DENIED.md).
+[§15](../openspec/changes/archive/2026-12-20-immediate-record-overdub-handoff/evidence/2026-10-27-DEVICE-DISPLAY-OK-OVERDUB-HEAP-DENIED.md).
 Native: `test_shared_capture_finalization` 108/108 (the lapse-boundary RED is GREEN, a direct one-owner
 transfer fixture was added, the 64-cycle run is unrestricted), full native 3,513 cases / 7 skipped /
 3,506 succeeded / 0 failed, `teensy41-capture-serial` SUCCESS at RAM1 variables 96,192 / padding 3,208
@@ -9306,7 +9306,7 @@ the next run answer it (`Deferred stop stalled: <reason>`) rather than making th
 native **3,521 cases / 7 skipped / 3,514 succeeded / 0 failed**. `teensy41-capture-serial` **SUCCESS** at RAM1
 `variables 96,192` / `code 390,472 + padding 2,744` (floor 840): no re-base, and no DTCM cost — a return type,
 not a field, with the reason literals beside the flash-resident function.
-[§26](../openspec/changes/immediate-record-overdub-handoff/evidence/2026-10-27-DEVICE-DISPLAY-OK-OVERDUB-HEAP-DENIED.md).
+[§26](../openspec/changes/archive/2026-12-20-immediate-record-overdub-handoff/evidence/2026-10-27-DEVICE-DISPLAY-OK-OVERDUB-HEAP-DENIED.md).
 
 ## DEC-165 — A deferred stop's preparation phases are bounded, and the escapes keep the rows
 
@@ -9364,7 +9364,7 @@ destinations plus the cause gate (the base is unbounded without a capturing succ
 again), full native **3,522 / 7 skipped / 3,515 succeeded / 0 failed**, `teensy41-capture-serial` SUCCESS at RAM1
 `variables 96,192` / `code 390,472 + padding 2,744` (no re-base; ITCM unchanged, the helpers are flash-resident
 and add no state).
-[§27](../openspec/changes/immediate-record-overdub-handoff/evidence/2026-10-27-DEVICE-DISPLAY-OK-OVERDUB-HEAP-DENIED.md).
+[§27](../openspec/changes/archive/2026-12-20-immediate-record-overdub-handoff/evidence/2026-10-27-DEVICE-DISPLAY-OK-OVERDUB-HEAP-DENIED.md).
 
 ## DEC-166 — A Record stop names the predicate refusing its normalization, and nothing else changes
 
@@ -9406,7 +9406,7 @@ all seven names are exact. Red-proved by mutation (storing `None` fails it with 
 `test_shared_capture_finalization` 111/111, `test_playback_prewarm` 252/252, full native **3,523 / 7 skipped /
 3,516 succeeded / 0 failed**, `teensy41-capture-serial` SUCCESS at RAM1 `variables 96,192` / `code 390,472 +
 padding 2,744`.
-[§29](../openspec/changes/immediate-record-overdub-handoff/evidence/2026-10-27-DEVICE-DISPLAY-OK-OVERDUB-HEAP-DENIED.md).
+[§29](../openspec/changes/archive/2026-12-20-immediate-record-overdub-handoff/evidence/2026-10-27-DEVICE-DISPLAY-OK-OVERDUB-HEAP-DENIED.md).
 
 ## DEC-167 — An abandoned-base Playing stop retires the companion family and commits without a successor window
 
@@ -9464,7 +9464,7 @@ byte-identically (sha256 match). `test_shared_capture_finalization` 112/112, `te
 full native **3,524 / 7 skipped / 3,517 succeeded / 0 failed**, `teensy41-capture-serial` **SUCCESS** at RAM1
 `variables 96,192` (pin unchanged, no new Track members) / `code 390,472 + padding 2,744` (floor 840, 1,904 B
 headroom, no re-base).
-[§30](../openspec/changes/immediate-record-overdub-handoff/evidence/2026-10-27-STOP-RETIREMENT-REVIEW.md).
+[§30](../openspec/changes/archive/2026-12-20-immediate-record-overdub-handoff/evidence/2026-10-27-STOP-RETIREMENT-REVIEW.md).
 
 ## DEC-168 — A retargeted stop with no canonical base escapes raw-only by cause, not by the 512-grain bound
 
@@ -9519,7 +9519,7 @@ assert, `bTurns` crossing the bound), restored. `test_shared_capture_finalizatio
 252/252 (decision-table untouched), full native **3,525 / 7 skipped / 3,518 succeeded / 0 failed**,
 `teensy41-capture-serial` **SUCCESS** at RAM1 `variables 96,192` (no new members) / `code 390,472 + padding 2,744`
 (floor 840, no re-base). No commit, no flash.
-[§31](../openspec/changes/immediate-record-overdub-handoff/evidence/2026-10-27-QUEUED-RETARGET-EDGE-ATTRIBUTION.md).
+[§31](../openspec/changes/archive/2026-12-20-immediate-record-overdub-handoff/evidence/2026-10-27-QUEUED-RETARGET-EDGE-ATTRIBUTION.md).
 
 ## DEC-169 — Overdub/record admission resolves a low arena tail against the read-only free-list walk, not the tail
 
@@ -9565,7 +9565,7 @@ walk; `SnapshotReserve` keeps the tail rule. Mutation-red-proved (neutralize the
 **3,525 / 7 skipped / 3,518 succeeded / 0 failed**, `teensy41-capture-serial` **SUCCESS** at RAM1 `variables 96,192`
 (unchanged) / ITCM `code 390,472 + padding 2,744` (unchanged; the walk is FLASH, +352 B flash) — no re-base. No commit,
 no flash.
-[§32](../openspec/changes/immediate-record-overdub-handoff/evidence/2026-10-27-HEAP-ADMISSION-FREE-LIST.md).
+[§32](../openspec/changes/archive/2026-12-20-immediate-record-overdub-handoff/evidence/2026-10-27-HEAP-ADMISSION-FREE-LIST.md).
 
 ## DEC-170 — The canonical-base denial is named on device, and the retained-cache hypothesis is falsified (report-only)
 
@@ -9605,7 +9605,7 @@ Control fixture `test_destination_playing_base_builds_natively_under_live_succes
 natively, reporter stays silent); `test_shared_capture_finalization` 114/114, full native **3,526 / 7 skipped / 3,519
 succeeded / 0 failed**, `teensy41-capture-serial` **SUCCESS** at RAM1 `variables 96,192` / ITCM `code 390,472 + padding
 2,744` (unchanged; +600 B flash). No commit, no flash.
-[§33](../openspec/changes/immediate-record-overdub-handoff/evidence/2026-10-27-BASE-BLOCKER-REPORTER.md).
+[§33](../openspec/changes/archive/2026-12-20-immediate-record-overdub-handoff/evidence/2026-10-27-BASE-BLOCKER-REPORTER.md).
 
 ## DEC-171 — The boot loop-slot restore retry bound is actually counted (one-line bug fix)
 
@@ -9635,7 +9635,7 @@ fires and a present-but-unparseable slot retried forever instead of reaching its
 ### Verification
 `test_storage_manager_load` 35/35, full native **3,526 / 7 skipped / 3,519 succeeded / 0 failed**,
 `teensy41-capture-serial` **SUCCESS** at RAM1 `variables 96,192` (unchanged). No commit.
-[§34](../openspec/changes/immediate-record-overdub-handoff/evidence/2026-10-27-BOOT-RESTORE-RETRY-BOUND.md).
+[§34](../openspec/changes/archive/2026-12-20-immediate-record-overdub-handoff/evidence/2026-10-27-BOOT-RESTORE-RETRY-BOUND.md).
 
 ## DEC-172 — A raw retiring stop owes one slot-level deferred-canonical-convergence obligation, serviced outside the capture-stop FIFO
 
@@ -9644,9 +9644,9 @@ fires and a present-but-unparseable slot retried forever instead of reaching its
 inline gate), `Track::serviceDeferredCanonicalConvergence` (the slot-level owner turn), called from
 `Track::processDeferredIdleMaintenance` on the Snapshot lane.
 **Status:** Accepted for implementation by the approved OpenSpec change
-`openspec/changes/deferred-canonical-convergence` (user-requested apply, 2026-10-27). Native + target build green;
+`openspec/changes/archive/2026-12-20-deferred-canonical-convergence` (user-requested apply, 2026-10-27). Native + target build green;
 no upload, no device run, no commit.
-**Context:** open `openspec/changes/deferred-canonical-convergence/` (proposal, design, spec, tasks, REVIEW).
+**Context:** open `openspec/changes/archive/2026-12-20-deferred-canonical-convergence/` (proposal, design, spec, tasks, REVIEW).
 
 ### Problem
 A destination-Playing overdub stop admitted before its predecessor Record-return publication has landed pinned
@@ -9709,7 +9709,7 @@ obligation assertion added to the terminal-denial escape control; 8 mutations re
 restores. `test_shared_capture_finalization` **128/128**, full native **3,540 / 7 skipped / 3,533 succeeded /
 0 failed**, `teensy41-capture-serial` **SUCCESS** at RAM1 `variables 96,192 / padding 2,744` (floor 840).
 Device/HITL acceptance remains open.
-[REVIEW](../openspec/changes/deferred-canonical-convergence/REVIEW.md).
+[REVIEW](../openspec/changes/archive/2026-12-20-deferred-canonical-convergence/REVIEW.md).
 
 ### Correction — 2026-10-27 device capture (`captures/session_20261027_231625.log`)
 
@@ -9829,7 +9829,7 @@ state=populated)` rows (142–145 s), so that obligation can go a long time with
 **Date:** 2026-10-28
 **Owner:** `Loop::settleReadySessionExitReceipts` (receipt FIFO); `Track::overdubTransferAdmitsAnotherStop` (stop admission);
 `Track::replenishLiveOverdubTransferHorizon` (deferred maintenance); `Track::claimOverdubSessionExitObligation` (start carrier).
-**Status:** Implemented for task 6.4 (`openspec/changes/deferred-canonical-convergence`); native + build green; **flashed 2026-10-28** (loader 2.3, `Found HalfKay` -> `Programming` -> `Booting`; HEX `sha256 ce6cdb22…`; boot `crash=0` / `BOOT,load,ok` / `16C0:0489`), device acceptance run open.
+**Status:** Implemented for task 6.4 (`openspec/changes/archive/2026-12-20-deferred-canonical-convergence`); native + build green; **flashed 2026-10-28** (loader 2.3, `Found HalfKay` -> `Programming` -> `Booting`; HEX `sha256 ce6cdb22…`; boot `crash=0` / `BOOT,load,ok` / `16C0:0489`), device acceptance run open.
 
 ### Scope correction (2026-10-28, device `session_20261028_135050.log`)
 This decision fixes **one of two** mechanisms behind "cannot start/stop overdubs after a few". The second is task 4.20's internal-heap admission (tail 28 KB, `snapshot_reserve` and `overdub_start` denials, no publishes), which this decision does not touch; device acceptance of 6.4 is therefore not met. The claim below that this is *the* root cause is withdrawn.
@@ -11044,7 +11044,7 @@ and only when the first write could not embed a root.
 
 ### Related OpenSpec / migration
 
-`openspec/changes/root-bearing-loop-persist` (new). DEC-074 RC2 (settle admission, extended), DEC-180 (writer
+`openspec/changes/archive/2026-12-20-root-bearing-loop-persist` (new). DEC-074 RC2 (settle admission, extended), DEC-180 (writer
 equivalence gate, unchanged), DEC-179 (passes-only restore, unchanged), DEC-192 (playback recovery, untouched). No data
 or format migration: existing bodies keep loading unchanged.
 
@@ -11142,7 +11142,7 @@ queue, a loader, or a commit path. The restore ranking changes ordering only; no
 
 DEC-184 (release condition, extended), DEC-194 (boot order, corrected), DEC-182 (sweep gate, unchanged), DEC-171
 (retry bound that terminates a refused slot, unchanged). Evidence:
-[`2026-10-29-DEC196-BOOT-PLAYBACK-SET.md`](../openspec/changes/playback-regression-after-retained-start-fix/evidence/2026-10-29-DEC196-BOOT-PLAYBACK-SET.md).
+[`2026-10-29-DEC196-BOOT-PLAYBACK-SET.md`](../openspec/changes/archive/2026-12-20-playback-regression-after-retained-start-fix/evidence/2026-10-29-DEC196-BOOT-PLAYBACK-SET.md).
 No data or format migration.
 
 ## DEC-197 — The merged playback fallback serves a short loop as one whole-loop window, not a frozen two-bar slice
@@ -11215,7 +11215,7 @@ so an unchanged pass does no gather — and the larger window lives in `SessionM
 
 DEC-143 (published-record overlay, unchanged), DEC-181/182 (display window bounds, untouched), DEC-192/193/194
 (rootless playback, untouched), DEC-196 (boot playback set, unrelated). Evidence:
-[`2026-10-29-DEC197-MERGED-WINDOW.md`](../openspec/changes/playback-regression-after-retained-start-fix/evidence/2026-10-29-DEC197-MERGED-WINDOW.md).
+[`2026-10-29-DEC197-MERGED-WINDOW.md`](../openspec/changes/archive/2026-12-20-playback-regression-after-retained-start-fix/evidence/2026-10-29-DEC197-MERGED-WINDOW.md).
 No data or format migration.
 
 ## DEC-199 — A stale published root is not a playback content authority; the committed passes are
@@ -11722,7 +11722,7 @@ TrackUndo editing derivation, Loop cache qualification, DisplayManager draw-sour
 
 ### Related OpenSpec and migration
 
-[`reboot-undo-redo-consistency`](../openspec/changes/reboot-undo-redo-consistency/proposal.md), [design and execution packets](../openspec/changes/reboot-undo-redo-consistency/design.md). Existing DEC-205 exclusions stand, not superseded. No data migration. Next Apply request implements fixtures/display only within its stated packet; redo repair returns to design once its concrete trace exists.
+[`reboot-undo-redo-consistency`](../openspec/changes/archive/2026-12-20-reboot-undo-redo-consistency/proposal.md), [design and execution packets](../openspec/changes/archive/2026-12-20-reboot-undo-redo-consistency/design.md). Existing DEC-205 exclusions stand, not superseded. No data migration. Next Apply request implements fixtures/display only within its stated packet; redo repair returns to design once its concrete trace exists.
 
 ## DEC-207 — A complete rootless pass-state display refresh certifies its existing cache revision
 
@@ -11752,7 +11752,7 @@ No added MIDI-content gather on paint or gestures, no new timing/capacity claim,
 
 ### Related OpenSpec / migration
 
-[`reboot-undo-redo-consistency`](../openspec/changes/reboot-undo-redo-consistency/tasks.md), [Apply evidence and build](../openspec/changes/reboot-undo-redo-consistency/evidence/APPLY.md), [review finding/retest](../openspec/changes/reboot-undo-redo-consistency/REVIEW.md). No user-data migration, upload or SD action. Existing capture-gap and root-publication ownership remain intact.
+[`reboot-undo-redo-consistency`](../openspec/changes/archive/2026-12-20-reboot-undo-redo-consistency/tasks.md), [Apply evidence and build](../openspec/changes/archive/2026-12-20-reboot-undo-redo-consistency/evidence/APPLY.md), [review finding/retest](../openspec/changes/archive/2026-12-20-reboot-undo-redo-consistency/REVIEW.md). No user-data migration, upload or SD action. Existing capture-gap and root-publication ownership remain intact.
 
 ## DEC-208 — Reuse a quiescent same-inventory retained-source descriptor without releasing its bodies
 
@@ -11778,7 +11778,7 @@ No `releaseChunkRefs`, clearing owned bodies, release/re-retain cycle, third rol
 
 ### Verification and migration
 
-Fixture-first eight-cycle rooted/rootless saved-slot MIDI parity plus stable refs/alias and refusal negatives; same-identity Record/successor controls; focused independent lifecycle review, full native, firmware RAM1/bank/hash and separately authorized device gate. [Contract/packet](../openspec/changes/reboot-undo-redo-consistency/design.md#execution-packet--same-inventory-source-descriptor-reuse-owner-approved), [tasks](../openspec/changes/reboot-undo-redo-consistency/tasks.md). No data migration or automatic upload.
+Fixture-first eight-cycle rooted/rootless saved-slot MIDI parity plus stable refs/alias and refusal negatives; same-identity Record/successor controls; focused independent lifecycle review, full native, firmware RAM1/bank/hash and separately authorized device gate. [Contract/packet](../openspec/changes/archive/2026-12-20-reboot-undo-redo-consistency/design.md#execution-packet--same-inventory-source-descriptor-reuse-owner-approved), [tasks](../openspec/changes/archive/2026-12-20-reboot-undo-redo-consistency/tasks.md). No data migration or automatic upload.
 
 ## DEC-209 — Explicit closed-committed refresh bypasses a snapshot-only display hold
 
@@ -11786,7 +11786,7 @@ Fixture-first eight-cycle rooted/rootless saved-slot MIDI parity plus stable ref
 
 **Owner:** Loop visual-cache builder; existing TrackUndo explicit refresh entry
 
-**Status:** Implemented; owner/manual device acceptance confirmed in `session_20261029_174940.log`. No automated inventory/timing qualification claim. [Acceptance evidence](../openspec/changes/reboot-undo-redo-consistency/evidence/DEVICE-174940.md).
+**Status:** Implemented; owner/manual device acceptance confirmed in `session_20261029_174940.log`. No automated inventory/timing qualification claim. [Acceptance evidence](../openspec/changes/archive/2026-12-20-reboot-undo-redo-consistency/evidence/DEVICE-174940.md).
 
 ### Problem / evidence
 
@@ -11804,7 +11804,7 @@ Committed pass selection is already authoritative for the explicit undo/redo edg
 
 ### Validation and migration
 
-Fixture-first Undo/Redo/Undo/Undo/Redo/Redo for eight rounds, exact completed-frame note IDs/geometry/key/current cache and unchanged pending publication counters after each action, with **no snapshot worker step**; ordinary-idle/private-borrow/live-session/pressure controls and the unchanged capture matrix. [Evidence, G0 and packet](../openspec/changes/reboot-undo-redo-consistency/evidence/DEVICE-171433.md), tasks section5. No data migration or agent upload authorization is inferred from the owner's earlier self-upload.
+Fixture-first Undo/Redo/Undo/Undo/Redo/Redo for eight rounds, exact completed-frame note IDs/geometry/key/current cache and unchanged pending publication counters after each action, with **no snapshot worker step**; ordinary-idle/private-borrow/live-session/pressure controls and the unchanged capture matrix. [Evidence, G0 and packet](../openspec/changes/archive/2026-12-20-reboot-undo-redo-consistency/evidence/DEVICE-171433.md), tasks section5. No data migration or agent upload authorization is inferred from the owner's earlier self-upload.
 
 ## DEC-210 — The boot playback set prewarms every active slot's visual cache, and a track focus change preserves it
 
@@ -13312,7 +13312,7 @@ resources can own both intervals. Hard physical exhaustion retains a distinct St
 the Stop or reopening its input; no unbounded interval queue is authorized.
 
 The exact owner methods, transition oracle, necessary start/switch/orphan/transport/recovery/display
-changes and fixtures are specified in the [stop-edge design](../openspec/changes/overdub-stop-edge-closure/design.md).
+changes and fixtures are specified in the [stop-edge design](../openspec/changes/archive/2026-12-20-overdub-stop-edge-closure/design.md).
 
 ### Rationale and superseded clauses
 
@@ -13343,7 +13343,7 @@ than a fixture-only reservation. A stopped preview stays visible but is not a li
 
 ### Related OpenSpec and migration
 
-[`overdub-stop-edge-closure`](../openspec/changes/overdub-stop-edge-closure/) is a separate slice from
+[`overdub-stop-edge-closure`](../openspec/changes/archive/2026-12-20-overdub-stop-edge-closure/) is a separate slice from
 display/window and host-rig work. Firmware-only behavior, no SD migration. The initial independent
 contract review was BLOCKED; its six concrete findings are incorporated in the design, not claimed
 verified. Fixtures, native, build, upload and HITL remain outstanding. No board or SD operation in this session.
@@ -13393,7 +13393,7 @@ paired at birth and stays immutable across later overdubs.
 
 ### Related OpenSpec and migration
 
-`openspec/changes/committed-pass-identity-corruption/` tasks 1.1/1.2/1.3/2.1/2.2 are evidenced in
+`openspec/changes/archive/2026-12-20-committed-pass-identity-corruption/` tasks 1.1/1.2/1.3/2.1/2.2 are evidenced in
 `evidence/EXECUTION.md`; full native is green. The target build's RAM1 gate is blocked by the pre-existing
 display-investigation DTCM shift, so the device content/playback verdict remains open. No SD migration.
 
@@ -13401,7 +13401,7 @@ display-investigation DTCM shift, so the device content/playback verdict remains
 
 **Date:** 2026-10-31 · **Status:** Accepted — native RED→GREEN, mutation-proven; device rig PASS (2 runs) on
 `f761c65d…`. Change: `immediate-record-overdub-handoff` § 5.2 —
-[evidence](../openspec/changes/immediate-record-overdub-handoff/evidence/2026-10-31-FIRST-BAR-HANDOFF.md).
+[evidence](../openspec/changes/archive/2026-12-20-immediate-record-overdub-handoff/evidence/2026-10-31-FIRST-BAR-HANDOFF.md).
 
 ### Context
 
@@ -13443,7 +13443,7 @@ slot's old take before publication (route unidentified).
 
 **Date:** 2026-10-31 · **Status:** Accepted — native RED→GREEN; device overdub chain improved (frames > 50 ms
 148 → 22, `late_on` max 176 → 104 ms), not fully back to the 10-30 baseline.
-[Evidence](../openspec/changes/immediate-record-overdub-handoff/evidence/2026-10-31-FIRST-BAR-HANDOFF.md).
+[Evidence](../openspec/changes/archive/2026-12-20-immediate-record-overdub-handoff/evidence/2026-10-31-FIRST-BAR-HANDOFF.md).
 
 **Context.** The stale-root draw-source fix (`acb64a4c`) made the committed passes the draw source while the
 published root lags. Its reuse key still compared `captureDisplayRevision`, which advances on every live note, so
@@ -13495,12 +13495,12 @@ change (DEC-236 open item).
 ## DEC-239 — Runtime profiling (Level 1): validity contract, report-only ceilings, bounded dumps
 
 **Date:** 2026-10-31 · **Status:** Accepted — contract; implementation in progress
-(`openspec/changes/runtime-profiling-layer/`).
+(`openspec/changes/archive/2026-12-20-runtime-profiling-layer/`).
 **Owner:** `RuntimeProfiler` (`include/Utils/RuntimeProfiler.h`, `src/Utils/RuntimeProfiler.cpp`).
 
 **Context.** DEC-230 and DEC-231 each needed a bespoke `micros()` row (`capture_prewarm_split`,
 `view_prewarm_step`) and a reflash to attribute one stall. A standard profile scope replaces the next
-such row with a dump. Decision review: `openspec/changes/runtime-profiling-layer/evidence/DECISION_REVIEW.md`.
+such row with a dump. Decision review: `openspec/changes/archive/2026-12-20-runtime-profiling-layer/evidence/DECISION_REVIEW.md`.
 
 **Decision.**
 
@@ -13527,7 +13527,7 @@ such row with a dump. Decision review: `openspec/changes/runtime-profiling-layer
    and formats live in the carved `ProfileDiagRows.cpp`.
 5. **Additive.** `HotPathTelemetry` and `Diagnostics::Timing` are untouched; the profiler is their
    declared successor and retirement is a staged follow-up
-   (`openspec/changes/runtime-profiling-layer/RETIREMENT.md`). Runtime per-ID arming is a follow-up
+   (`openspec/changes/archive/2026-12-20-runtime-profiling-layer/RETIREMENT.md`). Runtime per-ID arming is a follow-up
    change (owner decision, 2026-10-31).
 
 **Consequences.** A new timing question is answered by adding one scope line and an append-only
@@ -13594,7 +13594,7 @@ staging scope; capture appends are main-loop only (`handleMidiInput`).
 `TrackManager::updateAllTracks` → `Track::playCommittedLoopMidi` → `buildMergedPlaybackFallbackCold` →
 `ensurePlaybackMergedMidiEventsBuilt`. On the internal clock (host clock lost), every tick entered that route and
 55–57 real merged builds per run ran **inside the interrupt** (5 ms avg / ~18 ms max on the main lane)
-(`openspec/changes/runtime-profiling-layer/evidence/2026-11-01-isr-merged-build-trace.md`).
+(`openspec/changes/archive/2026-12-20-runtime-profiling-layer/evidence/2026-11-01-isr-merged-build-trace.md`).
 
 **Decision (hard RT invariant).** A playback tick in interrupt context only **consumes** a qualified source. For the
 merged fallback that means: current (the build's own reuse predicate, now shared — `mergedFallbackReuseHolds`),
@@ -13808,7 +13808,7 @@ that order.
 
 ### Why
 
-B.2a ([evidence](../openspec/changes/revision-manifest-prototype/evidence/2026-11-01-b2a-production-oracle.md))
+B.2a ([evidence](../openspec/changes/archive/2026-12-20-revision-manifest-prototype/evidence/2026-11-01-b2a-production-oracle.md))
 found four production surfaces ordering equal ticks four ways, and the oracle (`resolvedEventLess` under `std::sort`)
 leaves rows that differ only in data2 unordered — an audible ambiguity. Keys 1–2 are the only ones all four surfaces
 share; keys 3–4 are what the musician did.
@@ -14300,7 +14300,7 @@ the retained path: no transform where the retained path shortens or hides the so
 `test_pending_note_change`: `test_full_deferred_set_noteoff_derives_nothing_and_stays_owed`, `…answered_by_the_worker…`
 and `…answered_at_the_seal_deadline…` (RED -> GREEN). Native full 3,968 / 0 failed. Device image `d4579ca9`,
 `captures/session_20261103_171618.log`: overdub Note messages 17.95 s / max 78 ms -> 0.81 s / 5.5 ms; worker
-discharges 3 -> 50. Evidence: `openspec/changes/revision-manifest-prototype/evidence/2026-11-03-c5-3b-successor-grant-budget.md`.
+discharges 3 -> 50. Evidence: `openspec/changes/archive/2026-12-20-revision-manifest-prototype/evidence/2026-11-03-c5-3b-successor-grant-budget.md`.
 DEC-159, DEC-162, DEC-217.
 
 ## DEC-248 — The overdub wrap publishes from its session record; the wrap Clock builds no snapshot journal
@@ -14554,7 +14554,7 @@ Design and proofs: `docs/Plans/2026-11-04-wrap-deadline-off-clock.md` (revision 
     123.46 s before.
   - The run aborted at 201.7 s on PSRAM exhaustion (`MEM_EXT_REFUSED` 116,480 B in `stepTilePreparation`, 7,846 KB
     live).
-- **Evidence file:** `openspec/changes/revision-manifest-prototype/evidence/2026-11-03-audibility-and-publication-liveness.md`.
+- **Evidence file:** `openspec/changes/archive/2026-12-20-revision-manifest-prototype/evidence/2026-11-03-audibility-and-publication-liveness.md`.
 
 ## DEC-251 — Tile preparation checks its growths at the allocation boundary; a refusal is named, bounded and retried, never fatal
 

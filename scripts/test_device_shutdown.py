@@ -2,7 +2,7 @@
 """Host tests for `hitl.device_shutdown` -- the canonical stop/drain protocol and its latch.
 
 The two decisive fixtures are the **real logs from the 2026-09-26 workspace-load failure**, preserved under
-`openspec/changes/runtime-working-set-ownership/evidence/2026-09-26-workspace-loss/`:
+`openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-09-26-workspace-loss/`:
 
 * `clear-run-session.log` -- the run that ended with a workspace save in flight. The existing idle owner
   reads it as **active / not idle**, so a verified drain must never report it complete. This is the regression.
@@ -38,7 +38,7 @@ from hitl.device_shutdown import (  # noqa: E402
 )
 
 _REPO = Path(__file__).resolve().parent.parent
-_EV = _REPO / "openspec/changes/runtime-working-set-ownership/evidence/2026-09-26-workspace-loss"
+_EV = _REPO / "openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-09-26-workspace-loss"
 INCIDENT_LOG = _EV / "clear-run-session.log"
 CLEAN_LOG = _EV / "retention-run-session.log"
 DRIVER = _REPO / "scripts/hitl_retention_handoff.py"

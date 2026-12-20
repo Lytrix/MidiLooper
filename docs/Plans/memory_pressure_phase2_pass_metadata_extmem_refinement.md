@@ -4,7 +4,7 @@
 **Date:** 2026-07-15  
 **Parent:** [`memory_pressure_reclaim_refinement.md`](memory_pressure_reclaim_refinement.md)  
 **Branch:** `feature/memory-pressure-reclaim`  
-**OpenSpec:** [`runtime-derived-representation-heap`](../../openspec/changes/runtime-derived-representation-heap/)
+**OpenSpec:** [`runtime-derived-representation-heap`](../../openspec/changes/archive/2026-12-20-runtime-derived-representation-heap/)
 
 **Evidence (Phase 1B):** [`session_20260714_235620.log`](../../captures/session_20260714_235620.log) — 0× `Capture append failed`; internal heap floor ~4 KiB at publish; chunk pool healthy (446+ free); Phase 1B reclaim targets PSRAM-tier derived views, not internal-heap pass metadata.
 

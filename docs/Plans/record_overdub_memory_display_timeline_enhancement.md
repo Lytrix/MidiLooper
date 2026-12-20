@@ -8,7 +8,7 @@ Agent-oriented timeline of how record and overdub MIDI moves through capture, ex
 - [`docs/Guides/DEFERRED_RUNTIME_PERSISTENCE.md`](../Guides/DEFERRED_RUNTIME_PERSISTENCE.md) — deferred save FSM and call sites
 - [`docs/Authority/Architecture/RuntimeArchitecture.md`](../Authority/Architecture/RuntimeArchitecture.md) — runtime layers (storage → representations → interval → consumers)
 
-**Out of scope here (mentioned only):** NoteEditSession overlay, idle-deferred full `validateAndCleanupMidiEvents`, future [`long-loop-piano-roll-window`](../../openspec/changes/long-loop-piano-roll-window/) display navigation.
+**Out of scope here (mentioned only):** NoteEditSession overlay, idle-deferred full `validateAndCleanupMidiEvents`, future [`long-loop-piano-roll-window`](../../openspec/changes/archive/2026-12-20-long-loop-piano-roll-window/) display navigation.
 
 ---
 

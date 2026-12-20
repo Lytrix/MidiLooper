@@ -15,7 +15,7 @@ The engine vs domain name collision is **already decided and tasked**. This foll
 
 | Layer | Name | Authority |
 |-------|------|-----------|
-| Engine merge cache (today misnamed `PlaybackWindow`) | **`PlaybackMergedMidiEvents`** | OpenSpec [`slot-performance-interaction`](../../openspec/changes/slot-performance-interaction/) **Phase −1** (D12); tasks −1.1…−1.5 |
+| Engine merge cache (today misnamed `PlaybackWindow`) | **`PlaybackMergedMidiEvents`** | OpenSpec [`slot-performance-interaction`](../../openspec/changes/archive/2026-12-20-slot-performance-interaction/) **Phase −1** (D12); tasks −1.1…−1.5 |
 | Domain musical working region | **`PlaybackWindow`** + `PlaybackWindowMode` | Same change **Phase 4** (tasks 6.1–6.3); architecture [`slot_playback_window_interaction_architecture.md`](slot_playback_window_interaction_architecture.md) |
 | OLED detailed viewport | `DetailedWindowContext` / `DisplayWindowUtils` | Unchanged — UI only |
 
@@ -88,7 +88,7 @@ Windowed engine merge helps NextGrid only via **cheap destination (pending) prew
 | Prewarm | `prewarmPlaybackForSlot`, `prewarmPlaybackRuntime` |
 | Constants | `Config::PLAYBACK_WINDOW_MIN_BARS` / `MAX_BARS` |
 | Slot quantisation | `SlotStateMachine`, `requestSlotSwitch` |
-| Naming tasks | `openspec/changes/slot-performance-interaction/tasks.md` § −1 and § 6 |
+| Naming tasks | `openspec/changes/archive/2026-12-20-slot-performance-interaction/tasks.md` § −1 and § 6 |
 
 ---
 

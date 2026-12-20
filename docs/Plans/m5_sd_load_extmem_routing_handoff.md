@@ -5,7 +5,7 @@
 **Branch:** `derived-note-overlap-logic` (HEAD `cdd9c2b` + **large uncommitted diff** — M1–M4 firmware + docs)  
 **Authority:** [DEC-019](../DECISION_LOG.md#dec-019-sd-load-path-extmem-routing-m5-spike), [DEC-018](../DECISION_LOG.md#dec-018-admission-current-heap-derived-rep-consolidation), [DEC-016](../DECISION_LOG.md#dec-016-runtime-architecture-four-layer-model)
 
-Load first: [`CURRENT_WORK.md`](../Runtime/CURRENT_WORK.md), [`PROJECT_STATE.md`](../Runtime/PROJECT_STATE.md), OpenSpec [`spike_sd_load_extmem_routing.md`](../../openspec/changes/runtime-derived-representation-heap/spike_sd_load_extmem_routing.md), [`tasks.md` § M5](../../openspec/changes/runtime-derived-representation-heap/tasks.md).
+Load first: [`CURRENT_WORK.md`](../Runtime/CURRENT_WORK.md), [`PROJECT_STATE.md`](../Runtime/PROJECT_STATE.md), OpenSpec [`spike_sd_load_extmem_routing.md`](../../openspec/changes/archive/2026-12-20-runtime-derived-representation-heap/spike_sd_load_extmem_routing.md), [`tasks.md` § M5](../../openspec/changes/archive/2026-12-20-runtime-derived-representation-heap/tasks.md).
 
 ---
 
@@ -196,7 +196,7 @@ Target: 473+ PASS (current baseline 473/473).
 | Undo restore | `src/TrackUndo.cpp` |
 | Visual defer | `src/Track.cpp` `processDeferredIdleMaintenance` |
 | Quarantine | `scripts/quarantine_workspace_serial_boot.py`, `StorageManager.cpp` boot listen |
-| OpenSpec | `openspec/changes/runtime-derived-representation-heap/` |
+| OpenSpec | `openspec/changes/archive/2026-12-20-runtime-derived-representation-heap/` |
 | Analysis | `docs/Plans/64bar_regression_commit_analysis_enhancement.md` |
 
 ---
@@ -227,7 +227,7 @@ Broken loop SD path: `MidiLooper/current/slots/loop_01_00.bin` (track 2 slot 1) 
 
 > Implement OpenSpec M5 from `docs/Plans/m5_sd_load_extmem_routing_handoff.md`.
 >
-> 1. Read handoff + `openspec/changes/runtime-derived-representation-heap/spike_sd_load_extmem_routing.md`.
+> 1. Read handoff + `openspec/changes/archive/2026-12-20-runtime-derived-representation-heap/spike_sd_load_extmem_routing.md`.
 > 2. Architecture checkpoint: extmem `deepCloneChunkRefs` + defer visual rebuild on `restorePassesSnapshot` only — ask before shallow chunk share.
 > 3. Do **not** re-add tier-A Serial bypass or HITL ST fallback (reverted).
 > 4. Run `pio test -e native` after firmware edits.

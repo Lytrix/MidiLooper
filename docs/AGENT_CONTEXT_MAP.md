@@ -142,8 +142,8 @@ Historical plans and domain journals elsewhere remain searchable; open them only
 
 **Optional**
 
-- `openspec/changes/long-loop-piano-roll-window/`
-- `openspec/changes/save-status-display/`
+- `openspec/changes/archive/2026-12-20-long-loop-piano-roll-window/`
+- `openspec/changes/archive/2026-12-20-save-status-display/`
 - [plans/record_overdub_memory_display_timeline_enhancement.md](Plans/record_overdub_memory_display_timeline_enhancement.md) (display section)
 
 **Avoid**

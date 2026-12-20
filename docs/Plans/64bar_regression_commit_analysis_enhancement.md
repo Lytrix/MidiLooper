@@ -46,9 +46,9 @@ isProject: false
 
 **Handoff:** [`next_session_handoff_overdub_uip_architecture.md`](../../docs/Plans/next_session_handoff_overdub_uip_architecture.md)
 
-**OpenSpec (active):** [`openspec/changes/runtime-derived-representation-heap/`](../../openspec/changes/runtime-derived-representation-heap/) — supersedes Cursor plans `64bar_regression_commit_analysis_b1378b37` and `heap_recovery_16bar_ebfaa9cd`.
+**OpenSpec (active):** [`openspec/changes/archive/2026-12-20-runtime-derived-representation-heap/`](../../openspec/changes/archive/2026-12-20-runtime-derived-representation-heap/) — supersedes Cursor plans `64bar_regression_commit_analysis_b1378b37` and `heap_recovery_16bar_ebfaa9cd`.
 
-**M5 spike (2026-07-07):** SD load / pass-clone still uses internal-heap `MidiEventVec` in `deepCloneChunkRefs`; boot recovery reloads long loops into 0-byte heap, blocking clear and M4 re-runs. Documented in [`spike_sd_load_extmem_routing.md`](../../openspec/changes/runtime-derived-representation-heap/spike_sd_load_extmem_routing.md) (DEC-019). **Handoff:** [`m5_sd_load_extmem_routing_handoff.md`](m5_sd_load_extmem_routing_handoff.md). M2 fixed runtime published flat only — not load/restore.
+**M5 spike (2026-07-07):** SD load / pass-clone still uses internal-heap `MidiEventVec` in `deepCloneChunkRefs`; boot recovery reloads long loops into 0-byte heap, blocking clear and M4 re-runs. Documented in [`spike_sd_load_extmem_routing.md`](../../openspec/changes/archive/2026-12-20-runtime-derived-representation-heap/spike_sd_load_extmem_routing.md) (DEC-019). **Handoff:** [`m5_sd_load_extmem_routing_handoff.md`](m5_sd_load_extmem_routing_handoff.md). M2 fixed runtime published flat only — not load/restore.
 
 ### Shipped partial Phase A (`d635296`)
 

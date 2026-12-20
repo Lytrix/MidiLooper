@@ -65,7 +65,7 @@ extra_scripts = pre:{work/'link.py'}
                 entries.append({k:int(v) for k,v in (field.split('=') for field in line.split(',')[1:])})
         require(bool(entries), 'No reconstructed entries')
         (output/'reconstructed-actions.json').write_text(json.dumps(entries, indent=2)+'\n')
-        expected = json.loads((project/'openspec/changes/runtime-working-set-ownership/evidence/2026-09-26-workspace-loss/reconstructed-actions.json').read_text())
+        expected = json.loads((project/'openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-09-26-workspace-loss/reconstructed-actions.json').read_text())
         key = lambda e: (e['track'],e['slot'],e['kind'],e['pass'],e['group_passes'],e['companion_edits'])
         require(sorted(map(key,entries))==sorted(map(key,expected)), 'Loaded action inventory differs from preserved offline audit')
         binary = work/'build/native/program' 

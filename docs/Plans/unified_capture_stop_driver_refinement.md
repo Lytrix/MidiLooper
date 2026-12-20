@@ -8,9 +8,9 @@
 
 **Related:** [`.cursor/plans/unified_capture-stop_driver_78b2c945.plan.md`](../../.cursor/plans/unified_capture-stop_driver_78b2c945.plan.md), [`LOOP_MIDI_STORAGE_AND_VALIDATION.md`](../Guides/LOOP_MIDI_STORAGE_AND_VALIDATION.md), DEC-020 continuous-runtime-persistence, DEC-023 unified-capture-commit-owner.
 
-**OpenSpec:** [`openspec/changes/unified-capture-commit-owner/`](../../openspec/changes/unified-capture-commit-owner/) (Phase 0 complete).
+**OpenSpec:** [`openspec/changes/archive/2026-12-20-unified-capture-commit-owner/`](../../openspec/changes/archive/2026-12-20-unified-capture-commit-owner/) (Phase 0 complete).
 
-**Per-phase review:** [`ARCHITECTURE-REVIEW.md`](../../openspec/changes/unified-capture-commit-owner/ARCHITECTURE-REVIEW.md) — architecture + implementation gates for Phases 1–5.
+**Per-phase review:** [`ARCHITECTURE-REVIEW.md`](../../openspec/changes/archive/2026-12-20-unified-capture-commit-owner/ARCHITECTURE-REVIEW.md) — architecture + implementation gates for Phases 1–5.
 
 ---
 
@@ -284,13 +284,13 @@ HITL gate unchanged for Phase 2 (baseline identical). Structural checks prevent 
 
 | Layer | Owner | This plan (DEC-023)? |
 |-------|--------|----------------------|
-| Who may **start** record/overdub | `MidiButtonActions` + future [`slot-performance-interaction`](../../openspec/changes/slot-performance-interaction/) | **No** |
+| Who may **start** record/overdub | `MidiButtonActions` + future [`slot-performance-interaction`](../../openspec/changes/archive/2026-12-20-slot-performance-interaction/) | **No** |
 | Who may **stop** capture (any button) | Same input layer → `TrackManager` / `Track` | Entry only |
 | **Commit** after stop | `commitCaptureForStop` + deferred owner | **Yes** |
 
 Today **Record button** (`handleToggleRecord`) and **slot buttons** (`handleToggleRecordForSlot`, `OVERDUB_FOR_SLOT`) duplicate capture entry: empty-slot record, queue-at-bar, stop record/overdub, start overdub. That inconsistency lives in the **input layer**, not in `commitCapturePass`.
 
-Planned optimization ([`slot-performance-interaction`](../../openspec/changes/slot-performance-interaction/proposal.md)): **Record button only** for capture/history; slot buttons for performance (launch, mute, restart, overlay) — arm/record/overdub removed from slots.
+Planned optimization ([`slot-performance-interaction`](../../openspec/changes/archive/2026-12-20-slot-performance-interaction/proposal.md)): **Record button only** for capture/history; slot buttons for performance (launch, mute, restart, overlay) — arm/record/overdub removed from slots.
 
 **What DEC-023 still improves for slots:** any path that **ends** capture must commit the same way:
 

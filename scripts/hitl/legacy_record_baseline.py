@@ -556,7 +556,7 @@ def _armed_transition_baseline(lines: list[str]) -> int:
 
 # Loop-slot row MIDI (Ch.16 notes 50-57): HITL uses slot short press for record arm when
 # --loop-slot is set; preview/selected-slot gestures beyond that remain in
-# openspec/changes/slot-performance-interaction/.
+# openspec/changes/archive/2026-12-20-slot-performance-interaction/.
 LOOP_SELECT_NOTE_BASE = 50  # reserved for slot-performance revert
 
 # The stored-MIDI verification drain only runs while the track is idle, and its first

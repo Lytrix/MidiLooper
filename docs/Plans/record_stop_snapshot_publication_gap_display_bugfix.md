@@ -3,7 +3,7 @@
 **Status:** **CONDITIONAL PASS** — RC1/RC2 + stages 4–5 **device PASS** ([`130411`](../../captures/session_20260912_130411.log)); 6A/6D **shipped**; **6C design approved** ([capacity plan](record_stop_snapshot_live_record_candidate_capacity_design.md)); **6B deferred**; stage 7 open (preview parity).
 **Priority:** P0 — MIDI timing damage on long loops.
 **Evidence:** [`session_20260912_033502.log`](../../captures/session_20260912_033502.log) (114,083 lines)
-**OpenSpec:** [`immutable-loop-snapshot-passes`](../../openspec/changes/immutable-loop-snapshot-passes/) — **6.4** closed; next **6.5** archive; related open task `4b.3`
+**OpenSpec:** [`immutable-loop-snapshot-passes`](../../openspec/changes/archive/2026-12-20-immutable-loop-snapshot-passes/) — **6.4** closed; next **6.5** archive; related open task `4b.3`
 **Parent publication plan:** [`snapshot_publication_timing_bugfix.md`](snapshot_publication_timing_bugfix.md)
 **Sibling (overdub-stop side, closed):** [`overdub_stop_snapshot_publication_convergence_refinement.md`](overdub_stop_snapshot_publication_convergence_refinement.md)
 **Gap-hold origin (shipped):** [`immutable_loop_snapshot_6_3_2_post_record_visual_continuity_refinement.md`](immutable_loop_snapshot_6_3_2_post_record_visual_continuity_refinement.md)

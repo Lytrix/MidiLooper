@@ -113,7 +113,7 @@ path and confidence when alternatives exist; do not block on vagueness.
   refactor and **host-tooling** stages (scripts, probes, host modules, their
   tests) → commit on the **working branch**, never `dev`: `dev` holds the last
   stable version and day-to-day integration is the active long-lived branch
-  (currently `feature/runtime-working-set-ownership`). PR only on explicit
+  (currently `feature/engine-sets-browser`). PR only on explicit
   request. No auto-PR; a large-work direct commit on `dev` needs an explicit
   exception.
 

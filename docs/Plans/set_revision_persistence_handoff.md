@@ -1,10 +1,10 @@
 # Handoff — Set / Revision persistence
 
 **Date:** 2026-06-27 (updated 2026-08-10 — overlay shipped; remaining scoped)  
-**OpenSpec:** [`set-revision-persistence`](../../openspec/changes/set-revision-persistence/)  
+**OpenSpec:** [`set-revision-persistence`](../../openspec/changes/archive/2026-12-20-set-revision-persistence/)  
 **Architecture plan:** [`set_revision_persistence_architecture_enhancement.md`](set_revision_persistence_architecture_enhancement.md)  
 **Status:** Core + overlay **4.1–4.7 shipped** on `dev`. **§4.8–4.10 parked** (2026-08-14) — active work is DEC-035 Layer D overdub rebuild; WIP stashed on `feature/set-revision-loop-picker`. §3.9 parked.  
-**Apply:** `/opsx:apply` on [`tasks.md`](../../openspec/changes/set-revision-persistence/tasks.md) for §4.8+ only.
+**Apply:** `/opsx:apply` on [`tasks.md`](../../openspec/changes/archive/2026-12-20-set-revision-persistence/tasks.md) for §4.8+ only.
 
 ---
 
@@ -229,7 +229,7 @@ pio run -e teensy41-capture-serial             # ask before upload
 
 | Item | Status | Notes |
 |------|--------|-------|
-| **4.8–4.10** Loop picker UI polish + HITL `set_revision_overlay` | **Open** | OpenSpec [`tasks.md`](../../openspec/changes/set-revision-persistence/tasks.md) §4.8+; loop-pick navigation exists — finish UI + preset |
+| **4.8–4.10** Loop picker UI polish + HITL `set_revision_overlay` | **Open** | OpenSpec [`tasks.md`](../../openspec/changes/archive/2026-12-20-set-revision-persistence/tasks.md) §4.8+; loop-pick navigation exists — finish UI + preset |
 | **3.9** 8h failsafe when epochs diverge > 8h | **Parked** | `recovery-boot` spec; legacy `processSavedSetFailsafe` still runs; defer until field testing |
 | Large-slot focus restore hang | **Parked** | [`persistence_overlay_large_slot_focus_restore_bugfix.md`](persistence_overlay_large_slot_focus_restore_bugfix.md) |
 
@@ -278,7 +278,7 @@ sets    = immutable revision history  →  MidiLooper/sets/
 | Workspace / catalog | `src/CurrentWorkspaceStorage.cpp`, `SetRevisionCatalog.cpp` |
 | Native tests | `test/test_set_revision_persistence/` |
 | HITL | `scripts/hitl/scenarios/revision_commit_save.py`, `revision_load.py`, `revision_load_post_record.py` |
-| OpenSpec | `openspec/changes/set-revision-persistence/` |
+| OpenSpec | `openspec/changes/archive/2026-12-20-set-revision-persistence/` |
 
 ---
 
@@ -301,8 +301,8 @@ SavedSet fallback removed from boot chain (brownfield v5 monolith migration unch
 
 ## Superseded (do not extend)
 
-- `openspec/changes/workspace-session-persistence/` — flat SavedSet model
-- `openspec/changes/currentset-savedset-storage-layout/` §2–3 — parked
+- `openspec/changes/archive/2026-12-20-workspace-session-persistence/` — flat SavedSet model
+- `openspec/changes/archive/2026-12-20-currentset-savedset-storage-layout/` §2–3 — parked
 - **REVPK01** — retired; no on-disk migration (dev stage)
 
 ---
@@ -324,4 +324,4 @@ Or #18 Phase 1.3: migrate admitLoopSlotPersist → admitLoopPersist(LoopId) at d
 Registered managed `i4_overlay_load` run06 on approveddefaultHEX8050aabc qualifies freshPLAYINGentry, actualowner-highlightedS0001_v0002, dirtyYes preservingcommitS0001_v0003 beforeexactloadv2, automaticoverlayexit andpost-exitnormaldisplay. Strictcurrent-sessiondrainedreplay pluslegacyoverlay/dirty-YesoraclesPASS. Ownerresponsiveminimalprogress/nofreeze-reboot/autoexit/normalpianorollwithouttrackchange; canonicaldrains2complete/nolatch. Earlieridentitytimeout05/lateapprovalretained, notreused.
 
 This closesoverlayload/dirty-Yes/playingloadmanual6.2–6.4, notNo/Cancel/clean/reopen-midload/defaultTransport/independentfocusrestore/wholehardwarecontentparity. NoSDcleanup/firmwarechange/Gitdelivery; specsync/archive remainseparatelygated byexistingprerequisites.
-[I4 — qualification evidence](../../openspec/changes/runtime-working-set-ownership/evidence/2026-10-12-i4-ui-storage/PLAYING-LOAD-QUALIFICATION.md).
+[I4 — qualification evidence](../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-12-i4-ui-storage/PLAYING-LOAD-QUALIFICATION.md).

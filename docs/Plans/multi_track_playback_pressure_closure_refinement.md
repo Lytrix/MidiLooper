@@ -29,7 +29,7 @@ isProject: false
 
 # Multi-track PLAYING pressure — closure refinement
 
-**OpenSpec:** [`runtime-derived-representation-heap`](../../openspec/changes/runtime-derived-representation-heap/) · **M6**  
+**OpenSpec:** [`runtime-derived-representation-heap`](../../openspec/changes/archive/2026-12-20-runtime-derived-representation-heap/) · **M6**  
 **Authority:** DEC-016 derived-representation policy · [`DerivedViews.md`](../Authority/Architecture/DerivedViews.md)  
 **Supersedes investigation sections in:** [`long_record_capture_heap_investigation_refinement.md`](long_record_capture_heap_investigation_refinement.md)  
 **Handoff (H6):** [`next_session_handoff_overdub_uip_architecture.md`](next_session_handoff_overdub_uip_architecture.md)
@@ -353,7 +353,7 @@ When any track RECORDING/OVERDUBBING: skip full materialize/visual rebuild on **
 ### Phase 4 — Close
 
 - Ship [`scripts/hitl/persistence_rows.py`](../../scripts/hitl/persistence_rows.py) + test (done, uncommitted)
-- Update OpenSpec [`tasks.md`](../../openspec/changes/runtime-derived-representation-heap/tasks.md)
+- Update OpenSpec [`tasks.md`](../../openspec/changes/archive/2026-12-20-runtime-derived-representation-heap/tasks.md)
 - Optional: HITL 2+2, then 64+64 matrix
 
 ---
@@ -421,9 +421,9 @@ Revision commit/load break early when capture is active (after one slice). **175
 |--------|-------|----------------|
 | **A — default** | No change | Rely on indirect relief + existing mid_pass during capture |
 | **B — optional add-on** | Extend `hasDeferredSaveWork()` or add `hasPersistenceBackpressure()` including chunk queue depth > 0 | Only if manual gate shows `PERS,queue_alarm` + pool pressure alongside MO flood; needs native test + user approval |
-| **C — out of scope** | [`continuous-runtime-persistence`](../../openspec/changes/continuous-runtime-persistence/) (DEC-020) | Broader scheduler unification — not M6 |
+| **C — out of scope** | [`continuous-runtime-persistence`](../../openspec/changes/archive/2026-12-20-continuous-runtime-persistence/) (DEC-020) | Broader scheduler unification — not M6 |
 
-**Stale note:** [`tasks.md`](../../openspec/changes/runtime-derived-representation-heap/tasks.md) parked item ("transport gate blocks all slices") is outdated — mid_pass + work items already run during capture. Do not reopen transport-gate patches inside M6.
+**Stale note:** [`tasks.md`](../../openspec/changes/archive/2026-12-20-runtime-derived-representation-heap/tasks.md) parked item ("transport gate blocks all slices") is outdated — mid_pass + work items already run during capture. Do not reopen transport-gate patches inside M6.
 
 ### Phase-by-phase persistence touchpoints
 
@@ -447,7 +447,7 @@ Revision commit/load break early when capture is active (after one slice). **175
 - Changing [`resolvePersistenceSliceBudgetUs`](../../src/StorageManager/Internal.cpp) or `maxPersistenceMicrosActive`
 - Merging [`PersistenceQueue`](../../include/PersistenceQueue.h) + [`PersistenceWorkQueue`](../../src/PersistenceWorkQueue.cpp)
 - Stop-path / capture-commit / ownership changes
-- Implementing [`continuous-runtime-persistence`](../../openspec/changes/continuous-runtime-persistence/) phases
+- Implementing [`continuous-runtime-persistence`](../../openspec/changes/archive/2026-12-20-continuous-runtime-persistence/) phases
 
 If M6 manual PASS but 64+64 still starves on `PERS`: track on DEC-020, not M6.
 

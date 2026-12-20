@@ -184,7 +184,7 @@ Workspace
 
 Supports loop archives, load/unload, favorites, playlists, and more stored loops than hardware buttons.
 
-Normative direction overlaps parked OpenSpec: [`workspace-session-persistence`](../../openspec/changes/workspace-session-persistence/), [`set-revision-persistence`](../../openspec/changes/set-revision-persistence/).
+Normative direction overlaps parked OpenSpec: [`workspace-session-persistence`](../../openspec/changes/archive/2026-12-20-workspace-session-persistence/), [`set-revision-persistence`](../../openspec/changes/archive/2026-12-20-set-revision-persistence/).
 
 ---
 
@@ -228,5 +228,5 @@ Task 0 audit **R5**: keep both fields; `slotIndex` is not the long-term identity
 ## Related
 
 - [multi-loop-slots spec](../../openspec/specs/multi-loop-slots/spec.md) — current 8-slot model
-- [slot-selection-focus](../../openspec/changes/slot-selection-focus/) — selected vs active slot
+- [slot-selection-focus](../../openspec/changes/archive/2026-12-20-slot-selection-focus/) — selected vs active slot
 - [phase-3-multi-loop.md](phase-3-multi-loop.md) — jam/scenes (D13+ deferred)

@@ -197,7 +197,7 @@ Extend existing suites (no new test architecture):
 
 - `pio run -e teensy41-capture-serial` — RAM1 locals ≥ 4000.
 - `pio test -e native` + HITL `base` (undo/redo already in preset) in parallel after upload per HITL-Implementation-Evaluation.
-- Check off task **5.1** in [`tasks.md`](openspec/changes/immutable-loop-snapshot-passes/tasks.md); update `CURRENT_WORK` / `PROJECT_STATE` / brief ARCHITECTURE-REVIEW Phase 4 note that 5.1 shipped, 5.2+ remain.
+- Check off task **5.1** in [`tasks.md`](openspec/changes/archive/2026-12-20-immutable-loop-snapshot-passes/tasks.md); update `CURRENT_WORK` / `PROJECT_STATE` / brief ARCHITECTURE-REVIEW Phase 4 note that 5.1 shipped, 5.2+ remain.
 
 ## Explicit non-goals
 

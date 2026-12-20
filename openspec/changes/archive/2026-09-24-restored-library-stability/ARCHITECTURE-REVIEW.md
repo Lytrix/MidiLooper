@@ -25,7 +25,7 @@ destructive SD action.
 Each fact below is the corrected statement; the citation is the evidence path. The same facts are recorded
 in this change's `proposal.md` § *Known…* and `design.md` § *Context*, and the corresponding live claims in
 `runtime-working-set-ownership` S1.3 / S2b.3 / the S2b gate are corrected in
-`openspec/changes/runtime-working-set-ownership/tasks.md`.
+`openspec/changes/archive/2026-12-20-runtime-working-set-ownership/tasks.md`.
 
 **(a) `n_committed_slots` is a window-scoped observed-completion count, not the boot playback set and not
 the library size.** `scripts/hitl_library_growth_sweep.py` computes it as the distinct `(track, slot)` of

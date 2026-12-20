@@ -16,7 +16,7 @@ submitting a blank frame. The immediately following `drawBootScreen` clears/draw
 complete title and owns the first transfer, so an in-flight blank DMA frame cannot drop
 the title request. DMA stays enabled; `update` polls completion during the existing boot
 hold. Normal `setup` clearing and transport fallback/retry are unchanged.
-[Regression/build and authorized upload evidence; owner confirmed title and no hang on this boot](../../../openspec/changes/runtime-working-set-ownership/evidence/2026-10-11-boot-title-first-frame/EXECUTION.md).
+[Regression/build and authorized upload evidence; owner confirmed title and no hang on this boot](../../../openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-10-11-boot-title-first-frame/EXECUTION.md).
 
 ## Long-loop bounded window
 

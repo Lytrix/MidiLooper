@@ -1,7 +1,7 @@
 # Loop content resolution — TickIndex flat event index (5.17)
 
 **Status:** **5.17 complete** 2026-08-15 — 5.17d device PASS [`161355`](../captures/session_20260815_161355.log); 5.17e remasure [`162630`](../captures/session_20260815_162630.log) matches. No B. No A2.  
-**Change:** `openspec/changes/loop-content-resolution/` (DEC-037 Stage 9)  
+**Change:** `openspec/changes/archive/2026-12-20-loop-content-resolution/` (DEC-037 Stage 9)  
 **Parent:** 5.16 closed `prep`; next owner from [`153920`](../captures/session_20260815_153920.log) — [`loop_content_resolution_device_phase_budget_refinement.md`](loop_content_resolution_device_phase_budget_refinement.md)
 
 **Does not start:** B, A2, `recon`, `pair` / `byNoteId`, 5.1 / 5.2, Stage 6, restoring the arm cap, collapsing this index into `spanBoundaries`.

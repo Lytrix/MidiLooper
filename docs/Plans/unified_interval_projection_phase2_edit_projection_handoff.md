@@ -2,7 +2,7 @@
 
 **Date:** 2026-07-05  
 **Branch:** `derived-note-overlap-logic`  
-**OpenSpec:** [`openspec/changes/unified-interval-projection/`](../../openspec/changes/unified-interval-projection/) — tasks **2.1–2.6** complete  
+**OpenSpec:** [`openspec/changes/archive/2026-12-20-unified-interval-projection/`](../../openspec/changes/archive/2026-12-20-unified-interval-projection/) — tasks **2.1–2.6** complete  
 **Parent handoff:** [`unified_interval_projection_enhancement.md`](unified_interval_projection_enhancement.md)  
 **Apply command (next):** `/opsx:apply unified-interval-projection` — **Phase 3 only** (`tasks.md` §3)
 
@@ -51,7 +51,7 @@ Edit overlap linearization now runs through **`IntervalProjection`** (generate �
 ### D6 — `wraps` retirement
 
 - No `EditSessionInteraction` type in firmware yet.
-- Delta spec [`openspec/changes/unified-interval-projection/specs/edit-session-action-geometry/spec.md`](../../openspec/changes/unified-interval-projection/specs/edit-session-action-geometry/spec.md) **REMOVED** `wraps`; future overlap types must not add it back without design session.
+- Delta spec [`openspec/changes/archive/2026-12-20-unified-interval-projection/specs/edit-session-action-geometry/spec.md`](../../openspec/changes/archive/2026-12-20-unified-interval-projection/specs/edit-session-action-geometry/spec.md) **REMOVED** `wraps`; future overlap types must not add it back without design session.
 - Full `edit-session-action-geometry/design.md` sync deferred to **Phase 6** (task 6.2).
 
 ### Tests added
@@ -101,8 +101,8 @@ All other native suites green after `IntervalProjection.cpp` link fix.
 
 **Load:**
 
-- `openspec/changes/unified-interval-projection/design.md` — Display projection vs rendering (coordinate model §7), D16, D22
-- `openspec/changes/unified-interval-projection/tasks.md` §3
+- `openspec/changes/archive/2026-12-20-unified-interval-projection/design.md` — Display projection vs rendering (coordinate model §7), D16, D22
+- `openspec/changes/archive/2026-12-20-unified-interval-projection/tasks.md` §3
 - `docs/Plans/unified_interval_projection_enhancement.md`
 - Brownfield: `src/Utils/NoteUtils.cpp` (`reconstructNotes`), `include/Utils/DisplayWindowUtils.h`
 
@@ -133,8 +133,8 @@ Phase 3 only — tasks.md §3 (Display projection)
 Branch: derived-note-overlap-logic
 
 Load:
-- openspec/changes/unified-interval-projection/design.md — Display sections, D16, D22
-- openspec/changes/unified-interval-projection/tasks.md §3
+- openspec/changes/archive/2026-12-20-unified-interval-projection/design.md — Display sections, D16, D22
+- openspec/changes/archive/2026-12-20-unified-interval-projection/tasks.md §3
 - docs/Plans/unified_interval_projection_phase2_edit_projection_handoff.md
 - docs/Plans/unified_interval_projection_enhancement.md
 
@@ -151,6 +151,6 @@ Do NOT start edit-session-action-geometry firmware.
 
 ## References
 
-- [`design.md`](../../openspec/changes/unified-interval-projection/design.md) — D4, D5, D6, Edit projection API
+- [`design.md`](../../openspec/changes/archive/2026-12-20-unified-interval-projection/design.md) — D4, D5, D6, Edit projection API
 - [`derived_note_overlap_logic_handoff.md`](derived_note_overlap_logic_handoff.md) — still paused until UIP Phases 1–5 + Phase 6 sync
 - Runtime: [`CURRENT_WORK.md`](../Runtime/CURRENT_WORK.md), [`PROJECT_STATE.md`](../Runtime/PROJECT_STATE.md)

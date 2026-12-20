@@ -4,7 +4,7 @@
 **Updated:** 2026-08-14  
 **Evidence:** [`session_20260814_035414.log`](../../../../captures/session_20260814_035414.log)
 
-**Related:** DEC-035 Layer C–D ([`loop_layer_history_persistence_architecture.md`](../../../../docs/Plans/loop_layer_history_persistence_architecture.md)); M6 display ([`runtime-derived-representation-heap`](../../runtime-derived-representation-heap/ARCHITECTURE-REVIEW.md)); overdub overlap (DEC-031/032).
+**Related:** DEC-035 Layer C–D ([`loop_layer_history_persistence_architecture.md`](../../../../docs/Plans/loop_layer_history_persistence_architecture.md)); M6 display ([`runtime-derived-representation-heap`](../2026-12-20-runtime-derived-representation-heap/ARCHITECTURE-REVIEW.md)); overdub overlap (DEC-031/032).
 
 **Orthogonal:** Post-stop `PlaybackFullMaterialize` legacy path; `LoopPersist` slice scheduling; Layer C persisted checkpoint; Layer D `LoadLoopJob` publication gate.
 

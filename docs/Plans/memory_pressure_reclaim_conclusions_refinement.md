@@ -4,7 +4,7 @@
 **Branch:** `feature/memory-pressure-reclaim`  
 **Parent plan:** [`memory_pressure_reclaim_refinement.md`](memory_pressure_reclaim_refinement.md)  
 **Phase 2 detail:** [`memory_pressure_phase2_pass_metadata_extmem_refinement.md`](memory_pressure_phase2_pass_metadata_extmem_refinement.md)  
-**OpenSpec:** [`runtime-derived-representation-heap`](../../openspec/changes/runtime-derived-representation-heap/)
+**OpenSpec:** [`runtime-derived-representation-heap`](../../openspec/changes/archive/2026-12-20-runtime-derived-representation-heap/)
 
 ---
 

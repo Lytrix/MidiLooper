@@ -1044,7 +1044,7 @@ not assumed.
    the intent but not a derivation of the requirement.
 3. ~~**OpenSpec phase scope (4b.1 / 4b.2).**~~ **Resolved 2026-08-26:** 4b.1 and 4b.2
    are closed under Ring B round-robin in
-   [`immutable-loop-snapshot-passes/tasks.md`](../../openspec/changes/immutable-loop-snapshot-passes/tasks.md).
+   [`immutable-loop-snapshot-passes/tasks.md`](../../openspec/changes/archive/2026-12-20-immutable-loop-snapshot-passes/tasks.md).
    Pass condition for 4b.1 is one owner per cursor turn (no true same-turn
    snapshot/persist stack). 4b.2 covers first-record start-after-bar-1 + live
    append under the five-owner cursor. Residual **4b.2c** (PLAYING/OVERDUBBING

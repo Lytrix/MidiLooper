@@ -18,7 +18,7 @@ Interval projection is **orthogonal** to derived representations. It operates on
 
 **`IntervalProjection`** (`include/Utils/IntervalProjection.h`, `src/Utils/IntervalProjection.cpp`) — pure math + consumer selection policy. **No storage mutation.**
 
-OpenSpec: `openspec/changes/unified-interval-projection/` (archive to `openspec/specs/unified-interval-projection/` after Phase 6).
+OpenSpec: `openspec/changes/archive/2026-12-20-unified-interval-projection/` (archive to `openspec/specs/unified-interval-projection/` after Phase 6).
 
 ---
 
@@ -103,7 +103,7 @@ window is 1,536 ticks). Finer queued slot switching — the jamming target — n
 Window size trades three coupled quantities: **resident bytes** (how many slots can sound), **achievable switch
 granularity**, and **publication load** (smaller windows mean more boundary crossings and more frequent work,
 tightening the deadline exactly as the work grows more frequent). It must therefore be measured, not assumed —
-see the window-size sweep in `openspec/changes/runtime-working-set-ownership/` (S2.6) and the standby sizing
+see the window-size sweep in `openspec/changes/archive/2026-12-20-runtime-working-set-ownership/` (S2.6) and the standby sizing
 that shares its arithmetic (S2.7).
 
 ## Hot-path rules (D24)
@@ -120,4 +120,4 @@ that shares its arithmetic (S2.7).
 
 - [DerivedViews.md](DerivedViews.md) — what gets projected
 - [Guides/NOTE_WRAPPING_LOGIC.md](../../Guides/NOTE_WRAPPING_LOGIC.md) — display-only pairing (legacy context)
-- Design decisions D1–D25: `openspec/changes/unified-interval-projection/design.md`
+- Design decisions D1–D25: `openspec/changes/archive/2026-12-20-unified-interval-projection/design.md`

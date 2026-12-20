@@ -47,7 +47,7 @@ When Phase 4 replaces `NoteMovementUtils` bodies, **do not regress**:
 
 Edited notes are **not** sent as immediate MIDI note-on per fader move. During NOTE_EDIT with transport playing, **`ensurePlaybackWindowBuilt`** uses **`sessionMidiEvents()`** (Tier 2). Pipeline **`applyEditSessionActions`** must call **`track.invalidateCaches()`** after mutating live store.
 
-Ref: [`loop-wrap-projection`](../../openspec/changes/linear-loop-tick-storage/specs/loop-wrap-projection/spec.md), [`note_edit_geometry_wrap_regression_bugfix.md`](note_edit_geometry_wrap_regression_bugfix.md).
+Ref: [`loop-wrap-projection`](../../openspec/changes/archive/2026-12-20-linear-loop-tick-storage/specs/loop-wrap-projection/spec.md), [`note_edit_geometry_wrap_regression_bugfix.md`](note_edit_geometry_wrap_regression_bugfix.md).
 
 ---
 

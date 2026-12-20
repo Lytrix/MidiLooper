@@ -6,7 +6,7 @@
 **Decision:** [DEC-037](../DECISION_LOG.md#dec-037-loop-content-resolution-parallel-prototype)  
 **Parent:** [`loop_event_sourced_resolution_architecture.md`](loop_event_sourced_resolution_architecture.md)  
 **Handoff:** [`loop_content_resolution_stage9_handoff.md`](loop_content_resolution_stage9_handoff.md)  
-**OpenSpec:** `openspec/changes/loop-content-resolution/`  
+**OpenSpec:** `openspec/changes/archive/2026-12-20-loop-content-resolution/`  
 **Does not authorize:** making all of LCR incrementally live; A; B; 6C consume-path edits; flattening `openOnByPitch`; representation B; deleting `materializeToEventVector`; playback gather firmware
 
 ---
@@ -483,7 +483,7 @@ This is **not** authorization to make LCR incrementally live. A production archi
 ## Production architecture gate (6.0 + 6D.4 architecture approved 2026-08-15 — no firmware)
 
 **Status:** 6.0 reading and 6D.4 architecture **approved**. Firmware **not** authorized.  
-**Preflight:** [`openspec/changes/loop-content-resolution/PREFLIGHT.md`](../../openspec/changes/loop-content-resolution/PREFLIGHT.md)
+**Preflight:** [`openspec/changes/archive/2026-12-20-loop-content-resolution/PREFLIGHT.md`](../../openspec/changes/archive/2026-12-20-loop-content-resolution/PREFLIGHT.md)
 
 ### Formal triggers
 

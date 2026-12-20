@@ -21,7 +21,7 @@ isProject: false
 # Long record capture — internal heap investigation
 
 > **Authoritative plan (review before build):** [`multi_track_playback_pressure_closure_refinement.md`](multi_track_playback_pressure_closure_refinement.md)  
-> **OpenSpec tasks:** [`openspec/changes/runtime-derived-representation-heap/tasks.md`](../../openspec/changes/runtime-derived-representation-heap/) § **M6**
+> **OpenSpec tasks:** [`openspec/changes/archive/2026-12-20-runtime-derived-representation-heap/tasks.md`](../../openspec/changes/archive/2026-12-20-runtime-derived-representation-heap/) § **M6**
 
 This doc retains **trigger-run evidence** only. Implementation checklist lives in M6.
 

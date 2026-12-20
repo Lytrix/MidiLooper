@@ -1,7 +1,7 @@
 # Loop Snapshot Pitch Bar Span Index Refinement
 
 **Status:** Applied — OpenSpec Phase 0 documentation only
-**OpenSpec:** [`immutable-loop-snapshot-passes`](../../openspec/changes/immutable-loop-snapshot-passes/)
+**OpenSpec:** [`immutable-loop-snapshot-passes`](../../openspec/changes/archive/2026-12-20-immutable-loop-snapshot-passes/)
 **Parent:** [`loop_pass_snapshot_effective_state_refinement.md`](loop_pass_snapshot_effective_state_refinement.md)
 **Decision to amend:** [DEC-044](../DECISION_LOG.md#dec-044-immutable-loop-snapshot-model-replaces-maintained-lcr-direction)
 
@@ -109,10 +109,10 @@ publication. Publication remains atomic. No parent-snapshot walk for content.
 ## OpenSpec edits (this plan’s work)
 
 All edits stay in
-[`openspec/changes/immutable-loop-snapshot-passes/`](../../openspec/changes/immutable-loop-snapshot-passes/)
+[`openspec/changes/archive/2026-12-20-immutable-loop-snapshot-passes/`](../../openspec/changes/archive/2026-12-20-immutable-loop-snapshot-passes/)
 plus the parent refinement and DEC-044 amendment. No firmware.
 
-### [`design.md`](../../openspec/changes/immutable-loop-snapshot-passes/design.md)
+### [`design.md`](../../openspec/changes/archive/2026-12-20-immutable-loop-snapshot-passes/design.md)
 
 - Replace the open “compare three structures” decision with this selection.
 - Reject explicitly: flat complete `NoteRef` vector; path-copy tree as the
@@ -124,7 +124,7 @@ plus the parent refinement and DEC-044 amendment. No firmware.
   + dirty bars. That is not an execution bound. Path-copy remains allowed
   only as a directory implementation.
 
-### [`specs/immutable-loop-snapshots/spec.md`](../../openspec/changes/immutable-loop-snapshot-passes/specs/immutable-loop-snapshots/spec.md)
+### [`specs/immutable-loop-snapshots/spec.md`](../../openspec/changes/archive/2026-12-20-immutable-loop-snapshot-passes/specs/immutable-loop-snapshots/spec.md)
 
 Add/replace requirements:
 
@@ -137,9 +137,9 @@ Add/replace requirements:
 - Incoming mutation selects same pitch, then intersecting bars, before resolve.
 - Consumers select a bar range from the snapshot before `IntervalProjection`.
 
-### [`proposal.md`](../../openspec/changes/immutable-loop-snapshot-passes/proposal.md),
-[`ARCHITECTURE-REVIEW.md`](../../openspec/changes/immutable-loop-snapshot-passes/ARCHITECTURE-REVIEW.md),
-[`tasks.md`](../../openspec/changes/immutable-loop-snapshot-passes/tasks.md)
+### [`proposal.md`](../../openspec/changes/archive/2026-12-20-immutable-loop-snapshot-passes/proposal.md),
+[`ARCHITECTURE-REVIEW.md`](../../openspec/changes/archive/2026-12-20-immutable-loop-snapshot-passes/ARCHITECTURE-REVIEW.md),
+[`tasks.md`](../../openspec/changes/archive/2026-12-20-immutable-loop-snapshot-passes/tasks.md)
 
 - Phase 0 north star names this structure.
 - Mark 1.6 done as **logical** structure selected. Physical directory

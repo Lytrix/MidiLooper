@@ -192,7 +192,7 @@ def refuse_reset_if_latched(*, tool: str, latch_path: Path | str = LATCH_PATH) -
     return (f"{tool}: refusing to upload/reset the device. A previous session ended with an incomplete "
             f"device shutdown ({reason}). Resetting now can interrupt a workspace save mid-write, which is "
             f"exactly the 2026-09-26 workspace-load failure. Recover deliberately -- see "
-            f"openspec/changes/runtime-working-set-ownership/evidence/2026-09-26-workspace-loss/ -- then "
+            f"openspec/changes/archive/2026-12-20-runtime-working-set-ownership/evidence/2026-09-26-workspace-loss/ -- then "
             f"clear {latch_path} once the device is known good.")
 
 

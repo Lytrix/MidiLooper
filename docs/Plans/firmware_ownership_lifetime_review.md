@@ -190,7 +190,7 @@ With active editPasses, `gatherCommittedEvents` copies from `midiEvents()`, whic
 | Committed passes + deferred save completed | Restored via StorageManager | Solid for Phases 0–4 |
 | Mid-NOTE_EDIT after `markCurrentEditBatchDurable` + save | **U:** can disable editPass rows | HITL PASS 2026-08-05 |
 | In-RAM session geometry / **E:** stack | Lost on reboot (by design) | Documented |
-| Mid-pass crash (unsealed chunk) | Spec: longest valid prefix + quarantine | **Phase 5 unchecked** in [`continuous-runtime-persistence`](openspec/changes/continuous-runtime-persistence/tasks.md) |
+| Mid-pass crash (unsealed chunk) | Spec: longest valid prefix + quarantine | **Phase 5 unchecked** in [`continuous-runtime-persistence`](openspec/changes/archive/2026-12-20-continuous-runtime-persistence/tasks.md) |
 
 **Enforce Phase 5 at:** `StorageManager` load / `readLoopPersisted` / existing quarantine helpers — not a new recovery manager.
 

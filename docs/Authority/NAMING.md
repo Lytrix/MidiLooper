@@ -143,7 +143,7 @@ Use **epoch-leased working set** for bounded resident state held by a **role** a
 
 Do **not** use **service**, **microservice**, **module**, or **API** as an architectural noun for these owners: there is no message passing, no serialization and no dynamic dispatch between them. They are preallocated, role-owned stages invoked cooperatively inside budget slices. Do not use **cache** unqualified for a working set — name the tier (**standby**, **window**, **envelope**) and its cap. Do not use **lease** for anything that is not role-owned and generation-qualified.
 
-Owning design: `openspec/changes/runtime-working-set-ownership/`.
+Owning design: `openspec/changes/archive/2026-12-20-runtime-working-set-ownership/`.
 
 ### Snapshot
 

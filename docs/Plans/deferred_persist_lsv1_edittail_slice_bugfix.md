@@ -514,7 +514,7 @@ Keep `test_lsv1_stepped_save_tail_matches_monolithic` (small fixture).
 ## Post-RC-P1 follow-up bundle (deferred)
 
 Single backlog queue — **not** in scope for RC-P1 closeout. OpenSpec tracking:
-[`immutable-loop-snapshot-passes` §6.6](../../openspec/changes/immutable-loop-snapshot-passes/tasks.md#66-post-closeout-polish-linked-plans--non-blocking)
+[`immutable-loop-snapshot-passes` §6.6](../../openspec/changes/archive/2026-12-20-immutable-loop-snapshot-passes/tasks.md#66-post-closeout-polish-linked-plans--non-blocking)
 (**non-blocking** for §6.5 archive). Implement as separate slices after OpenSpec **6.4** closeout unless reprioritized.
 
 | ID | Track | Owner / hook | Problem | Target invariant | Anchor |

@@ -107,7 +107,7 @@ gate) and for the content-verified PASS. `docs/Runtime/PROJECT_STATE.md` already
   no allocation on the action edge, no SD write on the stop hot path, session-capture-gated
   instrumentation, and the `scripts/ram1_budget.json` post-link RAM1 floor must be respected.
 - **External prerequisite (named, not absorbed):** the bounded Commit clause of
-  `openspec/changes/resumable-midi-boundary-playback-maintenance/tasks.md` task 3.3. Any behavior or
+  `openspec/changes/archive/2026-12-20-resumable-midi-boundary-playback-maintenance/tasks.md` task 3.3. Any behavior or
   acceptance criterion that requires a restore to apply under active transport is blocked on it. This
   change does not implement, relax, or duplicate that bound.
 - Blocked by this change: the device gates of `runtime-working-set-ownership` and its content-verified

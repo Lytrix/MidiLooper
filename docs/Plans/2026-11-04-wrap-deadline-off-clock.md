@@ -1,7 +1,7 @@
 # Overdub wrap: the C3.4 deadline leaves the Clock (design packet, revision 2, 2026-11-04)
 
 Not authority. Owner ruling 2026-11-04 ("C3.4 design-packet ruling — approved with four amendments"). Amends
-`openspec/changes/immediate-record-overdub-handoff/CONTRACTS.md` C3.4 and closes DEC-247's open item. This revision
+`openspec/changes/archive/2026-12-20-immediate-record-overdub-handoff/CONTRACTS.md` C3.4 and closes DEC-247's open item. This revision
 answers the ruling's three pre-implementation items: the owner/state transition diagram, the source-cut lifetime proof,
 and the capacity/backpressure accounting. It also returns four conflicts with the existing model (§5). No production
 code has been written.
